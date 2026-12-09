@@ -4,6 +4,9 @@
     "rules": [
       {
         "noEqualsInForTermination": "./rules/no-equals-in-for-termination.grit"
+      },
+      {
+        "preferPromiseShorthand": "./rules/prefer-promise-shorthand.grit"
       }
     ]
   }
