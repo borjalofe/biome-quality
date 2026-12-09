@@ -85,7 +85,11 @@ function stageRule(workDir, slug, key, ruleFile) {
   );
 
   const shipped = readFileSync(path.join(repoRoot, ruleFile), "utf8");
-  const promoted = shipped.replaceAll('severity = "info"', 'severity = "warn"');
+  // Match any spacing around `=`: the rule files write `severity="info"` while
+  // other layouts are possible, and a literal rewrite would silently skip them.
+  // A rule that already ships at `warn` has nothing to promote, and the per-file
+  // verdict below still fails it if the promotion is ever skipped by mistake.
+  const promoted = shipped.replace(/severity\s*=\s*"info"/g, 'severity="warn"');
   writeFileSync(path.join(packageDir, "rules", `${slug}.grit`), promoted);
 
   const configPath = path.join(workDir, "biome.json");
