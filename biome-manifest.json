@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "plugins": {
+    "rules": [
+      {
+        "noEqualsInForTermination": "./rules/no-equals-in-for-termination.grit"
+      }
+    ]
+  }
+}

@@ -97,3 +97,9 @@ explicit human decision, because the first push would create the default branch.
 
 L3 (parent, decision): the change-trace declaration for this workspace is
 `~/.gentle-shell/agent/trace/f9e9dcf0b2fa2636.json`, written before the first mutation.
+
+L4 (human, decision): the trace gate refuses every commit on a repository with no commits, because
+`currentBranch()` reads `git rev-parse --abbrev-ref HEAD`, which returns nothing before the first commit. The human chose
+to keep the gate unchanged and authorize one bootstrap commit through git plumbing (`write-tree`, `commit-tree`,
+`update-ref`). That commit is `e26d1c78bf2e84c02433fc1b97f067a467b83f0c` on `main` and holds `plan/` and this document.
+No later commit uses that route; the branch is readable from there on and every other commit goes through the gate.
