@@ -1,0 +1,56 @@
+language js
+
+// `noEqualsInForTermination` reports a `for` statement whose termination
+// condition compares an identifier counter for equality while the update
+// changes that same counter.
+//
+// Two families, both silent at runtime:
+//  - `!=` / `!==` with a step that does not divide the bound: the loop skips
+//    the bound and never ends (`index != limit; index += 2`).
+//  - `==` / `===` with any increment or decrement: the test is false on entry
+//    unless the counter starts at the bound, so the body never runs.
+//
+// The diagnostic span is the termination condition, so the reported line is
+// the `for` header line.
+//
+// Every pattern below is a braced block with statement semicolons: an unbraced
+// variant silently matches nothing. The counter side of an update cannot be a
+// metavariable in this dialect: `$counter++`, `++$counter` and `$counter--`
+// silently match nothing, `$counter += $_` fails to compile, and `$counter += 2`
+// only ever matches a literal step. The update shape is therefore checked with a
+// full-match regex over the update node's text, and the counter identity with
+// `contains $counter`, which requires the update to reference the same node the
+// condition compared.
+
+or {
+  // Family 1: `==` or `===` with any increment or decrement.
+  `for ($init; $condition; $update) { $body }` as $statement where {
+    $condition <: or {
+      `$counter == $bound`,
+      `$counter === $bound`
+    },
+    // The counter must be a plain identifier: member and computed counters are
+    // outside this rule's shape.
+    $counter <: r"[A-Za-z_$][A-Za-z0-9_$]*",
+    // The update must change the same counter, not a sibling one.
+    $update <: contains $counter,
+    // `counter++`, `counter--`, `++counter`, `--counter`, `counter += step`,
+    // `counter -= step`. The comma exclusion keeps a sequence expression such
+    // as `counter += 2, other--` out of the match.
+    $update <: r"(?:[A-Za-z_$][A-Za-z0-9_$]*(?:\+\+|--)|(?:\+\+|--)[A-Za-z_$][A-Za-z0-9_$]*|[A-Za-z_$][A-Za-z0-9_$]*\s*[+-]=[^,]*)",
+    register_diagnostic(span=$condition, message="Equality in a `for` termination condition is false on entry unless the counter starts at the bound, so the body can be skipped silently.", severity="warn")
+  },
+  // Family 2: `!=` or `!==` with a compound step. A unit step is the exempt
+  // classic form, and `++`, `--`, `+= 1` and `-= 1` are all unit steps.
+  `for ($init; $condition; $update) { $body }` as $statement where {
+    $condition <: or {
+      `$counter != $bound`,
+      `$counter !== $bound`
+    },
+    $counter <: r"[A-Za-z_$][A-Za-z0-9_$]*",
+    $update <: contains $counter,
+    $update <: r"[A-Za-z_$][A-Za-z0-9_$]*\s*[+-]=[^,]*",
+    $update <: not r"[A-Za-z_$][A-Za-z0-9_$]*\s*[+-]=\s*1",
+    register_diagnostic(span=$condition, message="A step that is not a unit increment or decrement can skip this equality bound, so the loop can run forever.", severity="warn")
+  }
+}
