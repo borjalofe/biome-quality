@@ -1,0 +1,10 @@
+slug	adapter_rule	fired	total_hits	files_with_hits	hits_per_file	hits_per_1000_loc	classified_real	verdict
+noArrayReverse	unicorn/no-array-reverse	true	2	1	0.0290	0.2543	2/2	admit
+noArraySplice	unicorn/no-array-splice	true	0	0	0.0000	0.0000	0/0	unmeasured
+preferArraySlice	unicorn/prefer-array-slice	true	0	0	0.0000	0.0000	0/0	unmeasured
+preferArrayFlat	unicorn/prefer-array-flat	true	0	0	0.0000	0.0000	0/0	unmeasured
+noArrayConcatInLoop	unicorn/no-array-concat-in-loop	true	0	0	0.0000	0.0000	0/0	unmeasured
+preferStringRepeat	unicorn/prefer-string-repeat	true	0	0	0.0000	0.0000	0/0	unmeasured
+preferNumberCoercion	unicorn/prefer-number-coercion	true	8	5	0.1159	1.0173	7/8	admit
+noUnnecessarySliceEnd	unicorn/no-unnecessary-slice-end	true	0	0	0.0000	0.0000	0/0	unmeasured
+preferArrayFromAsync	unicorn/prefer-array-from-async	true	1	1	0.0145	0.1272	0/1	exclude

@@ -1,0 +1,293 @@
+unicorn/class-reference-in-static-methods	Enforce consistent class references in static methods.	gap	none
+unicorn/consistent-assert	Enforce consistent assertion style with `node:assert`.	gap	none (closest: useNodeAssertStrict)
+unicorn/consistent-class-member-order	Enforce consistent class member order.	gap	none (closest: useGroupedAccessorPairs)
+unicorn/consistent-compound-words	Enforce consistent spelling of compound words in identifiers.	gap	none
+unicorn/consistent-conditional-object-spread	Enforce consistent conditional object spread style.	gap	none
+unicorn/consistent-empty-array-spread	Prefer consistent types when spreading a ternary in an array literal.	gap	none
+unicorn/consistent-export-decorator-position	Enforce consistent decorator position on exported classes.	gap	none
+unicorn/consistent-function-style	Enforce function syntax by role.	gap	none (closest: useConsistentFunctionStyle)
+unicorn/consistent-optional-chaining	Enforce consistent optional chaining for same-base member access.	gap	none (closest: useOptionalChain)
+unicorn/consistent-template-literal-escape	Enforce consistent style for escaping `${` in template literals.	gap	none
+unicorn/dom-node-dataset	Enforce consistent style for DOM element dataset access.	gap	none
+unicorn/escape-case	Require escape sequences to use uppercase or lowercase values.	gap	none (closest: noUselessEscapeInString)
+unicorn/explicit-timer-delay	Enforce or disallow explicit `delay` argument for `setTimeout()` and `setInterval()`.	gap	none
+unicorn/import-style	Enforce specific import styles per module.	gap	none (closest: noNamespaceImport)
+unicorn/iteration-fallback-style	Enforce a consistent style for optional loop sources.	gap	none
+unicorn/key-name-casing	Enforce a case style for data keys.	gap	none (closest: useNamingConvention)
+unicorn/logical-assignment-operators	Require or disallow logical assignment operator shorthand	gap	none (closest: useShorthandAssign)
+unicorn/max-nested-calls	Limit the depth of nested calls.	gap	none (closest: noExcessiveNestedCallbacks)
+unicorn/no-accessor-recursion	Disallow recursive access to `this` within getters and setters.	gap	none
+unicorn/no-anonymous-default-export	Disallow anonymous functions and classes as the default export.	gap	none (closest: useConsistentDefaultExportStyle)
+unicorn/no-array-concat-in-loop	Disallow array accumulation with `Array#concat()` in loops.	gap	none (closest: noAccumulatingSpread)
+unicorn/no-array-fill-with-reference-type	Disallow using reference values as `Array#fill()` values.	gap	none
+unicorn/no-array-from-fill	Disallow `.fill()` after `Array.from({length: …})`.	gap	none
+unicorn/no-array-front-mutation	Disallow front-of-array mutation.	gap	none
+unicorn/no-array-method-this-argument	Disallow using the `this` argument in array methods.	gap	none
+unicorn/no-array-reverse	Prefer `Array#toReversed()` over `Array#reverse()`.	gap	none (closest: noArraySortForMinMax)
+unicorn/no-array-sort	Prefer `Array#toSorted()` over `Array#sort()`.	gap	none (closest: useArraySortCompare)
+unicorn/no-array-splice	Prefer `Array#toSpliced()` over `Array#splice()`.	gap	none (closest: noUselessSplice)
+unicorn/no-async-iterator-callback	Disallow asynchronous callbacks in synchronous iterator helpers.	gap	none
+unicorn/no-await-expression-member	Disallow member access from await expression.	gap	none
+unicorn/no-confusing-array-with	Disallow confusing uses of `Array#with()`.	gap	none (closest: noConfusingArraySplice)
+unicorn/no-duplicate-logical-operands	Disallow adjacent duplicate operands in logical expressions.	gap	none (closest: useSimplifiedLogicExpression)
+unicorn/no-duplicate-set-values	Disallow duplicate values in `Set` constructor array literals.	gap	none
+unicorn/no-global-object-property-assignment	Disallow assigning properties on the global object.	gap	none (closest: noGlobalAssign)
+unicorn/no-impossible-length-comparison	Disallow impossible comparisons against `.length` or `.size`.	gap	none (closest: noConstantComparisons)
+unicorn/no-incorrect-query-selector	Disallow incorrect `querySelector()` and `querySelectorAll()` usage.	gap	none (closest: useDomQuerySelector)
+unicorn/no-incorrect-template-string-interpolation	Disallow incorrect template literal interpolation syntax.	gap	none (closest: noTemplateCurlyInString)
+unicorn/no-instanceof-builtins	Disallow `instanceof` with built-in objects	gap	none (closest: useIsArray)
+unicorn/no-invalid-boolean-attribute-value	Disallow invalid values for HTML boolean attributes.	gap	none
+unicorn/no-invalid-dom-token	Disallow invalid DOM tokens.	gap	none
+unicorn/no-invalid-property-descriptor	Disallow invalid property descriptors.	gap	none
+unicorn/no-invalid-url-protocol-comparison	Disallow invalid protocol strings in comparisons with `URL#protocol`.	gap	none
+unicorn/no-keyword-prefix	Disallow identifiers starting with `new` or `class`.	gap	none
+unicorn/no-loop-iterable-mutation	Disallow mutating a loop iterable during iteration.	gap	none
+unicorn/no-named-default	Disallow named usage of default import and export.	gap	none
+unicorn/no-object-as-default-parameter	Disallow the use of objects as default parameters.	gap	none (closest: noReactObjectTypeAsDefaultProp)
+unicorn/no-selector-as-dom-name	Disallow selector syntax in DOM names.	gap	none
+unicorn/no-transition-all	Disallow `all` as a transition property.	gap	none
+unicorn/no-typeof-undefined	Disallow comparing `undefined` using `typeof`.	gap	none (closest: useValidTypeof)
+unicorn/no-unnecessary-array-flat-depth	Disallow using `1` as the `depth` argument of `Array#flat()`.	gap	none (closest: noMagicArrayFlatDepth)
+unicorn/no-unnecessary-array-splice-count	Disallow using `.length` or `Infinity` as the `deleteCount` or `skipCount` argument of `Array#{splice,toSpliced}()`.	gap	none
+unicorn/no-unnecessary-boolean-comparison	Disallow unnecessary comparisons against boolean literals.	gap	none (closest: noExtraBooleanCast)
+unicorn/no-unnecessary-fetch-options	Disallow unnecessary options in `fetch()` and `new Request()`.	gap	none (closest: noInvalidFetchOptions)
+unicorn/no-unnecessary-slice-end	Disallow using `.length` or `Infinity` as the `end` argument of `{Array,String,TypedArray}#slice()`.	gap	none
+unicorn/no-unreadable-array-destructuring	Disallow unreadable array destructuring.	gap	none
+unicorn/no-unreadable-new-expression	Disallow unreadable `new` expressions.	gap	none
+unicorn/no-unreadable-object-destructuring	Disallow unreadable object destructuring.	gap	none
+unicorn/no-unsafe-dom-html	Disallow unsafe DOM HTML APIs.	gap	none (closest: noDangerouslySetInnerHtml)
+unicorn/no-unused-iterator-helper	Disallow discarding lazy iterator helpers.	gap	none
+unicorn/no-url-in-search-params	Disallow passing full URLs to `URLSearchParams`.	gap	none
+unicorn/no-useless-boolean-cast	Disallow unnecessary `Boolean()` casts in array predicate callbacks.	gap	none (closest: noExtraBooleanCast)
+unicorn/no-useless-collection-argument	Disallow useless values or fallbacks in `Set`, `Map`, `WeakSet`, or `WeakMap`.	gap	none
+unicorn/no-useless-compound-assignment	Disallow useless compound assignments such as `x += 0`.	gap	none (closest: noErasingOperation)
+unicorn/no-useless-delete-check	Disallow unnecessary existence checks before deletion.	gap	none
+unicorn/no-useless-error-capture-stack-trace	Disallow unnecessary `Error.captureStackTrace(…)`.	gap	none
+unicorn/no-useless-iterator-to-array	Disallow unnecessary `.toArray()` on iterators.	gap	none
+unicorn/no-useless-logical-operand	Disallow unnecessary operands in logical expressions involving boolean literals.	gap	none (closest: useSimplifiedLogicExpression)
+unicorn/no-useless-override	Disallow useless overrides of class methods.	gap	none (closest: noUselessConstructor)
+unicorn/no-useless-promise-resolve-reject	Disallow returning/yielding `Promise.resolve/reject()` in async functions or promise callbacks	gap	none
+unicorn/number-literal-case	Enforce proper case for numeric literals.	gap	none
+unicorn/prefer-abort-signal-any	Prefer `AbortSignal.any()` over manually forwarding abort events between signals.	gap	none
+unicorn/prefer-abort-signal-timeout	Prefer `AbortSignal.timeout()` over manually aborting an `AbortController` with `setTimeout()`.	gap	none
+unicorn/prefer-add-event-listener	Prefer `.addEventListener()` and `.removeEventListener()` over `on`-functions.	gap	none
+unicorn/prefer-add-event-listener-options	Prefer an options object over a boolean in `.addEventListener()`.	gap	none
+unicorn/prefer-array-flat	Prefer `Array#flat()` over legacy techniques to flatten arrays.	gap	none
+unicorn/prefer-array-from-async	Prefer `Array.fromAsync()` over array accumulation loops.	gap	none
+unicorn/prefer-array-from-map	Prefer using the `Array.from()` mapping function argument.	gap	none (closest: noFlatMapIdentity)
+unicorn/prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.	gap	none
+unicorn/prefer-array-iterable-methods	Prefer iterating an array directly or with `Array#keys()` over `Array#entries()` when the index or value is unused.	gap	none
+unicorn/prefer-array-last-methods	Prefer last-oriented array methods over `Array#reverse()` or `Array#toReversed()` followed by a method.	gap	none
+unicorn/prefer-array-slice	Prefer `Array#slice()` over `Array#splice()` when reading from the returned array.	gap	none (closest: noUselessSplice)
+unicorn/prefer-await	Prefer `await` over promise chaining.	gap	none
+unicorn/prefer-blob-reading-methods	Prefer `Blob#arrayBuffer()` over `FileReader#readAsArrayBuffer(…)` and `Blob#text()` over `FileReader#readAsText(…)`.	gap	none
+unicorn/prefer-class-fields	Prefer class field declarations over `this` assignments in constructors.	gap	none
+unicorn/prefer-classlist-toggle	Prefer using `Element#classList.toggle()` to toggle class names.	gap	none
+unicorn/prefer-code-point	Prefer `String#codePointAt(…)` over `String#charCodeAt(…)` and `String.fromCodePoint(…)` over `String.fromCharCode(…)`.	gap	none
+unicorn/prefer-combined-guards	Prefer combining consecutive guards with identical exit statements.	gap	none
+unicorn/prefer-default-parameters	Prefer default parameters and destructuring defaults over reassignment and fallback expressions.	gap	none (closest: noUselessDefaultAssignment)
+unicorn/prefer-dispose	Prefer using `using`/`await using` over manual `try`/`finally` resource disposal.	gap	none (closest: useDisposables)
+unicorn/prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	gap	none
+unicorn/prefer-dom-node-html-methods	Prefer `.getHTML()` and `.setHTML()` over `.innerHTML`.	gap	none
+unicorn/prefer-dom-node-remove	Prefer `childNode.remove()` over `parentNode.removeChild(childNode)`.	gap	none
+unicorn/prefer-dom-node-replace-children	Prefer `.replaceChildren()` when replacing DOM children.	gap	none
+unicorn/prefer-early-return	Prefer early returns over conditionals wrapping the remainder of the function body.	gap	none (closest: useEarlyContinue)
+unicorn/prefer-error-is-error	Prefer `Error.isError()` when checking for errors.	gap	none (closest: useIsArray)
+unicorn/prefer-escaped-irregular-whitespace	Prefer escape sequences for irregular whitespace characters.	gap	none (closest: noIrregularWhitespace)
+unicorn/prefer-event-target	Prefer `EventTarget` over `EventEmitter`.	gap	none
+unicorn/prefer-get-or-insert-computed	Prefer `.getOrInsertComputed()` when the default value has side effects.	gap	none
+unicorn/prefer-global-number-constants	Prefer global numeric constants over `Number` static properties.	gap	none (closest: useNumberNamespace)
+unicorn/prefer-https	Prefer HTTPS over HTTP.	gap	none
+unicorn/prefer-identifier-import-export-specifiers	Prefer identifiers over string literals in import and export specifiers.	gap	none
+unicorn/prefer-import-meta-properties	Prefer `import.meta.{dirname,filename}` over legacy techniques for getting file paths.	gap	none (closest: noGlobalDirnameFilename)
+unicorn/prefer-includes-over-repeated-comparisons	Prefer `.includes()` over repeated equality comparisons.	gap	none (closest: useIncludes)
+unicorn/prefer-iterator-concat	Prefer `Iterator.concat(…)` over temporary spread arrays.	gap	none
+unicorn/prefer-iterator-to-array	Prefer `Iterator#toArray()` over temporary arrays from iterator spreads.	gap	none
+unicorn/prefer-iterator-to-array-at-end	Prefer moving `.toArray()` to the end of iterator helper chains.	gap	none
+unicorn/prefer-json-import	Prefer JSON imports over reading and parsing JSON files.	gap	none (closest: useConsistentJsonFileRead)
+unicorn/prefer-keyboard-event-key	Prefer `KeyboardEvent#key` over deprecated keyboard event properties.	gap	none
+unicorn/prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	gap	none (closest: noUselessEscapeInString)
+unicorn/prefer-location-assign	Prefer `location.assign()` over assigning to `location.href`.	gap	none
+unicorn/prefer-logical-operator-over-ternary	Prefer using a logical operator over a ternary.	gap	none (closest: noUselessTernary)
+unicorn/prefer-modern-dom-apis	Prefer modern DOM APIs.	gap	none (closest: useDomQuerySelector)
+unicorn/prefer-native-coercion-functions	Prefer using `String`, `Number`, `BigInt`, `Boolean`, and `Symbol` directly.	gap	none (closest: noImplicitCoercions)
+unicorn/prefer-number-coercion	Prefer `Number()` over `parseFloat()` and base-10 `parseInt()`.	gap	none (closest: useNumericLiterals)
+unicorn/prefer-number-is-safe-integer	Prefer `Number.isSafeInteger()` over integer checks.	gap	none
+unicorn/prefer-object-define-properties	Prefer `Object.defineProperties()` over multiple `Object.defineProperty()` calls.	gap	none
+unicorn/prefer-object-destructuring-defaults	Prefer object destructuring defaults over default object literals with spread.	gap	none
+unicorn/prefer-private-class-fields	Prefer private class fields over the underscore-prefix convention.	gap	none (closest: noDanglingUnderscore)
+unicorn/prefer-promise-static-methods	Prefer `Promise.resolve()` and `Promise.reject()` over trivial `new Promise()` calls.	gap	none
+unicorn/prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	gap	none
+unicorn/prefer-promise-with-resolvers	Prefer `Promise.withResolvers()` when extracting resolver functions from `new Promise()`.	gap	none
+unicorn/prefer-prototype-methods	Prefer borrowing methods from the prototype instead of the instance.	gap	none (closest: noPrototypeBuiltins)
+unicorn/prefer-queue-microtask	Prefer `queueMicrotask()` over `process.nextTick()`, `setImmediate()`, and `setTimeout(…, 0)`.	gap	none
+unicorn/prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	gap	none (closest: noUselessCall)
+unicorn/prefer-scoped-selector	Prefer `:scope` when using element query selector methods.	gap	none
+unicorn/prefer-short-arrow-method	Prefer arrow function properties over methods with a single return.	gap	none
+unicorn/prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.	gap	none (closest: noUselessEscapeInString)
+unicorn/prefer-simple-condition-first	Prefer simple conditions first in logical expressions.	gap	none
+unicorn/prefer-simple-sort-comparator	Prefer a simple comparison function for `Array#sort()`.	gap	none (closest: noBooleanSortComparator)
+unicorn/prefer-simplified-conditions	Prefer simplified conditions.	gap	none (closest: useSimplifiedLogicExpression)
+unicorn/prefer-single-array-predicate	Prefer a single `Array#some()` or `Array#every()` with a combined predicate.	gap	none (closest: noNegatedArrayPredicate)
+unicorn/prefer-single-call	Enforce combining multiple `Array#{push,unshift}()`, `Element#classList.{add,remove}()`, and `importScripts()` into one call.	gap	none
+unicorn/prefer-single-object-destructuring	Prefer a single object destructuring declaration per local const source.	gap	none
+unicorn/prefer-single-replace	Enforce combining multiple single-character replacements into a single `String#replaceAll()` with a regular expression.	gap	none
+unicorn/prefer-split-limit	Prefer `String#split()` with a limit.	gap	none
+unicorn/prefer-spread	Prefer the spread operator over `Array.from(…)`, `Array#concat(…)`, `Array#{slice,toSpliced}()`, and trivial `for…of` copies.	gap	none (closest: useSpreadOverApply)
+unicorn/prefer-string-match-all	Prefer `String#matchAll()` over `RegExp#exec()` loops.	gap	none (closest: useGlobalRegexInMatchAll)
+unicorn/prefer-string-pad-start-end	Prefer `String#padStart()` and `String#padEnd()` over manual string padding.	gap	none
+unicorn/prefer-string-raw	Prefer using the `String.raw` tag to avoid escaping `\`.	gap	none (closest: noUselessStringRaw)
+unicorn/prefer-string-repeat	Prefer `String#repeat()` for repeated whitespace.	gap	none
+unicorn/prefer-string-replace-all	Prefer `String#replaceAll()` over regex searches with the global flag and `String#split().join()`.	gap	none (closest: useGlobalRegexInReplaceAll)
+unicorn/prefer-structured-clone	Prefer using `structuredClone` to create a deep clone.	gap	none
+unicorn/prefer-switch	Prefer `switch` over multiple `else-if`.	gap	none (closest: useElseIf)
+unicorn/prefer-ternary	Prefer ternary expressions over simple `if` statements.	gap	none
+unicorn/prefer-then-catch	Prefer `.then().catch()` over `.then(…, …)` for error handling.	gap	none
+unicorn/prefer-toggle-attribute	Prefer using `Element#toggleAttribute()` to toggle attributes.	gap	none
+unicorn/prefer-top-level-await	Prefer top-level await over top-level promises and async function calls.	gap	none
+unicorn/prefer-type-error	Enforce throwing `TypeError` in type checking conditions.	gap	none
+unicorn/prefer-type-literal-last	Require type literals to be last in union types.	gap	none
+unicorn/prefer-uint8array-base64	Prefer `Uint8Array#toBase64()` and `Uint8Array.fromBase64()` over legacy base64 conversions and manual postprocessing.	gap	none
+unicorn/prefer-uint8array-hex	Prefer `Uint8Array#toHex()` and `Uint8Array.fromHex()` over manual and Buffer hex conversions.	gap	none
+unicorn/prefer-unicode-code-point-escapes	Prefer Unicode code point escapes over legacy escape sequences.	gap	none (closest: noUselessEscapeInString)
+unicorn/prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.	gap	none
+unicorn/prefer-url-search-parameters	Prefer `URLSearchParams` over manually splitting query strings.	gap	none
+unicorn/relative-url-style	Enforce consistent relative URL style.	gap	none
+unicorn/require-array-join-separator	Enforce using the separator argument with `Array#join()`.	gap	none
+unicorn/require-module-attributes	Require non-empty module attributes for imports and exports	gap	none (closest: useJsonImportAttributes)
+unicorn/require-module-specifiers	Require non-empty specifier list in import and export statements.	gap	none (closest: noUselessEmptyExport)
+unicorn/require-passive-events	Require passive event listeners for high-frequency events.	gap	none
+unicorn/require-post-message-target-origin	Enforce using the `targetOrigin` argument with `window.postMessage()`.	gap	none
+unicorn/require-proxy-trap-boolean-return	Require boolean-returning Proxy traps to return booleans.	gap	none
+unicorn/string-content	Enforce better string content.	gap	none
+unicorn/template-indent	Fix whitespace-insensitive template indentation.	gap	none
+unicorn/text-encoding-identifier-case	Enforce consistent case for text encoding identifiers.	gap	none
+unicorn/try-complexity	Limit the complexity of `try` blocks.	gap	none
+sonarjs/elseif-without-else	"if ... else if" constructs should end with "else" clauses	gap	none
+sonarjs/no-nested-incdec	Increment (++) and decrement (--) operators should not be used in a method call or mixed with other operators in an expression	gap	none (closest: noIncrementDecrement)
+sonarjs/no-equals-in-for-termination	Equality operators should not be used in "for" loop termination conditions	gap	none
+sonarjs/no-labels	Labels should not be used	gap	none (closest: noConfusingLabels)
+sonarjs/no-redundant-boolean	Boolean literals should not be used in comparisons	gap	none (closest: noConstantBinaryExpressions)
+sonarjs/no-case-label-in-switch	"switch" statements should not contain non-case labels	gap	none (closest: noConfusingLabels)
+sonarjs/no-floating-point-equality	Floating point numbers should not be tested for equality	gap	none (closest: noCompareNegZero)
+sonarjs/no-hardcoded-ip	IP addresses should not be hardcoded	gap	none
+sonarjs/future-reserved-words	Future reserved words should not be used as identifiers	gap	none
+sonarjs/misplaced-loop-counter	"for" loop increment clauses should modify the loops' counters	gap	none (closest: useValidForDirection)
+sonarjs/no-hardcoded-passwords	Credentials should not be hard-coded	gap	none (closest: noSecrets)
+sonarjs/insecure-cookie	Cookies should have the "secure" flag	gap	none
+sonarjs/no-useless-increment	Values should not be uselessly incremented	gap	none (closest: noMisrefactoredShorthandAssign)
+sonarjs/no-undefined-assignment	"undefined" should not be assigned	gap	none (closest: noUselessUndefinedInitialization)
+sonarjs/pseudo-random	Pseudorandom number generators (PRNGs) should not be used in security contexts	gap	none
+sonarjs/updated-loop-counter	Loop counters should not be assigned within the loop body	gap	none
+sonarjs/no-ignored-exceptions	Exceptions should not be ignored	gap	none (closest: noEmptyBlockStatements)
+sonarjs/file-permissions	File permissions should not be set to world-accessible values	gap	none
+sonarjs/non-existent-operator	Non-existent operators '=+', '=-' and '=!' should not be used	gap	none
+sonarjs/no-incomplete-assertions	Assertions should be complete	gap	none
+sonarjs/cookie-no-httponly	Cookies should have the "HttpOnly" flag	gap	none
+sonarjs/inverted-assertion-arguments	Assertion arguments should be passed in the correct order	gap	none
+sonarjs/arrow-function-convention	Braces and parentheses should be used consistently with arrow functions	gap	none (closest: useConsistentArrowReturn)
+sonarjs/comma-or-logical-or-case	Comma and logical OR operators should not be used in switch cases	gap	none (closest: noCommaOperator)
+sonarjs/no-os-command-from-path	OS commands should not rely on PATH resolution	gap	none
+sonarjs/no-empty-collection	Empty collections should not be accessed or iterated	gap	none
+sonarjs/weak-ssl	Weak SSL/TLS protocols should not be used	gap	none
+sonarjs/no-weak-keys	Cryptographic keys should be robust	gap	none
+sonarjs/csrf	CSRF protections should not be disabled	gap	none
+sonarjs/prefer-promise-shorthand	Shorthand promises should be used	gap	none
+sonarjs/hashing	Weak hashing algorithms should not be used	gap	none
+sonarjs/bool-param-default	Optional boolean parameters should have default value	gap	none
+sonarjs/unverified-certificate	Server certificates should be verified during SSL/TLS connections	gap	none
+sonarjs/table-header	Tables should have headers	gap	none
+sonarjs/object-alt-content	"<object>" tags should provide an alternative content	gap	none
+sonarjs/no-clear-text-protocols	Clear-text protocols should not be used	gap	none
+sonarjs/publicly-writable-directories	Temporary files should not be created in publicly writable directories	gap	none
+sonarjs/unverified-hostname	Server hostnames should be verified during SSL/TLS connections	gap	none
+sonarjs/encryption-secure-mode	Encryption algorithms should be used with secure mode and padding scheme	gap	none
+sonarjs/no-weak-cipher	Cipher algorithms should be robust	gap	none
+sonarjs/insecure-jwt-token	JWT should be signed and verified with strong cipher algorithms	gap	none
+sonarjs/content-security-policy	Content security policy fetch directives should not be disabled	gap	none
+sonarjs/no-mime-sniff	Browsers should not be allowed to perform MIME type sniffing	gap	none
+sonarjs/no-referrer-policy	HTTP Referrer-Policy should not be set to an unsafe value	gap	none
+sonarjs/strict-transport-security	HTTP Strict-Transport-Security policy should not be disabled	gap	none
+sonarjs/no-same-argument-assert	Assertions should not be given twice the same argument	gap	none
+sonarjs/no-trivial-assertions	Assertions should not be trivially true	gap	none
+sonarjs/test-check-exception	Tests should check which exception is thrown	gap	none
+sonarjs/no-code-after-done	Tests should not execute any code after "done()" is called	gap	none
+sonarjs/disabled-timeout	Disabling Mocha timeouts should be explicit	gap	none
+sonarjs/chai-determinate-assertion	Chai assertions should have only one reason to succeed	gap	none
+sonarjs/no-angular-bypass-sanitization	Angular built-in sanitization should not be disabled	gap	none
+sonarjs/no-literal-call	Literals should not be used as functions	gap	none
+sonarjs/review-blockchain-mnemonic	Wallet phrases should not be hard-coded	gap	none (closest: noSecrets)
+sonarjs/synchronous-suite-callback	Tests should not be registered asynchronously in suite callbacks	gap	none (closest: usePlaywrightValidDescribeCallback)
+sonarjs/no-debug-commands-in-ui-tests	UI test debug commands should not be committed to version control	gap	none (closest: noPlaywrightPagePause)
+sonarjs/no-mixed-completion-style	Test and hook callbacks should use a single completion style	gap	none
+sonarjs/no-interpolation-in-inline-snapshots	Inline snapshots should not contain interpolations	gap	none
+sonarjs/no-empty-parameterized-test-dataset	Parameterized tests should not have empty datasets	gap	none
+sonarjs/testing-library-query-assertion	Testing Library queries should match presence assertions	gap	none
+sonarjs/composite-assertions	Composite assertions should be split	gap	none
+sonarjs/no-vue-class-component	Vue components should not use the deprecated "vue-class-component" or "vue-property-decorator" libraries	gap	none
+sonarjs/testing-library-prefer-query-by-disappearance	Testing Library disappearance waits should use non-throwing queries	gap	none
+sonarjs/prefer-cypress-should	Cypress assertions should be retryable	gap	none
+sonarjs/vitest-mock-at-module-scope	vi.mock should be declared at module scope	gap	none
+@typescript-eslint/class-literal-property-style	Enforce that literals on classes are exposed in a consistent style	gap	none
+@typescript-eslint/consistent-generic-constructors	Enforce specifying generic type arguments on type annotation or constructor name of a constructor call	gap	none
+@typescript-eslint/consistent-type-assertions	Enforce consistent usage of type assertions	gap	none
+@typescript-eslint/init-declarations	Require or disallow initialization in variable declarations	gap	none
+@typescript-eslint/no-import-type-side-effects	Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers	gap	none (closest: useImportType)
+@typescript-eslint/no-non-null-asserted-nullish-coalescing	Disallow non-null assertions in the left operand of a nullish coalescing operator	gap	none (closest: noNonNullAssertedOptionalChain)
+import-x/group-exports	Prefer named exports to be grouped together in a single export declaration.	gap	none
+import-x/no-relative-parent-imports	Forbid importing modules from parent directories.	gap	none
+import-x/consistent-type-specifier-style	Enforce or ban the use of inline type-only markers for named imports.	gap	none (closest: useImportType)
+import-x/no-named-default	Forbid named default exports.	gap	none
+import-x/no-anonymous-default-export	Forbid anonymous values as default exports.	gap	none (closest: useConsistentDefaultExportStyle)
+import-x/no-duplicates	Forbid repeated import of the same module in multiple places.	gap	none
+import-x/max-dependencies	Enforce the maximum number of dependencies a module can have.	gap	none
+import-x/no-absolute-path	Forbid import of modules using absolute paths.	gap	none
+import-x/no-webpack-loader-syntax	Forbid webpack loader syntax in imports.	gap	none
+import-x/prefer-default-export	Prefer a default export if module exports a single name or multiple names.	gap	none
+import-x/prefer-namespace-import	Enforce using namespace imports for specific modules, like `react`/`react-dom`, etc.	gap	none
+import-x/no-named-export	Forbid named exports.	gap	none (closest: noDefaultExport)
+import-x/unambiguous	Forbid potentially ambiguous parse goal (`script` vs. `module`).	gap	none
+import-x/no-unassigned-import	Forbid unassigned imports.	gap	none
+import-x/no-import-module-exports	Forbid import statements with CommonJS module.exports.	gap	none (closest: noCommonJs)
+import-x/no-empty-named-blocks	Forbid empty named import blocks.	gap	none
+n/callback-return	require `return` statements after callbacks	gap	none
+n/exports-style	enforce either `module.exports` or `exports`	gap	none (closest: noCommonJs)
+n/handle-callback-err	require error handling in callbacks	gap	none
+n/no-callback-literal	enforce Node.js-style error-first callback pattern is followed	gap	none
+n/no-exports-assign	disallow the assignment to `exports`	gap	none
+n/no-mixed-requires	disallow `require` calls to be mixed with regular variable declarations	gap	none
+n/prefer-global/buffer	enforce either `Buffer` or `require("buffer").Buffer`	gap	none
+n/prefer-global/console	enforce either `console` or `require("console")`	gap	none
+n/prefer-global/crypto	enforce either `crypto` or `require("crypto").webcrypto`	gap	none
+n/prefer-global/process	enforce either `process` or `require("process")`	gap	none
+n/prefer-global/text-decoder	enforce either `TextDecoder` or `require("util").TextDecoder`	gap	none
+n/prefer-global/text-encoder	enforce either `TextEncoder` or `require("util").TextEncoder`	gap	none
+n/prefer-global/url-search-params	enforce either `URLSearchParams` or `require("url").URLSearchParams`	gap	none
+n/prefer-global/url	enforce either `URL` or `require("url").URL`	gap	none
+n/prefer-global/timers	enforce either global timer functions or `require("timers")`	gap	none
+n/prefer-process-get-builtin-module	enforce using `process.getBuiltinModule()` to load Node.js built-in modules	gap	none (closest: useNodejsImportProtocol)
+n/prefer-promises/dns	enforce `require("dns").promises`	gap	none
+n/prefer-promises/fs	enforce `require("fs").promises`	gap	none
+n/process-exit-as-throw	require that `process.exit()` expressions use the same code path as `throw`	gap	none
+n/require-child-process-timeout	require a timeout or signal for child processes	gap	none
+promise/param-names	Enforce consistent param names and ordering when creating new promises.	gap	none
+promise/no-return-wrap	Disallow wrapping values in `Promise.resolve` or `Promise.reject` when not needed.	gap	none
+promise/always-return	Require returning inside each `then()` to create readable and reusable Promise chains.	gap	none
+promise/catch-or-return	Enforce the use of `catch()` on un-returned promises.	gap	none
+promise/prefer-await-to-callbacks	Prefer `async`/`await` to the callback pattern.	gap	none
+promise/prefer-await-to-then	Prefer `await` to `then()`/`catch()`/`finally()` for reading Promise values.	gap	none
+promise/prefer-catch	Prefer `catch` to `then(a, b)`/`then(null, b)` for handling errors.	gap	none
+promise/no-native	Require creating a `Promise` constructor before using it in an ES5 environment.	gap	none
+promise/no-callback-in-promise	Disallow calling `cb()` inside of a `then()` (use [util.callbackify][] instead).	gap	none
+promise/no-promise-in-callback	Disallow using promises inside of callbacks.	gap	none
+promise/avoid-new	Disallow creating `new` promises outside of utility libs (use [util.promisify][] instead).	gap	none
+promise/no-new-statics	Disallow calling `new` on a Promise static method.	gap	none
+promise/valid-params	Enforces the proper number of arguments are passed to Promise functions.	gap	none
+promise/no-multiple-resolved	Disallow creating new promises with paths that resolve multiple times.	gap	none
+promise/spec-only	Disallow use of non-standard Promise static methods.	gap	none
+regexp/no-invisible-character	disallow invisible raw character	gap	none (closest: noControlCharactersInRegex)
+regexp/no-legacy-features	disallow legacy RegExp features	gap	none
+regexp/no-non-standard-flag	disallow non-standard flags	gap	none
+regexp/prefer-escape-replacement-dollar-char	enforces escape of replacement `$` character (`$$`).	gap	none
+regexp/require-unicode-sets-regexp	enforce the use of the `v` flag	gap	none (closest: useUnicodeRegex)
+regexp/sort-flags	require regex flags to be sorted	gap	none

@@ -1,0 +1,167 @@
+{
+  "manifest_digest": "20e917873e3c9d65579771d19c41e1f1ffdb6fac77be07f5a845f895b3018779",
+  "objects": {
+    "epic-v1-0-0": {
+      "number": 1,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/1"
+    },
+    "epic-v1-1-0": {
+      "number": 14,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/14"
+    },
+    "epic-v1-2-0": {
+      "number": 30,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/30"
+    },
+    "no-absolute-import-path": {
+      "number": 6,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/6"
+    },
+    "no-array-fill-with-reference-type": {
+      "number": 19,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/19"
+    },
+    "no-array-reverse": {
+      "number": 32,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/32"
+    },
+    "no-code-after-done": {
+      "number": 12,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/12"
+    },
+    "no-comma-or-logical-or-case": {
+      "number": 25,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/25"
+    },
+    "no-duplicate-logical-operands": {
+      "number": 15,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/15"
+    },
+    "no-duplicate-module-imports": {
+      "number": 5,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/5"
+    },
+    "no-empty-named-blocks": {
+      "number": 8,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/8"
+    },
+    "no-equals-in-for-termination": {
+      "number": 2,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/2"
+    },
+    "no-exports-assign": {
+      "number": 9,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/9"
+    },
+    "no-import-type-side-effects": {
+      "number": 10,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/10"
+    },
+    "no-impossible-length-comparison": {
+      "number": 16,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/16"
+    },
+    "no-literal-call": {
+      "number": 23,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/23"
+    },
+    "no-new-statics": {
+      "number": 26,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/26"
+    },
+    "no-non-existent-operator": {
+      "number": 21,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/21"
+    },
+    "no-non-null-asserted-nullish-coalescing": {
+      "number": 28,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/28"
+    },
+    "no-object-as-default-parameter": {
+      "number": 17,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/17"
+    },
+    "no-same-argument-assert": {
+      "number": 24,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/24"
+    },
+    "no-undefined-assignment": {
+      "number": 11,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/11"
+    },
+    "no-url-in-search-params": {
+      "number": 20,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/20"
+    },
+    "no-useless-increment": {
+      "number": 22,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/22"
+    },
+    "no-useless-promise-resolve-reject": {
+      "number": 4,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/4"
+    },
+    "no-webpack-loader-syntax": {
+      "number": 7,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/7"
+    },
+    "param-names": {
+      "number": 13,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/13"
+    },
+    "prefer-number-coercion": {
+      "number": 31,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/31"
+    },
+    "prefer-promise-shorthand": {
+      "number": 3,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/3"
+    },
+    "prefer-then-catch": {
+      "number": 18,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/18"
+    },
+    "require-child-process-timeout": {
+      "number": 29,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/29"
+    },
+    "valid-params": {
+      "number": 27,
+      "status": "created",
+      "url": "https://github.com/borjalofe/biome-quality/issues/27"
+    }
+  },
+  "repository": "borjalofe/biome-quality",
+  "schema_version": 1
+}

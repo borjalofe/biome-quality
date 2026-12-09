@@ -1,0 +1,1232 @@
+eslint_rule	description	verdict	evidence	deprecated	rule_type
+@stylistic/array-bracket-newline	Enforce linebreaks after opening and before closing array brackets	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/array-bracket-spacing	Enforce consistent spacing inside array brackets	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/array-element-newline	Enforce line breaks after each array element	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/arrow-parens	Require parentheses around arrow function arguments	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/arrow-spacing	Enforce consistent spacing before and after the arrow in arrow functions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/block-spacing	Disallow or enforce spaces inside of blocks after opening block and before closing block	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/brace-style	Enforce consistent brace style for blocks	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/comma-dangle	Require or disallow trailing commas	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/comma-spacing	Enforce consistent spacing before and after commas	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/comma-style	Enforce consistent comma style	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/computed-property-spacing	Enforce consistent spacing inside computed property brackets	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/curly-newline	Enforce consistent line breaks after opening and before closing braces	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/dot-location	Enforce consistent newlines before and after dots	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/eol-last	Require or disallow newline at the end of files	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/exp-jsx-props-style	Enforce consistent line break styles for JSX props	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/function-call-argument-newline	Enforce line breaks between arguments of a function call	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/function-call-spacing	Require or disallow spacing between function identifiers and their invocations	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/function-paren-newline	Enforce consistent line breaks inside function parentheses	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/generator-star-spacing	Enforce consistent spacing around `*` operators in generator functions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/implicit-arrow-linebreak	Enforce the location of arrow function bodies	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/indent	Enforce consistent indentation	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/indent-binary-ops	Indentation for binary operators	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-child-element-spacing	Enforce or disallow spaces inside of curly braces in JSX attributes and expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-closing-bracket-location	Enforce closing bracket location in JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-closing-tag-location	Enforce closing tag location for multiline JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-curly-brace-presence	Disallow unnecessary JSX expressions when literals alone are sufficient or enforce JSX expressions on literals in JSX children or attributes	native-other-name	style.useConsistentCurlyBraces		layout
+@stylistic/jsx-curly-newline	Enforce consistent linebreaks in curly braces in JSX attributes and expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-curly-spacing	Enforce or disallow spaces inside of curly braces in JSX attributes and expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-equals-spacing	Enforce or disallow spaces around equal signs in JSX attributes	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-first-prop-new-line	Enforce proper position of the first property in JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-function-call-newline	Enforce line breaks before and after JSX elements when they are used as arguments to a function.	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-indent-props	Enforce props indentation in JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-max-props-per-line	Enforce maximum of props on a single line in JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-newline	Require or prevent a new line after jsx elements and expressions.	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-one-expression-per-line	Require one JSX element per line	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-pascal-case	Enforce PascalCase for user-defined JSX components	excluded	formatting family excluded (the formatter owns layout)		suggestion
+@stylistic/jsx-quotes	Enforce the consistent use of either double or single quotes in JSX attributes	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-self-closing-comp	Disallow extra closing tags for components without children	native-other-name	style.useSelfClosingElements		layout
+@stylistic/jsx-shorthand-boolean	Enforce shorthand for boolean JSX attributes.	excluded	formatting family excluded (the formatter owns layout)		suggestion
+@stylistic/jsx-shorthand-fragment	Enforce shorthand fragment syntax.	excluded	formatting family excluded (the formatter owns layout)		suggestion
+@stylistic/jsx-tag-spacing	Enforce whitespace in and around the JSX opening and closing brackets	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/jsx-wrap-multilines	Disallow missing parentheses around multiline JSX	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/key-spacing	Enforce consistent spacing between property names and type annotations in types and interfaces	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/keyword-spacing	Enforce consistent spacing before and after keywords	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/line-comment-position	Enforce position of line comments	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/linebreak-style	Enforce consistent linebreak style	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/lines-around-comment	Require empty lines around comments	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/lines-between-class-members	Require or disallow an empty line between class members	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/list-style	Enforce consistent spacing and line break styles inside brackets.	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/max-len	Enforce a maximum line length	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/max-statements-per-line	Enforce a maximum number of statements allowed per line	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/member-delimiter-style	Require a specific member delimiter style for interfaces and type literals	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/multiline-comment-style	Enforce a particular style for multiline comments	excluded	formatting family excluded (the formatter owns layout)		suggestion
+@stylistic/multiline-ternary	Enforce newlines between operands of ternary expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/new-parens	Enforce or disallow parentheses when invoking a constructor with no arguments	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/newline-per-chained-call	Require a newline after each call in a method chain	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-confusing-arrow	Disallow arrow functions where they could be confused with comparisons	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-extra-parens	Disallow unnecessary parentheses	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-extra-semi	Disallow unnecessary semicolons	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-floating-decimal	Disallow leading or trailing decimal points in numeric literals	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-mixed-operators	Disallow mixed binary operators	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-mixed-spaces-and-tabs	Disallow mixed spaces and tabs for indentation	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-multi-spaces	Disallow multiple spaces	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-multiple-empty-lines	Disallow multiple empty lines	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-tabs	Disallow all tabs	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-trailing-spaces	Disallow trailing whitespace at the end of lines	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/no-whitespace-before-property	Disallow whitespace before properties	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/nonblock-statement-body-position	Enforce the location of single-line statements	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/object-curly-newline	Enforce consistent line breaks after opening and before closing braces	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/object-curly-spacing	Enforce consistent spacing inside braces	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/object-property-newline	Enforce placing object properties on separate lines	excluded	formatting family excluded (the formatter owns layout)	deprecated	layout
+@stylistic/one-var-declaration-per-line	Require or disallow newlines around variable declarations	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/operator-linebreak	Enforce consistent linebreak style for operators	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/padded-blocks	Require or disallow padding within blocks	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/padding-line-between-statements	Require or disallow padding lines between statements	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/quote-props	Require quotes around object literal, type literal, interfaces and enums property names	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/quotes	Enforce the consistent use of either backticks, double, or single quotes	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/rest-spread-spacing	Enforce spacing between rest and spread operators and their expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/semi	Require or disallow semicolons instead of ASI	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/semi-spacing	Enforce consistent spacing before and after semicolons	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/semi-style	Enforce location of semicolons	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/space-before-blocks	Enforce consistent spacing before blocks	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/space-before-function-paren	Enforce consistent spacing before function parenthesis	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/space-in-parens	Enforce consistent spacing inside parentheses	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/space-infix-ops	Require spacing around infix operators	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/space-unary-ops	Enforce consistent spacing before or after unary operators	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/spaced-comment	Enforce consistent spacing after the `//` or `/*` in a comment	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/switch-colon-spacing	Enforce spacing around colons of switch statements	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/template-curly-spacing	Require or disallow spacing around embedded expressions of template strings	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/template-tag-spacing	Require or disallow spacing between template tags and their literals	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/type-annotation-spacing	Require consistent spacing around type annotations	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/type-generic-spacing	Enforces consistent spacing inside TypeScript type generics	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/type-named-tuple-spacing	Expect space before the type declaration in the named tuple	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/wrap-iife	Require parentheses around immediate `function` invocations	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/wrap-regex	Require parenthesis around regex literals	excluded	formatting family excluded (the formatter owns layout)		layout
+@stylistic/yield-star-spacing	Require or disallow spacing around the `*` in `yield*` expressions	excluded	formatting family excluded (the formatter owns layout)		layout
+@typescript-eslint/adjacent-overload-signatures	Require that function overload signatures be consecutive	native-other-name	suspicious.useAdjacentOverloadSignatures		suggestion
+@typescript-eslint/array-type	Require consistently using either `T[]` or `Array<T>` for arrays	native-other-name	style.useConsistentArrayType		suggestion
+@typescript-eslint/await-thenable	Disallow awaiting a value that is not a Thenable	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/ban-ts-comment	Disallow `@ts-<directive>` comments or require descriptions after directives	native-other-name	suspicious.noTsIgnore		problem
+@typescript-eslint/ban-tslint-comment	Disallow `// tslint:<rule-flag>` comments	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/class-literal-property-style	Enforce that literals on classes are exposed in a consistent style	gap	none		problem
+@typescript-eslint/class-methods-use-this	Enforce that class methods utilize `this`	native-other-name	useThisInClassMethods		suggestion
+@typescript-eslint/consistent-generic-constructors	Enforce specifying generic type arguments on type annotation or constructor name of a constructor call	gap	none		suggestion
+@typescript-eslint/consistent-indexed-object-style	Require or disallow the `Record` type	native-other-name	nursery.useConsistentIndexedObjectStyle		suggestion
+@typescript-eslint/consistent-return	Require `return` statements to either always or never specify values	native-other-name	nursery.noMixedReturns		suggestion
+@typescript-eslint/consistent-type-assertions	Enforce consistent usage of type assertions	gap	none		suggestion
+@typescript-eslint/consistent-type-definitions	Enforce type definitions to consistently use either `interface` or `type`	native-other-name	style.useConsistentTypeDefinitions		suggestion
+@typescript-eslint/consistent-type-exports	Enforce consistent usage of type exports	native-other-name	style.useExportType		suggestion
+@typescript-eslint/consistent-type-imports	Enforce consistent usage of type imports	native-other-name	style.useImportType		suggestion
+@typescript-eslint/default-param-last	Enforce default parameters to be last	native-other-name	style.useDefaultParameterLast		suggestion
+@typescript-eslint/dot-notation	Enforce dot notation whenever possible	native-other-name	complexity.useLiteralKeys		suggestion
+@typescript-eslint/explicit-function-return-type	Require explicit return types on functions and class methods	native-other-name	nursery.useExplicitReturnType,nursery.useExplicitType		problem
+@typescript-eslint/explicit-member-accessibility	Require explicit accessibility modifiers on class properties and methods	native-other-name	style.useConsistentMemberAccessibility		problem
+@typescript-eslint/explicit-module-boundary-types	Require explicit return and argument types on exported functions' and classes' public class methods	native-other-name	nursery.useExplicitType		problem
+@typescript-eslint/init-declarations	Require or disallow initialization in variable declarations	gap	none		suggestion
+@typescript-eslint/max-params	Enforce a maximum number of parameters in function definitions	native-other-name	complexity.useMaxParams		suggestion
+@typescript-eslint/member-ordering	Require a consistent member declaration order	out-of-reach	ordering		suggestion
+@typescript-eslint/method-signature-style	Enforce using a particular method signature syntax	native-other-name	style.useConsistentMethodSignatures		suggestion
+@typescript-eslint/naming-convention	Enforce naming conventions for everything across a codebase	native-other-name	style.useNamingConvention.level,style.useNamingConvention.options		suggestion
+@typescript-eslint/no-array-constructor	Disallow generic `Array` constructors	native-other-name	style.useArrayLiterals		suggestion
+@typescript-eslint/no-array-delete	Disallow using the `delete` operator on array values	native-other-name	nursery.noArrayDelete		problem
+@typescript-eslint/no-base-to-string	Require `.toString()` and `.toLocaleString()` to only be called on objects which provide useful information when stringified	native-other-name	nursery.noBaseToString		suggestion
+@typescript-eslint/no-confusing-non-null-assertion	Disallow non-null assertion in locations that may be confusing	excluded	formatter: Biome 2.6.10 reports it as obsolete or covered by a formatter option		problem
+@typescript-eslint/no-confusing-void-expression	Require expressions of type void to appear in statement position	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-deprecated	Disallow using code marked as `@deprecated`	native-other-name	suspicious.noDeprecatedImports		problem
+@typescript-eslint/no-dupe-class-members	Disallow duplicate class members	native-other-name	suspicious.noDuplicateClassMembers		problem
+@typescript-eslint/no-duplicate-enum-values	Disallow duplicate enum member values	native-other-name	suspicious.noDuplicateEnumValues		problem
+@typescript-eslint/no-duplicate-type-constituents	Disallow duplicate constituents of union or intersection types	native-other-name	nursery.noDuplicateTypeConstituents		suggestion
+@typescript-eslint/no-dynamic-delete	Disallow using the `delete` operator on computed key expressions	native-other-name	nursery.noDynamicDelete		suggestion
+@typescript-eslint/no-empty-function	Disallow empty functions	native-other-name	suspicious.noEmptyBlockStatements		suggestion
+@typescript-eslint/no-empty-interface	Disallow the declaration of empty interfaces	native-other-name	suspicious.noEmptyInterface	deprecated	suggestion
+@typescript-eslint/no-empty-object-type	Disallow accidentally using the "empty object" type	native-other-name	complexity.noBannedTypes		suggestion
+@typescript-eslint/no-explicit-any	Disallow the `any` type	native-other-name	suspicious.noExplicitAny		suggestion
+@typescript-eslint/no-extra-non-null-assertion	Disallow extra non-null assertions	native-other-name	suspicious.noExtraNonNullAssertion		problem
+@typescript-eslint/no-extraneous-class	Disallow classes used as namespaces	native-other-name	complexity.noStaticOnlyClass		suggestion
+@typescript-eslint/no-floating-promises	Require Promise-like statements to be handled appropriately	native-other-name	nursery.noFloatingPromises		problem
+@typescript-eslint/no-for-in-array	Disallow iterating over an array with a for-in loop	native-other-name	suspicious.noForIn		problem
+@typescript-eslint/no-generated-empty-object-type	Disallow type operations that resolve to the "empty object" type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-implied-eval	Disallow the use of `eval()`-like functions	native-other-name	nursery.noImpliedEval		suggestion
+@typescript-eslint/no-import-type-side-effects	Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers	gap	none (closest: useImportType)		problem
+@typescript-eslint/no-inferrable-types	Disallow explicit type declarations for variables or parameters initialized to a number, string, or boolean	native-other-name	style.noInferrableTypes		suggestion
+@typescript-eslint/no-invalid-this	Disallow `this` keywords outside of classes or class-like objects	native	noInvalidThis		suggestion
+@typescript-eslint/no-invalid-void-type	Disallow `void` type outside of generic or return types	native-other-name	suspicious.noConfusingVoidType		problem
+@typescript-eslint/no-loop-func	Disallow function declarations that contain unsafe references inside loop statements	native-other-name	suspicious.noLoopFunc	deprecated	suggestion
+@typescript-eslint/no-loss-of-precision	Disallow literal numbers that lose precision	native-other-name	correctness.noPrecisionLoss	deprecated	problem
+@typescript-eslint/no-magic-numbers	Disallow magic numbers	native-other-name	style.noMagicNumbers		suggestion
+@typescript-eslint/no-meaningless-void-operator	Disallow the `void` operator except when used to discard a value	native-other-name	nursery.noMeaninglessVoidOperator		suggestion
+@typescript-eslint/no-misused-new	Enforce valid definition of `new` and `constructor`	native-other-name	suspicious.noMisleadingInstantiator		problem
+@typescript-eslint/no-misused-promises	Disallow Promises in places not designed to handle them	native-other-name	nursery.noMisusedPromises		problem
+@typescript-eslint/no-misused-spread	Disallow using the spread operator when it might cause unexpected behavior	native-other-name	nursery.noMisusedSpread		problem
+@typescript-eslint/no-mixed-enums	Disallow enums from having both number and string members	native-other-name	style.useConsistentEnumValueType		problem
+@typescript-eslint/no-namespace	Disallow TypeScript namespaces	native-other-name	style.noNamespace		suggestion
+@typescript-eslint/no-non-null-asserted-nullish-coalescing	Disallow non-null assertions in the left operand of a nullish coalescing operator	gap	none (closest: noNonNullAssertedOptionalChain)		problem
+@typescript-eslint/no-non-null-asserted-optional-chain	Disallow non-null assertions after an optional chain expression	native-other-name	suspicious.noNonNullAssertedOptionalChain		problem
+@typescript-eslint/no-non-null-assertion	Disallow non-null assertions using the `!` postfix operator	native-other-name	style.noNonNullAssertion		problem
+@typescript-eslint/no-redeclare	Disallow variable redeclaration	native-other-name	suspicious.noRedeclare		suggestion
+@typescript-eslint/no-redundant-type-constituents	Disallow members of unions and intersections that do nothing or override type information	native-other-name	nursery.noRedundantTypeConstituents		suggestion
+@typescript-eslint/no-require-imports	Disallow invocation of `require()`	native-other-name	style.noCommonJs		problem
+@typescript-eslint/no-restricted-imports	Disallow specified modules when loaded by `import`	native-other-name	style.noRestrictedImports	deprecated	suggestion
+@typescript-eslint/no-restricted-types	Disallow certain types	native-other-name	style.noRestrictedTypes		suggestion
+@typescript-eslint/no-shadow	Disallow variable declarations from shadowing variables declared in the outer scope	native-other-name	suspicious.noShadow.level,suspicious.noShadow.options		suggestion
+@typescript-eslint/no-this-alias	Disallow aliasing `this`	native-other-name	complexity.noUselessThisAlias		suggestion
+@typescript-eslint/no-type-alias	Disallow type aliases	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+@typescript-eslint/no-unnecessary-boolean-literal-compare	Disallow unnecessary equality comparisons against boolean literals	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/no-unnecessary-condition	Disallow conditionals where the type is always truthy or always falsy	native-other-name	suspicious.noUnnecessaryConditions		suggestion
+@typescript-eslint/no-unnecessary-parameter-property-assignment	Disallow unnecessary assignment of constructor property parameter	native-other-name	nursery.noUselessParameterPropertyAssignment		suggestion
+@typescript-eslint/no-unnecessary-qualifier	Disallow unnecessary namespace qualifiers	native-other-name	nursery.noUselessQualifier		suggestion
+@typescript-eslint/no-unnecessary-template-expression	Disallow unnecessary template expressions	native-other-name	complexity.noUnnecessaryTemplateExpression		suggestion
+@typescript-eslint/no-unnecessary-type-arguments	Disallow type arguments that are equal to the default	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/no-unnecessary-type-assertion	Disallow type assertions that do not change the type of an expression	native-other-name	nursery.noUselessTypeAssertion		suggestion
+@typescript-eslint/no-unnecessary-type-constraint	Disallow unnecessary constraints on generic types	native-other-name	complexity.noUselessTypeConstraint		suggestion
+@typescript-eslint/no-unnecessary-type-conversion	Disallow conversion idioms when they do not change the type or value of the expression	native-other-name	nursery.noUselessTypeConversion		suggestion
+@typescript-eslint/no-unnecessary-type-parameters	Disallow type parameters that aren't used multiple times	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-argument	Disallow calling a function with a value with type `any`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-assignment	Disallow assigning a value with type `any` to variables and properties	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-call	Disallow calling a value with type `any`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-class-instance-assignment	Disallow assigning non-instance values to class instance typed locations	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-declaration-merging	Disallow unsafe declaration merging	native-other-name	suspicious.noUnsafeDeclarationMerging		problem
+@typescript-eslint/no-unsafe-enum-assignment	Disallow assigning non-enum values to enum typed locations	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-enum-comparison	Disallow comparing an enum value with a non-enum value	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/no-unsafe-function-type	Disallow using the unsafe built-in Function type	native-other-name	complexity.noBannedTypes		problem
+@typescript-eslint/no-unsafe-member-access	Disallow member access on a value with type `any`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-return	Disallow returning a value with type `any` from a function	native-other-name	nursery.noUnsafeReturn		problem
+@typescript-eslint/no-unsafe-type-assertion	Disallow type assertions that narrow a type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/no-unsafe-unary-minus	Require unary negation to take a number	native-other-name	nursery.noUnsafeUnaryMinus		problem
+@typescript-eslint/no-unused-expressions	Disallow unused expressions	native	noUnusedExpressions		suggestion
+@typescript-eslint/no-unused-private-class-members	Disallow unused private class members	native	noUnusedPrivateClassMembers		problem
+@typescript-eslint/no-unused-vars	Disallow unused variables	native-other-name	correctness.noUnusedVariables.level,correctness.noUnusedVariables.options		problem
+@typescript-eslint/no-use-before-define	Disallow the use of variables before they are defined	native-other-name	correctness.noInvalidUseBeforeDeclaration		problem
+@typescript-eslint/no-useless-constructor	Disallow unnecessary constructors	native-other-name	complexity.noUselessConstructor		problem
+@typescript-eslint/no-useless-default-assignment	Disallow default values that will never be used	native-other-name	nursery.noUselessDefaultAssignment		suggestion
+@typescript-eslint/no-useless-empty-export	Disallow empty exports that don't change anything in a module file	native-other-name	complexity.noUselessEmptyExport		suggestion
+@typescript-eslint/no-var-requires	Disallow `require` statements except in import statements	native-other-name	style.noCommonJs	deprecated	problem
+@typescript-eslint/no-wrapper-object-types	Disallow using confusing built-in primitive class wrappers	native-other-name	complexity.noBannedTypes		problem
+@typescript-eslint/non-nullable-type-assertion-style	Enforce non-null assertions over explicit type assertions	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/only-throw-error	Disallow throwing non-`Error` values as exceptions	native-other-name	style.useThrowOnlyError		problem
+@typescript-eslint/parameter-properties	Require or disallow parameter properties in class constructors	native-other-name	style.noParameterProperties		problem
+@typescript-eslint/prefer-as-const	Enforce the use of `as const` over literal type	native-other-name	style.useAsConstAssertion		suggestion
+@typescript-eslint/prefer-destructuring	Require destructuring from arrays and/or objects	native-other-name	style.useDestructuring		suggestion
+@typescript-eslint/prefer-enum-initializers	Require each enum member value to be explicitly initialized	native-other-name	style.useEnumInitializers		suggestion
+@typescript-eslint/prefer-find	Enforce the use of Array.prototype.find() over Array.prototype.filter() followed by [0] when looking for a single result	native-other-name	complexity.useArrayFind		suggestion
+@typescript-eslint/prefer-for-of	Enforce the use of `for-of` loop over the standard `for` loop where possible	native-other-name	style.useForOf		suggestion
+@typescript-eslint/prefer-function-type	Enforce using function types instead of interfaces with call signatures	native-other-name	style.useShorthandFunctionType		suggestion
+@typescript-eslint/prefer-includes	Enforce `includes` method over `indexOf` method	native-other-name	nursery.useIncludes		suggestion
+@typescript-eslint/prefer-literal-enum-member	Require all enum members to be literal values	native-other-name	style.useLiteralEnumMembers		suggestion
+@typescript-eslint/prefer-namespace-keyword	Require using `namespace` keyword over `module` keyword to declare custom TypeScript modules	native-other-name	suspicious.useNamespaceKeyword		suggestion
+@typescript-eslint/prefer-nullish-coalescing	Enforce using the nullish coalescing operator instead of logical assignments or chaining	native-other-name	nursery.useNullishCoalescing		suggestion
+@typescript-eslint/prefer-optional-chain	Enforce using concise optional chain expressions instead of chained logical ands, negated logical ors, or empty objects	native-other-name	complexity.useOptionalChain		suggestion
+@typescript-eslint/prefer-promise-reject-errors	Require using Error objects as Promise rejection reasons	native-other-name	nursery.usePromiseRejectErrors		suggestion
+@typescript-eslint/prefer-readonly	Require private members to be marked as `readonly` if they're never modified outside of the constructor	native-other-name	style.useReadonlyClassProperties		suggestion
+@typescript-eslint/prefer-readonly-parameter-types	Require function parameters to be typed as `readonly` to prevent accidental mutation of inputs	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/prefer-reduce-type-parameter	Enforce using type parameter when calling `Array#reduce` instead of using a type assertion	native-other-name	style.useReduceTypeParameter		problem
+@typescript-eslint/prefer-regexp-exec	Enforce `RegExp#exec` over `String#match` if no global flag is provided	native-other-name	nursery.useRegexpExec		suggestion
+@typescript-eslint/prefer-return-this-type	Enforce that `this` is used when only `this` type is returned	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/prefer-string-starts-ends-with	Enforce using `String#startsWith` and `String#endsWith` over other equivalent methods of checking substrings	native-other-name	nursery.useStringStartsEndsWith		suggestion
+@typescript-eslint/prefer-ts-expect-error	Enforce using `@ts-expect-error` over `@ts-ignore`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+@typescript-eslint/promise-function-async	Require any function or method that returns a Promise to be marked async	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+@typescript-eslint/related-getter-setter-pairs	Enforce that `get()` types should be assignable to their equivalent `set()` type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/require-array-sort-compare	Require `Array#sort` and `Array#toSorted` calls to always provide a `compareFunction`	native-other-name	suspicious.useArraySortCompare		problem
+@typescript-eslint/require-await	Disallow async functions which do not return promises and have no `await` expression	native-other-name	suspicious.useAwait		suggestion
+@typescript-eslint/restrict-plus-operands	Require both operands of addition to be the same type and be `bigint`, `number`, or `string`	native-other-name	nursery.noUnsafePlusOperands		problem
+@typescript-eslint/restrict-template-expressions	Enforce template literal expressions to be of `string` type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/return-await	Enforce consistent awaiting of returned promises	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/sort-type-constituents	Enforce constituents of a type union/intersection to be sorted alphabetically	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+@typescript-eslint/strict-boolean-expressions	Disallow certain types in boolean expressions	native-other-name	nursery.useStrictBooleanExpressions		suggestion
+@typescript-eslint/strict-void-return	Disallow passing a value-returning function in a position accepting a void function	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/switch-exhaustiveness-check	Require switch-case statements to be exhaustive	native-other-name	nursery.useExhaustiveSwitchCases.level,nursery.useExhaustiveSwitchCases.options		suggestion
+@typescript-eslint/triple-slash-reference	Disallow certain triple slash directives in favor of ES6-style import declarations	native-other-name	nursery.noTripleSlashReference		suggestion
+@typescript-eslint/typedef	Require type annotations in certain places	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+@typescript-eslint/unbound-method	Enforce unbound methods are called with their expected scope	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+@typescript-eslint/unified-signatures	Disallow two overloads that could be unified into one with a union or an optional/rest parameter	native-other-name	style.useUnifiedTypeSignatures		suggestion
+@typescript-eslint/use-unknown-in-catch-callback-variable	Enforce typing arguments in Promise rejection callbacks as `unknown`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+compat/compat	Ensure cross-browser API compatibility	excluded	single dead rule, no maintained source		problem
+import-x/avoid-barrel-files	Forbid authoring of barrel files.	native-other-name	noBarrelFile		suggestion
+import-x/avoid-importing-barrel-files	Forbid importing barrel files.	out-of-reach	module-resolution		problem
+import-x/avoid-namespace-import	Forbid namespace imports.	native-other-name	noNamespaceImport		suggestion
+import-x/avoid-re-export-all	Forbid re-exporting * from a module.	native-other-name	noReExportAll		suggestion
+import-x/consistent-type-specifier-style	Enforce or ban the use of inline type-only markers for named imports.	gap	none (closest: useImportType)		suggestion
+import-x/default	Ensure a default export is present, given a default import.	out-of-reach	module-resolution		problem
+import-x/dynamic-import-chunkname	Enforce a leading comment with the webpackChunkName for dynamic imports.	out-of-reach	comments		suggestion
+import-x/export	Forbid any invalid exports, i.e. re-export of the same name.	native-other-name	noDuplicateExports		problem
+import-x/exports-last	Ensure all exports appear after other statements.	native-other-name	useExportsLast		suggestion
+import-x/extensions	Ensure consistent use of file extension within the import path.	native-other-name	useImportExtensions		suggestion
+import-x/first	Ensure all imports appear before other statements.	native-other-name	useImportsFirst		suggestion
+import-x/group-exports	Prefer named exports to be grouped together in a single export declaration.	gap	none		suggestion
+import-x/imports-first	Replaced by `import-x/first`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+import-x/max-dependencies	Enforce the maximum number of dependencies a module can have.	gap	none		suggestion
+import-x/named	Ensure named imports correspond to a named export in the remote file.	out-of-reach	module-resolution		problem
+import-x/namespace	Ensure imported namespaces contain dereferenced properties as they are dereferenced.	out-of-reach	module-resolution		problem
+import-x/newline-after-import	Enforce a newline after import statements.	excluded	layout rule: the formatter owns it		layout
+import-x/no-absolute-path	Forbid import of modules using absolute paths.	gap	none		suggestion
+import-x/no-amd	Forbid AMD `require` and `define` calls.	native	noAmd		suggestion
+import-x/no-anonymous-default-export	Forbid anonymous values as default exports.	gap	none (closest: useConsistentDefaultExportStyle)		suggestion
+import-x/no-commonjs	Forbid CommonJS `require` calls and `module.exports` or `exports.*`.	native	noCommonJs		suggestion
+import-x/no-cycle	Forbid a module from importing a module with a dependency path back to itself.	native-other-name	noImportCycles		suggestion
+import-x/no-default-export	Forbid default exports.	native	noDefaultExport		suggestion
+import-x/no-deprecated	Forbid imported names marked with `@deprecated` documentation tag.	native-other-name	noDeprecatedImports		suggestion
+import-x/no-duplicates	Forbid repeated import of the same module in multiple places.	gap	none		problem
+import-x/no-dynamic-require	Forbid `require()` calls with expressions.	native	noDynamicRequire		suggestion
+import-x/no-empty-named-blocks	Forbid empty named import blocks.	gap	none		suggestion
+import-x/no-extraneous-dependencies	Forbid the use of extraneous packages.	native-other-name	noUndeclaredDependencies		problem
+import-x/no-import-module-exports	Forbid import statements with CommonJS module.exports.	gap	none (closest: noCommonJs)		problem
+import-x/no-internal-modules	Forbid importing the submodules of other modules.	out-of-reach	module-resolution		suggestion
+import-x/no-mutable-exports	Forbid the use of mutable exports with `var` or `let`.	native	noMutableExports		suggestion
+import-x/no-named-as-default	Forbid use of exported name as identifier of default export.	out-of-reach	module-resolution		problem
+import-x/no-named-as-default-member	Forbid use of exported name as property of default export.	out-of-reach	module-resolution		suggestion
+import-x/no-named-default	Forbid named default exports.	gap	none		suggestion
+import-x/no-named-export	Forbid named exports.	gap	none (closest: noDefaultExport)		suggestion
+import-x/no-namespace	Forbid namespace (a.k.a. "wildcard" `*`) imports.	native-other-name	noNamespaceImport		suggestion
+import-x/no-nodejs-modules	Forbid Node.js builtin modules.	native	noNodejsModules		suggestion
+import-x/no-relative-packages	Forbid importing packages through relative paths.	out-of-reach	module-resolution		suggestion
+import-x/no-relative-parent-imports	Forbid importing modules from parent directories.	gap	none		suggestion
+import-x/no-rename-default	Forbid importing a default export by a different name.	out-of-reach	module-resolution		suggestion
+import-x/no-restricted-paths	Enforce which files can be imported in a given folder.	out-of-reach	file-path		problem
+import-x/no-self-import	Forbid a module from importing itself.	native	noSelfImport		problem
+import-x/no-self-package-import	Forbid a package from importing itself through its own `exports` map.	out-of-reach	filesystem		suggestion
+import-x/no-unassigned-import	Forbid unassigned imports.	gap	none		suggestion
+import-x/no-unresolved	Ensure imports point to a file/module that can be resolved.	out-of-reach	module-resolution		problem
+import-x/no-unused-modules	Forbid modules without exports, or exports without matching import in another module.	out-of-reach	cross-file		suggestion
+import-x/no-useless-path-segments	Forbid unnecessary path segments in import and require statements.	out-of-reach	module-resolution		suggestion
+import-x/no-webpack-loader-syntax	Forbid webpack loader syntax in imports.	gap	none		problem
+import-x/order	Enforce a convention in module import order.	out-of-reach	ordering		suggestion
+import-x/prefer-default-export	Prefer a default export if module exports a single name or multiple names.	gap	none		suggestion
+import-x/prefer-namespace-import	Enforce using namespace imports for specific modules, like `react`/`react-dom`, etc.	gap	none		problem
+import-x/unambiguous	Forbid potentially ambiguous parse goal (`script` vs. `module`).	gap	none		suggestion
+jsdoc/check-access	Checks that `@access` tags have a valid value.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-alignment	Reports invalid alignment of JSDoc block asterisks.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/check-examples	@deprecated - Use `getJsdocProcessorPlugin` processor; ensures that (JavaScript) samples within `@example` tags adhere to ESLint rules.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-indentation	Reports invalid padding inside JSDoc blocks.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/check-line-alignment	Reports invalid alignment of JSDoc block lines.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/check-param-names	Checks for dupe `@param` names, that nested param names have roots, and that parameter names in function declarations match JSDoc param names.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-property-names	Ensures that property names in JSDoc are not duplicated on the same block and that nested properties have defined roots.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-syntax	Reports against syntax not valid for the mode (e.g., Google Closure Compiler in non-Closure mode).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-tag-names	Reports invalid block tag names.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-template-names	Checks that any `@template` names are actually used in the connected `@typedef` or type alias.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-types	Reports types deemed invalid (customizable and with defaults, for preventing and/or recommending replacements).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/check-values	This rule checks the values for a handful of tags: `@version`, `@since`, `@license` and `@author`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/convert-to-jsdoc-comments	Converts non-JSDoc comments preceding or following nodes into JSDoc ones	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/empty-tags	Checks tags that are expected to be empty (e.g., `@abstract` or `@async`), reporting if they have content	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/escape-inline-tags	Reports use of JSDoc tags in non-tag positions (in the default "typescript" mode).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/implements-on-classes	Prohibits use of `@implements` on non-constructor functions (to enforce the tag only being used on classes/constructors).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/imports-as-dependencies	Reports if JSDoc `import()` statements point to a package which is not listed in `dependencies` or `devDependencies`	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/informative-docs	This rule reports doc comments that only restate their attached name.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/lines-before-block	Enforces minimum number of newlines before JSDoc comment blocks	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/match-description	Enforces a regular expression pattern on descriptions.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/match-name	Reports the name portion of a JSDoc tag if matching or not matching a given regular expression.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/multiline-blocks	Controls how and whether JSDoc blocks can be expressed as single or multiple line blocks.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-bad-blocks	This rule checks for multi-line-style comments which fail to meet the criteria of a JSDoc block.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/no-blank-block-descriptions	If tags are present, this rule will prevent empty lines in the block description. If no tags are present, this rule will prevent extra empty lines in the block description.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/no-blank-blocks	Removes empty blocks with nothing but possibly line breaks	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-defaults	This rule reports defaults being used on the relevant portion of `@param` or `@default`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-missing-syntax	Reports when certain comment structures are always expected.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-multi-asterisks	Prevents use of multiple asterisks at the beginning of lines.	native-other-name	correctness.useSingleJsDocAsterisk		suggestion
+jsdoc/no-restricted-syntax	Reports when certain comment structures are present.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-types	This rule reports types being used on `@param` or `@returns` (redundant with TypeScript).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-undefined-types	Besides some expected built-in types, prohibits any types not specified as globals or within `@typedef`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/no-unnecessary-type-assertion	Reports redundant @type tags that match or broaden the naturally inferred TypeScript type.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/normalize-see-links	Normalizes labeled links in `@see` tags to a canonical `{@link}` form.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/prefer-import-tag	Prefer `@import` tags to inline `import()` statements.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/reject-any-type	Reports use of `any` or `*` type	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/reject-function-type	Reports use of `Function` type	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-asterisk-prefix	Requires that each JSDoc line starts with an `*`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/require-description	Requires that all functions (and potentially other contexts) have a description.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-description-complete-sentence	Requires that block description, explicit `@description`, and `@param`/`@returns` tag descriptions are written in complete sentences.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-example	Requires that all functions (and potentially other contexts) have examples.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-file-overview	Checks that all files have one `@file`, `@fileoverview`, or `@overview` tag at the beginning of the file.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-hyphen-before-param-description	Requires a hyphen before the `@param` description (and optionally before `@property` descriptions).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		layout
+jsdoc/require-jsdoc	Checks for presence of JSDoc comments, on functions and potentially other contexts (optionally limited to exports).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-next-description	Requires a description for `@next` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-next-type	Requires a type for `@next` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-param	Requires that all function parameters are documented with a `@param` tag.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-param-description	Requires that each `@param` tag has a `description` value.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-param-name	Requires that all `@param` tags have names.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-param-type	Requires that each `@param` tag has a type value (in curly brackets).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-property	Requires that all `@typedef` and `@namespace` tags have `@property` when their type is a plain `object`, `Object`, or `PlainObject`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-property-description	Requires that each `@property` tag has a `description` value.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-property-name	Requires that all `@property` tags have names.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-property-type	Requires that each `@property` tag has a type value (in curly brackets).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-rejects	Requires that Promise rejections are documented with `@rejects` tags.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-returns	Requires that returns are documented with `@returns`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-returns-check	Requires a return statement in function body if a `@returns` tag is specified in JSDoc comment(and reports if multiple `@returns` tags are present).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-returns-description	Requires that the `@returns` tag has a `description` value (not including `void`/`undefined` type returns).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-returns-type	Requires that `@returns` tag has type value (in curly brackets).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-tags	Requires tags be present, optionally for specific contexts	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-template	Requires `@template` tags be present when type parameters are used.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-template-description	Requires a description for `@template` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-throws	Requires that throw statements are documented with `@throws` tags.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-throws-description	Requires a description for `@throws` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-throws-type	Requires a type for `@throws` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-yields	Requires yields are documented with `@yields` tags.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-yields-check	Ensures that if a `@yields` is present that a `yield` (or `yield` with a value) is present in the function body (or that if a `@next` is present that there is a yield with a return value present).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-yields-description	Requires a description for `@yields` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/require-yields-type	Requires a type for `@yields` tags	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/sort-tags	Sorts tags by a specified sequence according to tag name, optionally adding line breaks between tag groups.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/tag-lines	Enforces lines (or no lines) before, after, or between tags.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/text-escaping	Auto-escape certain characters that are input within block and tag descriptions.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/ts-ban-ts-comment	Disallows (or requires descriptions for) `@ts-<directive>` comments, mirroring `@typescript-eslint/ban-ts-comment`.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/ts-method-signature-style	Prefers either function properties or method signatures	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/ts-no-empty-object-type	Warns against use of the empty object type	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/ts-no-unnecessary-template-expression	Catches unnecessary template expressions such as string expressions within a template literal.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/ts-prefer-function-type	Prefers function types over call signatures when there are no other properties.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/type-formatting	Formats JSDoc type values.	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+jsdoc/valid-types	Requires all types/namepaths to be valid JSDoc, Closure compiler, or TypeScript types (configurable in settings).	excluded	documentation family excluded (JSDoc text formatting, not code quality)		suggestion
+n/callback-return	require `return` statements after callbacks	gap	none		suggestion
+n/exports-style	enforce either `module.exports` or `exports`	gap	none (closest: noCommonJs)		suggestion
+n/file-extension-in-import	enforce the style of file extensions in `import` declarations	native-other-name	useImportExtensions		suggestion
+n/global-require	require `require()` calls to be placed at top-level module scope	native-other-name	nursery.useTopLevelRequire		suggestion
+n/handle-callback-err	require error handling in callbacks	gap	none		suggestion
+n/hashbang	require correct usage of hashbang	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+n/no-callback-literal	enforce Node.js-style error-first callback pattern is followed	gap	none		problem
+n/no-deprecated-api	disallow deprecated APIs	native-other-name	nursery.noBufferConstructor		problem
+n/no-exports-assign	disallow the assignment to `exports`	gap	none		problem
+n/no-extraneous-import	disallow `import` declarations which import extraneous modules	native-other-name	noUndeclaredDependencies		problem
+n/no-extraneous-require	disallow `require()` expressions which import extraneous modules	native-other-name	noUndeclaredDependencies		problem
+n/no-hide-core-modules	disallow third-party modules which are hiding core modules	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+n/no-missing-import	disallow `import` declarations which import missing modules	out-of-reach	module-resolution		problem
+n/no-missing-require	disallow `require()` expressions which import missing modules	out-of-reach	module-resolution		problem
+n/no-mixed-requires	disallow `require` calls to be mixed with regular variable declarations	gap	none		suggestion
+n/no-new-require	disallow `new` operators with calls to `require`	native-other-name	nursery.noNewRequire		suggestion
+n/no-path-concat	disallow string concatenation with `__dirname`, `__filename`, and `import.meta` paths	native-other-name	nursery.noPathConcat		suggestion
+n/no-process-env	disallow the use of `process.env`	native-other-name	style.noProcessEnv		suggestion
+n/no-process-exit	disallow the use of `process.exit()`	native-other-name	nursery.noProcessExit		suggestion
+n/no-restricted-import	disallow specified modules when loaded by `import` declarations	native-other-name	noRestrictedImports		suggestion
+n/no-restricted-require	disallow specified modules when loaded by `require`	native-other-name	noRestrictedImports		suggestion
+n/no-sync	disallow synchronous methods	native-other-name	nursery.noSyncMethods		suggestion
+n/no-top-level-await	disallow top-level `await` in published modules	out-of-reach	filesystem		problem
+n/no-unpublished-bin	disallow `bin` files that npm ignores	out-of-reach	filesystem		problem
+n/no-unpublished-import	disallow `import` declarations which import private modules	out-of-reach	filesystem		problem
+n/no-unpublished-require	disallow `require()` expressions which import private modules	out-of-reach	filesystem		problem
+n/no-unsupported-features/es-builtins	disallow unsupported ECMAScript built-ins on the specified version	out-of-reach	filesystem		problem
+n/no-unsupported-features/es-syntax	disallow unsupported ECMAScript syntax on the specified version	out-of-reach	filesystem		problem
+n/no-unsupported-features/node-builtins	disallow unsupported Node.js built-in APIs on the specified version	out-of-reach	filesystem		problem
+n/prefer-global/buffer	enforce either `Buffer` or `require("buffer").Buffer`	gap	none		suggestion
+n/prefer-global/console	enforce either `console` or `require("console")`	gap	none		suggestion
+n/prefer-global/crypto	enforce either `crypto` or `require("crypto").webcrypto`	gap	none		suggestion
+n/prefer-global/process	enforce either `process` or `require("process")`	gap	none		suggestion
+n/prefer-global/text-decoder	enforce either `TextDecoder` or `require("util").TextDecoder`	gap	none		suggestion
+n/prefer-global/text-encoder	enforce either `TextEncoder` or `require("util").TextEncoder`	gap	none		suggestion
+n/prefer-global/timers	enforce either global timer functions or `require("timers")`	gap	none		suggestion
+n/prefer-global/url	enforce either `URL` or `require("url").URL`	gap	none		suggestion
+n/prefer-global/url-search-params	enforce either `URLSearchParams` or `require("url").URLSearchParams`	gap	none		suggestion
+n/prefer-import/assert-strict	enforce using `node:assert/strict` instead of `node:assert`.	native-other-name	useNodeAssertStrict		suggestion
+n/prefer-node-protocol	enforce using the `node:` protocol when importing Node.js builtin modules.	native-other-name	style.useNodejsImportProtocol		suggestion
+n/prefer-process-get-builtin-module	enforce using `process.getBuiltinModule()` to load Node.js built-in modules	gap	none (closest: useNodejsImportProtocol)		suggestion
+n/prefer-promises/dns	enforce `require("dns").promises`	gap	none		suggestion
+n/prefer-promises/fs	enforce `require("fs").promises`	gap	none		suggestion
+n/process-exit-as-throw	require that `process.exit()` expressions use the same code path as `throw`	gap	none		problem
+n/require-child-process-timeout	require a timeout or signal for child processes	gap	none		problem
+n/shebang	require correct usage of hashbang	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+perfectionist/sort-array-includes	Enforce sorted arrays before include method.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-arrays	Enforce sorted arrays.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-classes	Enforce sorted classes.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-constructor-parameters	Enforce sorted constructor parameters.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-decorators	Enforce sorted decorators.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-enums	Enforce sorted TypeScript enums.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-export-attributes	Enforce sorted export attributes.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-exports	Enforce sorted exports.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-heritage-clauses	Enforce sorted heritage clauses.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-import-attributes	Enforce sorted import attributes.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-imports	Enforce sorted imports.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-interfaces	Enforce sorted interface properties.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-intersection-types	Enforce sorted intersection types.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-jsx-props	Enforce sorted JSX props.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-maps	Enforce sorted Map elements.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-modules	Enforce sorted modules.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-named-exports	Enforce sorted named exports.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-named-imports	Enforce sorted named imports.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-object-types	Enforce sorted object types.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-objects	Enforce sorted objects.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-sets	Enforce sorted sets.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-switch-case	Enforce sorted switch cases.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-union-types	Enforce sorted union types.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+perfectionist/sort-variable-declarations	Enforce sorted variable declarations.	excluded	ordering-only family excluded (sorting is a formatter/assist concern)		suggestion
+promise/always-return	Require returning inside each `then()` to create readable and reusable Promise chains.	gap	none		problem
+promise/avoid-new	Disallow creating `new` promises outside of utility libs (use [util.promisify][] instead).	gap	none		suggestion
+promise/catch-or-return	Enforce the use of `catch()` on un-returned promises.	gap	none		problem
+promise/no-callback-in-promise	Disallow calling `cb()` inside of a `then()` (use [util.callbackify][] instead).	gap	none		suggestion
+promise/no-multiple-resolved	Disallow creating new promises with paths that resolve multiple times.	gap	none		problem
+promise/no-native	Require creating a `Promise` constructor before using it in an ES5 environment.	gap	none		suggestion
+promise/no-nesting	Disallow nested `then()` or `catch()` statements.	native-other-name	suspicious.noNestedPromises		suggestion
+promise/no-new-statics	Disallow calling `new` on a Promise static method.	gap	none		problem
+promise/no-promise-in-callback	Disallow using promises inside of callbacks.	gap	none		suggestion
+promise/no-return-in-finally	Disallow return statements in `finally()`.	native-other-name	nursery.noReturnInFinally		problem
+promise/no-return-wrap	Disallow wrapping values in `Promise.resolve` or `Promise.reject` when not needed.	gap	none		suggestion
+promise/param-names	Enforce consistent param names and ordering when creating new promises.	gap	none		suggestion
+promise/prefer-await-to-callbacks	Prefer `async`/`await` to the callback pattern.	gap	none		suggestion
+promise/prefer-await-to-then	Prefer `await` to `then()`/`catch()`/`finally()` for reading Promise values.	gap	none		suggestion
+promise/prefer-catch	Prefer `catch` to `then(a, b)`/`then(null, b)` for handling errors.	gap	none		suggestion
+promise/spec-only	Disallow use of non-standard Promise static methods.	gap	none		problem
+promise/valid-params	Enforces the proper number of arguments are passed to Promise functions.	gap	none		problem
+redundant-undefined/redundant-undefined	Forbids optional parameters to include an explicit `undefined` in their type and requires to use `undefined` in optional properties.	excluded	dead plugin (stale 2023), excluded		problem
+regexp/confusing-quantifier	disallow confusing quantifiers	out-of-reach	regex-ast		problem
+regexp/control-character-escape	enforce consistent escaping of control characters	out-of-reach	regex-ast		suggestion
+regexp/grapheme-string-literal	enforce single grapheme in string literal	out-of-reach	regex-ast		suggestion
+regexp/hexadecimal-escape	enforce consistent usage of hexadecimal escape	out-of-reach	regex-ast		suggestion
+regexp/letter-case	enforce into your favorite case	excluded	layout rule: the formatter owns it		layout
+regexp/match-any	enforce match any character style	out-of-reach	regex-ast		suggestion
+regexp/negation	enforce use of escapes on negation	out-of-reach	regex-ast		suggestion
+regexp/no-contradiction-with-assertion	disallow elements that contradict assertions	out-of-reach	regex-ast		problem
+regexp/no-control-character	disallow control characters	native-other-name	noControlCharactersInRegex		suggestion
+regexp/no-dupe-characters-character-class	disallow duplicate characters in the RegExp character class	out-of-reach	regex-ast		suggestion
+regexp/no-dupe-disjunctions	disallow duplicate disjunctions	out-of-reach	regex-ast		suggestion
+regexp/no-empty-alternative	disallow alternatives without elements	out-of-reach	regex-ast		problem
+regexp/no-empty-capturing-group	disallow capturing group that captures empty.	out-of-reach	regex-ast		suggestion
+regexp/no-empty-character-class	disallow character classes that match no characters	native-other-name	noEmptyCharacterClassInRegex		suggestion
+regexp/no-empty-group	disallow empty group	out-of-reach	regex-ast		suggestion
+regexp/no-empty-lookarounds-assertion	disallow empty lookahead assertion or empty lookbehind assertion	out-of-reach	regex-ast		suggestion
+regexp/no-empty-string-literal	disallow empty string literals in character classes	out-of-reach	regex-ast		suggestion
+regexp/no-escape-backspace	disallow escape backspace (`[\b]`)	out-of-reach	regex-ast		suggestion
+regexp/no-extra-lookaround-assertions	disallow unnecessary nested lookaround assertions	out-of-reach	regex-ast		suggestion
+regexp/no-invalid-regexp	disallow invalid regular expression strings in `RegExp` constructors	out-of-reach	regex-ast		problem
+regexp/no-invisible-character	disallow invisible raw character	gap	none (closest: noControlCharactersInRegex)		suggestion
+regexp/no-lazy-ends	disallow lazy quantifiers at the end of an expression	out-of-reach	regex-ast		problem
+regexp/no-legacy-features	disallow legacy RegExp features	gap	none		suggestion
+regexp/no-misleading-capturing-group	disallow capturing groups that do not behave as one would expect	out-of-reach	regex-ast		problem
+regexp/no-misleading-unicode-character	disallow multi-code-point characters in character classes and quantifiers	native-other-name	noMisleadingCharacterClass		problem
+regexp/no-missing-g-flag	disallow missing `g` flag in patterns used in `String#matchAll` and `String#replaceAll`	native-other-name	useGlobalRegexInMatchAll		problem
+regexp/no-non-standard-flag	disallow non-standard flags	gap	none		suggestion
+regexp/no-obscure-range	disallow obscure character ranges	out-of-reach	regex-ast		suggestion
+regexp/no-octal	disallow octal escape sequence	out-of-reach	regex-ast		suggestion
+regexp/no-optional-assertion	disallow optional assertions	out-of-reach	regex-ast		problem
+regexp/no-potentially-useless-backreference	disallow backreferences that reference a group that might not be matched	out-of-reach	regex-ast		problem
+regexp/no-standalone-backslash	disallow standalone backslashes (`\`)	out-of-reach	regex-ast		suggestion
+regexp/no-super-linear-backtracking	disallow exponential and polynomial backtracking	out-of-reach	regex-ast		problem
+regexp/no-super-linear-move	disallow quantifiers that cause quadratic moves	out-of-reach	regex-ast		problem
+regexp/no-trivially-nested-assertion	disallow trivially nested assertions	out-of-reach	regex-ast		suggestion
+regexp/no-trivially-nested-quantifier	disallow nested quantifiers that can be rewritten as one quantifier	out-of-reach	regex-ast		suggestion
+regexp/no-unused-capturing-group	disallow unused capturing group	out-of-reach	regex-ast		suggestion
+regexp/no-useless-assertions	disallow assertions that are known to always accept (or reject)	out-of-reach	regex-ast		problem
+regexp/no-useless-backreference	disallow useless backreferences in regular expressions	native-other-name	suspicious.noUselessRegexBackrefs		suggestion
+regexp/no-useless-character-class	disallow character class with one character	out-of-reach	regex-ast		suggestion
+regexp/no-useless-dollar-replacements	disallow useless `$` replacements in replacement string	out-of-reach	regex-ast		suggestion
+regexp/no-useless-escape	disallow unnecessary escape characters in RegExp	native-other-name	noUselessEscapeInRegex		suggestion
+regexp/no-useless-flag	disallow unnecessary regex flags	out-of-reach	regex-ast		suggestion
+regexp/no-useless-lazy	disallow unnecessarily non-greedy quantifiers	out-of-reach	regex-ast		suggestion
+regexp/no-useless-non-capturing-group	disallow unnecessary non-capturing group	out-of-reach	regex-ast		suggestion
+regexp/no-useless-quantifier	disallow quantifiers that can be removed	out-of-reach	regex-ast		suggestion
+regexp/no-useless-range	disallow unnecessary character ranges	out-of-reach	regex-ast		suggestion
+regexp/no-useless-set-operand	disallow unnecessary elements in expression character classes	out-of-reach	regex-ast		suggestion
+regexp/no-useless-string-literal	disallow string disjunction of single characters in `\q{...}`	out-of-reach	regex-ast		suggestion
+regexp/no-useless-two-nums-quantifier	disallow unnecessary `{n,m}` quantifier	out-of-reach	regex-ast		suggestion
+regexp/no-zero-quantifier	disallow quantifiers with a maximum of zero	out-of-reach	regex-ast		suggestion
+regexp/optimal-lookaround-quantifier	disallow the alternatives of lookarounds that end with a non-constant quantifier	out-of-reach	regex-ast		problem
+regexp/optimal-quantifier-concatenation	require optimal quantifiers for concatenated quantifiers	out-of-reach	regex-ast		suggestion
+regexp/prefer-character-class	enforce using character class	out-of-reach	regex-ast		suggestion
+regexp/prefer-d	enforce using `\d`	out-of-reach	regex-ast		suggestion
+regexp/prefer-escape-replacement-dollar-char	enforces escape of replacement `$` character (`$$`).	gap	none		suggestion
+regexp/prefer-lookaround	prefer lookarounds over capturing group that do not replace	out-of-reach	regex-ast		suggestion
+regexp/prefer-named-backreference	enforce using named backreferences	out-of-reach	regex-ast		suggestion
+regexp/prefer-named-capture-group	enforce using named capture groups	native-other-name	useNamedCaptureGroup		suggestion
+regexp/prefer-named-replacement	enforce using named replacement	out-of-reach	regex-ast		suggestion
+regexp/prefer-plus-quantifier	enforce using `+` quantifier	out-of-reach	regex-ast		suggestion
+regexp/prefer-predefined-assertion	prefer predefined assertion over equivalent lookarounds	out-of-reach	regex-ast		suggestion
+regexp/prefer-quantifier	enforce using quantifier	out-of-reach	regex-ast		suggestion
+regexp/prefer-question-quantifier	enforce using `?` quantifier	out-of-reach	regex-ast		suggestion
+regexp/prefer-range	enforce using character class range	out-of-reach	regex-ast		suggestion
+regexp/prefer-regexp-exec	enforce that `RegExp#exec` is used instead of `String#match` if no global flag is provided	native-other-name	nursery.useRegexpExec		suggestion
+regexp/prefer-regexp-test	enforce that `RegExp#test` is used instead of `String#match` and `RegExp#exec`	native-other-name	useRegexpTest		suggestion
+regexp/prefer-result-array-groups	enforce using result array `groups`	out-of-reach	regex-ast		suggestion
+regexp/prefer-set-operation	prefer character class set operations instead of lookarounds	out-of-reach	regex-ast		suggestion
+regexp/prefer-star-quantifier	enforce using `*` quantifier	out-of-reach	regex-ast		suggestion
+regexp/prefer-unicode-codepoint-escapes	enforce use of unicode codepoint escapes	out-of-reach	regex-ast		suggestion
+regexp/prefer-w	enforce using `\w`	out-of-reach	regex-ast		suggestion
+regexp/require-unicode-regexp	enforce the use of the `u` flag	native-other-name	useUnicodeRegex		suggestion
+regexp/require-unicode-sets-regexp	enforce the use of the `v` flag	gap	none (closest: useUnicodeRegex)		suggestion
+regexp/simplify-set-operations	require simplify set operations	out-of-reach	regex-ast		suggestion
+regexp/sort-alternatives	sort alternatives if order doesn't matter	out-of-reach	regex-ast		suggestion
+regexp/sort-character-class-elements	enforces elements order in character class	excluded	layout rule: the formatter owns it		layout
+regexp/sort-flags	require regex flags to be sorted	gap	none		suggestion
+regexp/strict	disallow not strictly valid regular expressions	out-of-reach	regex-ast		suggestion
+regexp/unicode-escape	enforce consistent usage of unicode escape or unicode codepoint escape	out-of-reach	regex-ast		suggestion
+regexp/unicode-property	enforce consistent naming of unicode properties	out-of-reach	regex-ast		suggestion
+regexp/use-ignore-case	use the `i` flag if it simplifies the pattern	out-of-reach	regex-ast		suggestion
+sonarjs/anchor-precedence	Alternatives in regular expressions should be grouped when used with anchors	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/argument-type	Arguments to built-in functions should match documented types	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/arguments-order	Parameters should be passed in the correct order	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/arguments-usage	"arguments" should not be accessed directly	native-other-name	noArguments		suggestion
+sonarjs/array-callback-without-return	Callbacks of array methods should have return statements	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/array-constructor	Array constructors should not be used	native-other-name	useArrayLiterals		suggestion
+sonarjs/arrow-function-convention	Braces and parentheses should be used consistently with arrow functions	gap	none (closest: useConsistentArrowReturn)		suggestion
+sonarjs/assertions-in-test-cases	Assertions should be placed inside test cases or hooks	native-other-name	noMisplacedAssertion		suggestion
+sonarjs/assertions-in-tests	Tests should include assertions	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/async-test-assertions	Async test assertions should be awaited or returned	out-of-reach	types		problem
+sonarjs/avoid-mutating-nested-properties-of-shallow-clones	Nested properties of Lodash and Underscore.js clone results should not be mutated	out-of-reach	dataflow		suggestion
+sonarjs/aws-apigateway-public-api	AWS API Gateway should require authentication	out-of-reach	types		problem
+sonarjs/aws-ec2-rds-dms-public	Public network access to cloud resources should be disabled	out-of-reach	types		problem
+sonarjs/aws-ec2-unencrypted-ebs-volume	EBS volumes should be encrypted	out-of-reach	types		problem
+sonarjs/aws-efs-unencrypted	Amazon EFS file systems should be encrypted	out-of-reach	types		problem
+sonarjs/aws-iam-all-privileges	Policies should not grant all privileges	out-of-reach	types		problem
+sonarjs/aws-iam-all-resources-accessible	IAM policies should not grant access to all account resources	out-of-reach	types		problem
+sonarjs/aws-iam-privilege-escalation	AWS IAM policies should limit the scope of permissions given	out-of-reach	types		problem
+sonarjs/aws-iam-public-access	AWS resource-based policies should not grant public access	out-of-reach	types		problem
+sonarjs/aws-opensearchservice-domain	OpenSearch domains should have encryption at rest enabled	out-of-reach	types		problem
+sonarjs/aws-rds-unencrypted-databases	Amazon RDS resources should be encrypted at rest	out-of-reach	types		problem
+sonarjs/aws-restricted-ip-admin-access	Administration services access should be restricted to specific IP addresses	out-of-reach	types		problem
+sonarjs/aws-s3-bucket-granted-access	S3 buckets should not grant access to all users or authenticated users	out-of-reach	types		problem
+sonarjs/aws-s3-bucket-insecure-http	S3 buckets should enforce HTTPS-only access	out-of-reach	types		problem
+sonarjs/aws-s3-bucket-public-access	Amazon S3 bucket public access should be fully blocked	out-of-reach	types		problem
+sonarjs/aws-s3-bucket-versioning	Amazon S3 buckets should have versioning enabled	out-of-reach	types		problem
+sonarjs/aws-sagemaker-unencrypted-notebook	SageMaker notebook instances should be encrypted at rest	out-of-reach	types		problem
+sonarjs/aws-sns-unencrypted-topics	Amazon SNS topics should be encrypted at rest	out-of-reach	types		problem
+sonarjs/aws-sqs-unencrypted-queue	SQS queues should be encrypted	out-of-reach	types		problem
+sonarjs/bitwise-operators	Bitwise operators should not be used in boolean contexts	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/block-scoped-var	Variables should be used in the blocks where they are declared	out-of-reach	types		suggestion
+sonarjs/bool-param-default	Optional boolean parameters should have default value	gap	none		suggestion
+sonarjs/call-argument-line	Function call arguments should not start on new lines	out-of-reach	source-position		suggestion
+sonarjs/chai-determinate-assertion	Chai assertions should have only one reason to succeed	gap	none		suggestion
+sonarjs/class-name	Class names should comply with a naming convention	native-other-name	useNamingConvention		suggestion
+sonarjs/class-prototype	Class methods should be used instead of "prototype" assignments	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/code-eval	Dynamic code execution should not use user-controlled data	out-of-reach	dataflow		problem
+sonarjs/cognitive-complexity	Cognitive Complexity of functions should not be too high	native-other-name	complexity.noExcessiveCognitiveComplexity		suggestion
+sonarjs/comma-or-logical-or-case	Comma and logical OR operators should not be used in switch cases	gap	none (closest: noCommaOperator)		problem
+sonarjs/comment-regex	Track comments matching a regular expression	out-of-reach	comments		suggestion
+sonarjs/composite-assertions	Composite assertions should be split	gap	none		suggestion
+sonarjs/concise-regex	Regular expression quantifiers and character classes should be used concisely	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/conditional-indentation	A conditionally executed single line should be denoted by indentation	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+sonarjs/confidential-information-logging	Confidential information should not be logged	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/constructor-for-side-effects	Objects should not be created to be dropped immediately without being used	native-other-name	noUnusedInstantiation		problem
+sonarjs/content-length	HTTP request content length should be limited	out-of-reach	module-resolution		problem
+sonarjs/content-security-policy	Content security policy fetch directives should not be disabled	gap	none		problem
+sonarjs/cookie-no-httponly	Cookies should have the "HttpOnly" flag	gap	none		problem
+sonarjs/cors	Cross-Origin Resource Sharing (CORS) policy should be restricted to trusted origins	out-of-reach	module-resolution		problem
+sonarjs/csrf	CSRF protections should not be disabled	gap	none		problem
+sonarjs/cyclomatic-complexity	Cyclomatic Complexity of functions should not be too high	out-of-reach	metric		suggestion
+sonarjs/declarations-in-global-scope	Variables and functions should not be declared in the global scope	out-of-reach	module-resolution		suggestion
+sonarjs/deprecation	Deprecated APIs should not be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/destructuring-assignment-syntax	Destructuring syntax should be used for assignments	native-other-name	useDestructuring		suggestion
+sonarjs/different-types-comparison	Strict equality operators should not be used with dissimilar types	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/disabled-auto-escaping	Auto-escaping in HTML template engines should not be disabled	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/disabled-resource-integrity	Remote artifacts should not be used without integrity checks	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/disabled-timeout	Disabling Mocha timeouts should be explicit	gap	none		problem
+sonarjs/dompurify-unsafe-config	DOMPurify configuration should not be bypassable	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/duplicates-in-character-class	Character classes in regular expressions should not contain the same character twice	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/dynamically-constructed-templates	Templates should not be constructed dynamically	out-of-reach	dataflow		problem
+sonarjs/elseif-without-else	"if ... else if" constructs should end with "else" clauses	gap	none		suggestion
+sonarjs/empty-string-repetition	Repeated patterns in regular expressions should not match the empty string	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/encryption-secure-mode	Encryption algorithms should be used with secure mode and padding scheme	gap	none		problem
+sonarjs/existing-groups	Replacement strings should reference existing regular expression groups	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/explicit-test-skip	Tests should be skipped explicitly	out-of-reach	vague-concept		suggestion
+sonarjs/expression-complexity	Expressions should not be too complex	out-of-reach	metric		suggestion
+sonarjs/file-header	Track lack of copyright and license headers	out-of-reach	comments		suggestion
+sonarjs/file-name-differ-from-class	Default export names and file names should match	out-of-reach	file-path		suggestion
+sonarjs/file-permissions	File permissions should not be set to world-accessible values	gap	none		problem
+sonarjs/file-uploads	File uploads should be restricted	out-of-reach	module-resolution		problem
+sonarjs/fixme-tag	Track uses of "FIXME" tags	out-of-reach	comments		suggestion
+sonarjs/for-in	"for...in" loops should filter properties before acting on them	native-other-name	useGuardForIn		problem
+sonarjs/for-loop-increment-sign	A "for" loop update clause should move the counter in the right direction	native-other-name	useValidForDirection		problem
+sonarjs/frame-ancestors	Content Security Policy frame-ancestors directive should not be disabled	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/function-inside-loop	Functions should not be defined inside loops	native-other-name	noLoopFunc		suggestion
+sonarjs/function-name	Function and method names should comply with a naming convention	native-other-name	useNamingConvention		suggestion
+sonarjs/function-return-type	Functions should always return the same type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/future-reserved-words	Future reserved words should not be used as identifiers	gap	none		suggestion
+sonarjs/generator-without-yield	Generators should explicitly "yield" a value	native-other-name	useYield		problem
+sonarjs/hardcoded-secret-signatures	Credentials should not be hard-coded	native-other-name	noSecrets		problem
+sonarjs/hashing	Weak hashing algorithms should not be used	gap	none		problem
+sonarjs/hidden-files	Hidden files should not be served statically	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/hooks-before-test-cases	Lifecycle hooks should not be interleaved with test cases or nested suites	native-other-name	useTestHooksOnTop		suggestion
+sonarjs/in-operator-type-error	"in" should not be used with primitive types	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/inconsistent-function-call	Functions should be called consistently with or without "new"	out-of-reach	types		suggestion
+sonarjs/index-of-compare-to-positive-number	"indexOf" checks should not be for positive numbers	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/insecure-cookie	Cookies should have the "secure" flag	gap	none		problem
+sonarjs/insecure-jwt-token	JWT should be signed and verified with strong cipher algorithms	gap	none		problem
+sonarjs/inverted-assertion-arguments	Assertion arguments should be passed in the correct order	gap	none		suggestion
+sonarjs/jsx-no-leaked-render	React components should not render non-boolean condition values	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/label-position	Only "while", "do", "for" and "switch" statements should be labelled	native-other-name	noConfusingLabels		suggestion
+sonarjs/link-with-target-blank	Opened windows should not have access to the originating page	native-other-name	noBlankTarget		problem
+sonarjs/links-identical-texts-different-targets	Links with identical accessible names should have identical targets	out-of-reach	structural-equality		suggestion
+sonarjs/max-lines	Files should not have too many lines of code	native-other-name	noExcessiveLinesPerFile		suggestion
+sonarjs/max-lines-per-function	Functions should not have too many lines of code	native-other-name	noExcessiveLinesPerFunction		suggestion
+sonarjs/max-switch-cases	"switch" statements should not have too many "case" clauses	out-of-reach	metric		suggestion
+sonarjs/max-union-size	Union types should not have too many elements	out-of-reach	metric		suggestion
+sonarjs/memoize-cache-key	Lodash and Underscore.js `memoize` calls on functions with multiple parameters should use an explicit cache key function	out-of-reach	cross-file		suggestion
+sonarjs/misplaced-loop-counter	"for" loop increment clauses should modify the loops' counters	gap	none (closest: useValidForDirection)		suggestion
+sonarjs/nested-control-flow	Control flow statements "if", "for", "while", "switch" and "try" should not be nested too deeply	native-other-name	noExcessiveNestedBlocks		suggestion
+sonarjs/new-operator-misuse	"new" should only be used with functions and classes	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-all-duplicated-branches	All branches in a conditional structure should not have exactly the same implementation	native-other-name	noDuplicateIfBranches		problem
+sonarjs/no-alphabetical-sort	"Array.prototype.sort()" and "Array.prototype.toSorted()" should use a compare function	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-angular-bypass-sanitization	Angular built-in sanitization should not be disabled	gap	none		problem
+sonarjs/no-array-delete	"delete" should not be used on arrays	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-associative-arrays	Array indexes should be numeric	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-async-constructor	Constructors should not contain asynchronous operations	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-built-in-override	Built-in objects should not be overridden	native-other-name	noGlobalAssign		problem
+sonarjs/no-case-label-in-switch	"switch" statements should not contain non-case labels	gap	none (closest: noConfusingLabels)		suggestion
+sonarjs/no-clear-text-protocols	Clear-text protocols should not be used	gap	none		problem
+sonarjs/no-code-after-done	Tests should not execute any code after "done()" is called	gap	none		suggestion
+sonarjs/no-collapsible-if	Mergeable "if" statements should be combined	native-other-name	useCollapsedIf		suggestion
+sonarjs/no-collection-size-mischeck	Collection size and array length comparisons should make sense	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-commented-code	Sections of code should not be commented out	out-of-reach	comments		suggestion
+sonarjs/no-control-regex	Regular expressions should not contain control characters	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-dead-store	Unused assignments should be removed	native-other-name	noUselessAssignment		suggestion
+sonarjs/no-debounce-throttle-in-render	Lodash and Underscore.js debounced or throttled functions should not be recreated on every React render	out-of-reach	module-resolution		problem
+sonarjs/no-debug-commands-in-ui-tests	UI test debug commands should not be committed to version control	gap	none (closest: noPlaywrightPagePause)		problem
+sonarjs/no-default-utility-imports	Default imports from modular utility libraries should not be used	out-of-reach	module-resolution		suggestion
+sonarjs/no-delete-var	"delete" should be used only with object properties	native-other-name	noDelete		problem
+sonarjs/no-duplicate-in-composite	Union and intersection types should not include duplicated constituents	native-other-name	noDuplicateTypeConstituents		suggestion
+sonarjs/no-duplicate-parameterized-test-case	Parameterized tests should not contain duplicate test cases	out-of-reach	structural-equality		suggestion
+sonarjs/no-duplicate-string	String literals should not be duplicated	out-of-reach	metric		suggestion
+sonarjs/no-duplicate-test-title	Test titles should be unique within the same suite	native-other-name	noIdenticalTestTitle		suggestion
+sonarjs/no-duplicated-branches	Two branches in a conditional structure should not have exactly the same implementation	native-other-name	noDuplicateIfBranches		suggestion
+sonarjs/no-element-overwrite	Collection elements should not be replaced unconditionally	out-of-reach	dataflow		problem
+sonarjs/no-empty-after-reluctant	Reluctant quantifiers in regular expressions should be followed by an expression that can't match the empty string	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-empty-alternatives	Alternation in regular expressions should not contain empty alternatives	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-empty-character-class	Empty character classes should not be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-empty-collection	Empty collections should not be accessed or iterated	gap	none		problem
+sonarjs/no-empty-group	Regular expressions should not contain empty groups	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-empty-parameterized-test-dataset	Parameterized tests should not have empty datasets	gap	none		problem
+sonarjs/no-empty-test-file	Test files should contain at least one test case	out-of-reach	file-path		suggestion
+sonarjs/no-empty-test-title	Test and suite titles should not be empty or whitespace-only	native-other-name	useValidTestTitle		suggestion
+sonarjs/no-equals-in-for-termination	Equality operators should not be used in "for" loop termination conditions	gap	none		suggestion
+sonarjs/no-exclusive-tests	Exclusive tests should not be committed to version control	native-other-name	noFocusedTests		problem
+sonarjs/no-extra-arguments	Function calls should not pass extra arguments	out-of-reach	types		problem
+sonarjs/no-fallthrough	Switch cases should end with an unconditional "break" statement	native-other-name	noFallthroughSwitchClause		suggestion
+sonarjs/no-fixed-wait-in-tests	Fixed waits should not be used in tests	native-other-name	noPlaywrightWaitForTimeout		suggestion
+sonarjs/no-floating-point-equality	Floating point numbers should not be tested for equality	gap	none (closest: noCompareNegZero)		problem
+sonarjs/no-for-in-iterable	"for in" should not be used with iterables	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-forced-browser-interaction	Forced browser interactions should not bypass actionability checks	native-other-name	noPlaywrightForceOption		suggestion
+sonarjs/no-function-declaration-in-block	Function declarations should not be made within blocks	native-other-name	noInnerDeclarations		problem
+sonarjs/no-global-this	The global "this" object should not be used	native-other-name	noThisOutsideOfClass		suggestion
+sonarjs/no-globals-shadowing	Special identifiers should not be bound or assigned	native-other-name	noShadowRestrictedNames		problem
+sonarjs/no-gratuitous-expressions	Boolean expressions should not be gratuitous	native-other-name	noUnnecessaryConditions		suggestion
+sonarjs/no-hardcoded-ip	IP addresses should not be hardcoded	gap	none		suggestion
+sonarjs/no-hardcoded-passwords	Credentials should not be hard-coded	gap	none (closest: noSecrets)		problem
+sonarjs/no-hardcoded-secrets	Secrets should not be hard-coded	native-other-name	noSecrets		problem
+sonarjs/no-hook-setter-in-body	React's useState hook should not be used directly in the render function or body of a component	out-of-reach	types		problem
+sonarjs/no-identical-conditions	"if/else if" chains and "switch" cases should not have the same condition	native-other-name	noDuplicateElseIf, noDuplicateCase		problem
+sonarjs/no-identical-expressions	Identical expressions should not be used on both sides of a binary operator	native-other-name	noSelfCompare		problem
+sonarjs/no-identical-functions	Functions should not have identical implementations	out-of-reach	structural-equality		suggestion
+sonarjs/no-ignored-exceptions	Exceptions should not be ignored	gap	none (closest: noEmptyBlockStatements)		suggestion
+sonarjs/no-ignored-return	Return values from functions without side effects should not be ignored	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-implicit-dependencies	Dependencies should be explicit	native-other-name	noUndeclaredDependencies		suggestion
+sonarjs/no-implicit-global	Variables should be declared explicitly	native-other-name	noUndeclaredVariables		suggestion
+sonarjs/no-in-misuse	"in" should not be used on arrays	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-incompatible-assertion-types	Assertions comparing incompatible types should not be made	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-incomplete-assertions	Assertions should be complete	gap	none		suggestion
+sonarjs/no-inconsistent-returns	Functions should use "return" consistently	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-incorrect-string-concat	Strings and non-strings should not be added	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-internal-api-use	Users should not use internal APIs	out-of-reach	module-resolution		suggestion
+sonarjs/no-interpolation-in-inline-snapshots	Inline snapshots should not contain interpolations	gap	none		suggestion
+sonarjs/no-intrusive-permissions	Sensitive permissions should not be requested unnecessarily	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/no-invalid-regexp	Regular expressions should be syntactically valid	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-invariant-returns	Function returns should not be invariant	out-of-reach	dataflow		suggestion
+sonarjs/no-inverted-boolean-check	Boolean checks should not be inverted	native-other-name	noNegatedComparison		suggestion
+sonarjs/no-ip-forward	Client IP address should not be forwarded to proxies	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/no-labels	Labels should not be used	gap	none (closest: noConfusingLabels)		suggestion
+sonarjs/no-literal-call	Literals should not be used as functions	gap	none		problem
+sonarjs/no-mime-sniff	Browsers should not be allowed to perform MIME type sniffing	gap	none		problem
+sonarjs/no-misleading-array-reverse	Array-mutating methods should not be used misleadingly	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-misleading-character-class	Unicode Grapheme Clusters should be avoided inside regex character classes	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-mixed-completion-style	Test and hook callbacks should use a single completion style	gap	none		problem
+sonarjs/no-mixed-content	Content Security Policy should block mixed-content	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/no-mutate-reactive-state-in-updated-hook	Reactive state should not be unconditionally mutated inside Vue's "updated" lifecycle hook	out-of-reach	types		problem
+sonarjs/no-nested-assignment	Assignments should not be made from within sub-expressions	native-other-name	noAssignInExpressions		suggestion
+sonarjs/no-nested-conditional	Ternary operators should not be nested	native-other-name	noNestedTernary		suggestion
+sonarjs/no-nested-functions	Functions should not be nested too deeply	native-other-name	noExcessiveNestedCallbacks		suggestion
+sonarjs/no-nested-incdec	Increment (++) and decrement (--) operators should not be used in a method call or mixed with other operators in an expression	gap	none (closest: noIncrementDecrement)		suggestion
+sonarjs/no-nested-switch	"switch" statements should not be nested	native-other-name	nursery.noNestedSwitch		suggestion
+sonarjs/no-nested-template-literals	Template literals should not be nested	native-other-name	nursery.noNestedTemplateLiterals		suggestion
+sonarjs/no-networkidle-wait	Playwright "networkidle" waits should not be used	native-other-name	noPlaywrightNetworkidle		suggestion
+sonarjs/no-os-command-from-path	OS commands should not rely on PATH resolution	gap	none		problem
+sonarjs/no-parameter-reassignment	Initial values of parameters, caught exceptions, and loop variables should not be ignored	native-other-name	noParameterAssign		problem
+sonarjs/no-primitive-wrappers	Wrapper objects should not be used for primitive types	native-other-name	useConsistentBuiltinInstantiation		suggestion
+sonarjs/no-redundant-assignments	Assignments should not be redundant	native-other-name	noUselessAssignment		suggestion
+sonarjs/no-redundant-boolean	Boolean literals should not be used in comparisons	gap	none (closest: noConstantBinaryExpressions)		suggestion
+sonarjs/no-redundant-jump	Jump statements should not be redundant	native-other-name	noUselessReturn		suggestion
+sonarjs/no-redundant-optional	Optional properties should not redundantly include 'undefined'	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-redundant-parentheses	Redundant pairs of parentheses should be removed	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+sonarjs/no-reference-error	Variables should be defined before being used	native-other-name	noInvalidUseBeforeDeclaration		problem
+sonarjs/no-referrer-policy	HTTP Referrer-Policy should not be set to an unsafe value	gap	none		problem
+sonarjs/no-regex-spaces	Regular expressions should not contain multiple spaces	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-require-or-define	"import" should be used to include external code	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-return-type-any	Primitive return types should be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-same-argument-assert	Assertions should not be given twice the same argument	gap	none		problem
+sonarjs/no-same-line-conditional	Conditionals should start on new lines	out-of-reach	source-position		suggestion
+sonarjs/no-selector-parameter	Methods should not contain selector parameters	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-session-cookies-on-static-assets	Static Assets should not serve session cookies	out-of-reach	file-path		problem
+sonarjs/no-skipped-tests	Tests should not be skipped without providing a reason	native-other-name	noSkippedTests		suggestion
+sonarjs/no-small-switch	"if" statements should be preferred over "switch" when simpler	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-sonar-comments	Track uses of "NOSONAR" comments	out-of-reach	comments		suggestion
+sonarjs/no-tab	Tabulation characters should not be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+sonarjs/no-table-as-layout	HTML "<table>" should not be used for layout purposes	out-of-reach	vague-concept		suggestion
+sonarjs/no-trivial-assertions	Assertions should not be trivially true	gap	none		suggestion
+sonarjs/no-try-promise	Promise rejections should not be caught by "try" blocks	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-undefined-argument	"undefined" should not be passed as the value of optional parameters	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/no-undefined-assignment	"undefined" should not be assigned	gap	none (closest: noUselessUndefinedInitialization)		suggestion
+sonarjs/no-unenclosed-multiline-block	Multiline blocks should be enclosed in curly braces	native-other-name	useBlockStatements		suggestion
+sonarjs/no-uniq-key	JSX list components keys should match up between renders	native-other-name	noArrayIndexKey		suggestion
+sonarjs/no-unsafe-unzip	Expanding archive files should not be done without controlling resource consumption	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	suggestion
+sonarjs/no-unthrown-error	Errors should not be created without being thrown	native-other-name	noMissingThrow		problem
+sonarjs/no-unused-collection	Collection contents should be used	out-of-reach	dataflow		suggestion
+sonarjs/no-unused-function-argument	Unused function parameters should be removed	native-other-name	noUnusedFunctionParameters		suggestion
+sonarjs/no-unused-vars	Unused local variables and functions should be removed	native-other-name	noUnusedVariables		suggestion
+sonarjs/no-use-of-empty-return-value	The return value of void functions should not be used	out-of-reach	types		problem
+sonarjs/no-useless-catch	"catch" clauses should do more than rethrow	native-other-name	noUselessCatch		suggestion
+sonarjs/no-useless-increment	Values should not be uselessly incremented	gap	none (closest: noMisrefactoredShorthandAssign)		problem
+sonarjs/no-useless-intersection	Type intersections should use meaningful types	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/no-useless-react-setstate	React state setter function should not be called with its matching state variable	out-of-reach	dataflow		problem
+sonarjs/no-variable-usage-before-declaration	Variables declared with "var" should be declared before they are used	native-other-name	noInvalidUseBeforeDeclaration		suggestion
+sonarjs/no-vue-class-component	Vue components should not use the deprecated "vue-class-component" or "vue-property-decorator" libraries	gap	none		suggestion
+sonarjs/no-vue-mixins	Vue components should not use mixins	native-other-name	noVueMixin		suggestion
+sonarjs/no-weak-cipher	Cipher algorithms should be robust	gap	none		problem
+sonarjs/no-weak-keys	Cryptographic keys should be robust	gap	none		problem
+sonarjs/no-wildcard-import	Wildcard imports should not be used	native-other-name	noNamespaceImport		suggestion
+sonarjs/non-existent-operator	Non-existent operators '=+', '=-' and '=!' should not be used	gap	none		problem
+sonarjs/non-number-in-arithmetic-expression	Arithmetic operators should only have numbers as operands	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/null-dereference	Properties of variables with "null" or "undefined" values should not be accessed	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/object-alt-content	"<object>" tags should provide an alternative content	gap	none		suggestion
+sonarjs/operation-returning-nan	Arithmetic operations should not result in "NaN"	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/os-command	OS commands should not be executed using a shell interpreter	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/parameterized-tests	Similar tests should be grouped in a single Parameterized test	out-of-reach	structural-equality		suggestion
+sonarjs/post-message	Origins should be verified during cross-origin communications	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/prefer-cypress-should	Cypress assertions should be retryable	gap	none		suggestion
+sonarjs/prefer-default-last	"default" clauses should be last	native-other-name	useDefaultSwitchClauseLast		suggestion
+sonarjs/prefer-immediate-return	Local variables should not be declared and then immediately returned or thrown	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/prefer-native-axios-alternative	Native APIs should be preferred over Axios utility methods	out-of-reach	module-resolution		suggestion
+sonarjs/prefer-native-jquery-alternative	Native APIs should be preferred over jQuery utility methods	out-of-reach	module-resolution		suggestion
+sonarjs/prefer-native-lodash-alternative	Native APIs should be preferred over Lodash and Underscore.js methods	out-of-reach	module-resolution		suggestion
+sonarjs/prefer-object-literal	Object literal syntax should be used	native-other-name	noObjectConstructor		suggestion
+sonarjs/prefer-promise-shorthand	Shorthand promises should be used	gap	none		suggestion
+sonarjs/prefer-read-only-props	React props should be read-only	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/prefer-regexp-exec	"RegExp.exec()" should be preferred over "String.match()"	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/prefer-single-boolean-return	Return of boolean expressions should not be wrapped into an "if-then-else" statement	native-other-name	useSimplifiedBooleanReturn		suggestion
+sonarjs/prefer-specific-assertions	The most specific assertion should be used	out-of-reach	vague-concept		suggestion
+sonarjs/prefer-type-guard	Type predicates should be used	out-of-reach	types		suggestion
+sonarjs/prefer-while	A "while" loop should be used instead of a "for" loop	native-other-name	complexity.useWhile		suggestion
+sonarjs/production-debug	Debugging features should not be enabled in production	out-of-reach	types		problem
+sonarjs/pseudo-random	Pseudorandom number generators (PRNGs) should not be used in security contexts	gap	none		problem
+sonarjs/public-static-readonly	Public "static" fields should be read-only	native-other-name	useReadonlyClassProperties		suggestion
+sonarjs/publicly-writable-directories	Temporary files should not be created in publicly writable directories	gap	none		problem
+sonarjs/reduce-initial-value	"Array.reduce()" calls should include an initial value	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/redundant-type-aliases	Redundant type aliases should not be used	native-other-name	noBannedTypes		suggestion
+sonarjs/regex-complexity	Regular expressions should not be too complicated	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/review-blockchain-mnemonic	Wallet phrases should not be hard-coded	gap	none (closest: noSecrets)		problem
+sonarjs/session-regeneration	A new session should be created during user authentication	out-of-reach	dataflow		problem
+sonarjs/shorthand-property-grouping	Shorthand object properties should be grouped at the beginning or end of an object declaration	out-of-reach	ordering		suggestion
+sonarjs/single-char-in-character-classes	Character classes in regular expressions should not contain only one character	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/single-character-alternation	Single-character alternations in regular expressions should be replaced with character classes	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/slow-regex	Regular expressions should not cause catastrophic backtracking	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/sql-queries	SQL queries should not be dynamically formatted	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/stable-tests	Tests should be stable	out-of-reach	vague-concept		suggestion
+sonarjs/stateful-regex	Regular expressions with the global flag should be used with caution	out-of-reach	dataflow		problem
+sonarjs/strict-transport-security	HTTP Strict-Transport-Security policy should not be disabled	gap	none		problem
+sonarjs/strings-comparison	Comparison operators should not be used with strings	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/super-linear-regex	Regular expressions should not cause non-linear backtracking	out-of-reach	regex-ast		suggestion
+sonarjs/synchronous-exception-assertions	Synchronous exception assertions should receive synchronous callbacks	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/synchronous-suite-callback	Tests should not be registered asynchronously in suite callbacks	gap	none (closest: usePlaywrightValidDescribeCallback)		problem
+sonarjs/table-header	Tables should have headers	gap	none		problem
+sonarjs/table-header-reference	Table cells should reference their headers	out-of-reach	structural-equality		problem
+sonarjs/test-check-exception	Tests should check which exception is thrown	gap	none		suggestion
+sonarjs/testing-library-prefer-query-by-disappearance	Testing Library disappearance waits should use non-throwing queries	gap	none		problem
+sonarjs/testing-library-query-assertion	Testing Library queries should match presence assertions	gap	none		suggestion
+sonarjs/todo-tag	Track uses of "TODO" tags	out-of-reach	comments		suggestion
+sonarjs/too-many-break-or-continue-in-loop	Loops should not contain more than a single "break" or "continue" statement	out-of-reach	metric		suggestion
+sonarjs/unicode-aware-regex	Regular expressions using Unicode character classes or property escapes should enable the unicode flag	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
+sonarjs/unused-import	Unnecessary imports should be removed	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/unused-named-groups	Names of regular expressions named groups should be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/unverified-certificate	Server certificates should be verified during SSL/TLS connections	gap	none		problem
+sonarjs/unverified-hostname	Server hostnames should be verified during SSL/TLS connections	gap	none		problem
+sonarjs/updated-const-var	"const" variables should not be reassigned	native-other-name	noConstAssign		problem
+sonarjs/updated-loop-counter	Loop counters should not be assigned within the loop body	gap	none		suggestion
+sonarjs/use-type-alias	Type aliases should be used	out-of-reach	metric		suggestion
+sonarjs/useless-string-operation	Results of operations on strings should not be ignored	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/values-not-convertible-to-numbers	Values not convertible to numbers should not be used in numeric comparisons	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/variable-name	Variable, property and parameter names should comply with a naming convention	native-other-name	useNamingConvention		suggestion
+sonarjs/vitest-mock-at-module-scope	vi.mock should be declared at module scope	gap	none		suggestion
+sonarjs/void-use	"void" should not be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+sonarjs/weak-ssl	Weak SSL/TLS protocols should not be used	gap	none		problem
+sonarjs/web-sql-database	Web SQL databases should not be used	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
+sonarjs/x-powered-by	Web application technologies should not disclose version information	out-of-reach	module-resolution		problem
+sonarjs/xml-parser-xxe	XML parsers should not be vulnerable to XXE attacks	out-of-reach	module-resolution		problem
+unicorn/better-dom-traversing	Prefer better DOM traversal APIs.	native-other-name	nursery.useBetterDomTraversing		suggestion
+unicorn/better-regex	Removed. Prefer `eslint-plugin-regexp`	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/catch-error-name	Enforce a specific parameter name in catch clauses.	native-other-name	nursery.useCatchErrorName		suggestion
+unicorn/class-reference-in-static-methods	Enforce consistent class references in static methods.	gap	none		suggestion
+unicorn/comma-spacing	Enforce consistent spacing before and after commas in JSON and SOML.	excluded	formatter: Biome 2.6.10 reports it as obsolete or covered by a formatter option		layout
+unicorn/comment-content	Enforce better comment content.	out-of-reach	comments		suggestion
+unicorn/consistent-arrow-return-style	Enforce a consistent return style for multiline arrow function bodies.	native-other-name	useConsistentArrowReturn		suggestion
+unicorn/consistent-assert	Enforce consistent assertion style with `node:assert`.	gap	none (closest: useNodeAssertStrict)		problem
+unicorn/consistent-boolean-name	Enforce consistent naming for boolean names.	native-other-name	nursery.useConsistentBooleanName		suggestion
+unicorn/consistent-class-member-order	Enforce consistent class member order.	gap	none (closest: useGroupedAccessorPairs)		suggestion
+unicorn/consistent-compound-words	Enforce consistent spelling of compound words in identifiers.	gap	none		suggestion
+unicorn/consistent-conditional-object-spread	Enforce consistent conditional object spread style.	gap	none		suggestion
+unicorn/consistent-date-clone	Prefer passing `Date` directly to the constructor when cloning.	native-other-name	nursery.noUselessDateGetTime		suggestion
+unicorn/consistent-destructuring	Use destructured variables over properties.	out-of-reach	types		suggestion
+unicorn/consistent-empty-array-spread	Prefer consistent types when spreading a ternary in an array literal.	gap	none		suggestion
+unicorn/consistent-existence-index-check	Enforce consistent style for element existence checks with `indexOf()`, `lastIndexOf()`, `findIndex()`, and `findLastIndex()`.	native-other-name	nursery.useConsistentExistenceIndexCheck		problem
+unicorn/consistent-export-decorator-position	Enforce consistent decorator position on exported classes.	gap	none		suggestion
+unicorn/consistent-function-scoping	Move function definitions to the highest possible scope.	out-of-reach	types		suggestion
+unicorn/consistent-function-style	Enforce function syntax by role.	gap	none (closest: useConsistentFunctionStyle)		suggestion
+unicorn/consistent-json-file-read	Enforce consistent JSON file reads before `JSON.parse()`.	native-other-name	nursery.useConsistentJsonFileRead		suggestion
+unicorn/consistent-optional-chaining	Enforce consistent optional chaining for same-base member access.	gap	none (closest: useOptionalChain)		suggestion
+unicorn/consistent-template-literal-escape	Enforce consistent style for escaping `${` in template literals.	gap	none		suggestion
+unicorn/consistent-tuple-labels	Enforce consistent labels on tuple type elements.	native-other-name	nursery.useConsistentTupleLabels		suggestion
+unicorn/custom-error-definition	Enforce correct `Error` subclassing.	native-other-name	nursery.useCustomErrorDefinition		problem
+unicorn/default-export-style	Enforce consistent default export declarations.	native-other-name	nursery.useConsistentDefaultExportStyle		suggestion
+unicorn/dom-node-dataset	Enforce consistent style for DOM element dataset access.	gap	none		suggestion
+unicorn/empty-brace-spaces	Enforce no spaces between braces.	excluded	formatter: Biome 2.6.10 reports it as obsolete or covered by a formatter option		layout
+unicorn/error-message	Enforce passing a `message` value when creating a built-in error.	native-other-name	suspicious.useErrorMessage		problem
+unicorn/escape-case	Require escape sequences to use uppercase or lowercase values.	gap	none (closest: noUselessEscapeInString)		suggestion
+unicorn/expiring-todo-comments	Add expiration conditions to TODO comments.	out-of-reach	comments		suggestion
+unicorn/explicit-length-check	Enforce explicitly comparing the `length` or `size` property of a value.	native-other-name	style.useExplicitLengthCheck		problem
+unicorn/explicit-timer-delay	Enforce or disallow explicit `delay` argument for `setTimeout()` and `setInterval()`.	gap	none		suggestion
+unicorn/filename-case	Enforce a case style for filenames and directory names.	native-other-name	style.useFilenamingConvention.level,style.useFilenamingConvention.options		suggestion
+unicorn/id-match	Require identifiers to match a specified regular expression.	native-other-name	useNamingConvention		suggestion
+unicorn/import-style	Enforce specific import styles per module.	gap	none (closest: noNamespaceImport)		problem
+unicorn/indent	Enforce consistent indentation in JSON and CSS.	excluded	formatter: Biome 2.6.10 reports it as obsolete or covered by a formatter option		layout
+unicorn/isolated-functions	Prevent usage of variables from outside the scope of isolated functions.	native-other-name	nursery.noOuterScopeInIsolatedFunctions		problem
+unicorn/iteration-fallback-style	Enforce a consistent style for optional loop sources.	gap	none		suggestion
+unicorn/key-name-casing	Enforce a case style for data keys.	gap	none (closest: useNamingConvention)		suggestion
+unicorn/logical-assignment-operators	Require or disallow logical assignment operator shorthand	gap	none (closest: useShorthandAssign)		suggestion
+unicorn/max-nested-calls	Limit the depth of nested calls.	gap	none (closest: noExcessiveNestedCallbacks)		suggestion
+unicorn/name-replacements	Enforce replacements for variable, property, and filenames.	out-of-reach	file-path		suggestion
+unicorn/new-for-builtins	Enforce correct use of `new` for builtin constructors.	native-other-name	correctness.noInvalidBuiltinInstantiation		suggestion
+unicorn/no-abusive-eslint-disable	Enforce specifying rules to disable in `eslint-disable` comments.	out-of-reach	comments		suggestion
+unicorn/no-accessor-recursion	Disallow recursive access to `this` within getters and setters.	gap	none		problem
+unicorn/no-accidental-bitwise-operator	Disallow bitwise operators where a logical operator was likely intended.	native-other-name	nursery.noAccidentalBitwiseOperators		problem
+unicorn/no-anonymous-default-export	Disallow anonymous functions and classes as the default export.	gap	none (closest: useConsistentDefaultExportStyle)		suggestion
+unicorn/no-array-callback-reference	Prevent passing a function reference directly to iterator methods.	out-of-reach	types		problem
+unicorn/no-array-concat-in-loop	Disallow array accumulation with `Array#concat()` in loops.	gap	none (closest: noAccumulatingSpread)		suggestion
+unicorn/no-array-fill-with-reference-type	Disallow using reference values as `Array#fill()` values.	gap	none		problem
+unicorn/no-array-from-fill	Disallow `.fill()` after `Array.from({length: …})`.	gap	none		suggestion
+unicorn/no-array-front-mutation	Disallow front-of-array mutation.	gap	none		suggestion
+unicorn/no-array-method-this-argument	Disallow using the `this` argument in array methods.	gap	none		suggestion
+unicorn/no-array-push-push	Replaced by `unicorn/prefer-single-call` which covers more cases.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-array-reduce	Disallow `Array#reduce()` and `Array#reduceRight()`.	native-other-name	nursery.noArrayReduce		suggestion
+unicorn/no-array-reverse	Prefer `Array#toReversed()` over `Array#reverse()`.	gap	none (closest: noArraySortForMinMax)		suggestion
+unicorn/no-array-sort	Prefer `Array#toSorted()` over `Array#sort()`.	gap	none (closest: useArraySortCompare)		suggestion
+unicorn/no-array-sort-for-min-max	Disallow sorting arrays to get the minimum or maximum value.	native-other-name	nursery.noArraySortForMinMax		suggestion
+unicorn/no-array-splice	Prefer `Array#toSpliced()` over `Array#splice()`.	gap	none (closest: noUselessSplice)		suggestion
+unicorn/no-asterisk-prefix-in-documentation-comments	Disallow asterisk prefixes and shared indentation in multiline comments.	excluded	layout rule: the formatter owns it		layout
+unicorn/no-async-iterator-callback	Disallow asynchronous callbacks in synchronous iterator helpers.	gap	none		problem
+unicorn/no-async-promise-finally	Disallow async functions as `Promise#finally()` callbacks.	native-other-name	nursery.noAsyncPromiseFinally		suggestion
+unicorn/no-await-expression-member	Disallow member access from await expression.	gap	none		suggestion
+unicorn/no-await-in-promise-methods	Disallow using `await` in `Promise` method parameters.	native-other-name	nursery.noAwaitInPromiseMethods		suggestion
+unicorn/no-barrel-files	Disallow barrel files.	native-other-name	noBarrelFile		suggestion
+unicorn/no-blob-to-file	Disallow unnecessary `Blob` to `File` conversion.	out-of-reach	types		suggestion
+unicorn/no-boolean-sort-comparator	Disallow boolean-returning sort comparators.	native-other-name	nursery.noBooleanSortComparator		problem
+unicorn/no-break-in-nested-loop	Disallow `break` and optionally `continue` in nested loops and switches inside loops.	native-other-name	nursery.noBreakInNestedLoop		suggestion
+unicorn/no-canvas-to-image	Prefer drawing canvases directly instead of converting them to images.	native-other-name	nursery.noCanvasToImage		suggestion
+unicorn/no-chained-comparison	Disallow chained comparisons such as `a < b < c`.	native	noChainedComparison		problem
+unicorn/no-collection-bracket-access	Disallow accessing `Map`, `Set`, `WeakMap`, and `WeakSet` entries with bracket notation.	native-other-name	nursery.noCollectionBracketAccess		problem
+unicorn/no-computed-property-existence-check	Disallow dynamic object property existence checks.	out-of-reach	types		problem
+unicorn/no-conflicting-constraints	Disallow conflicting CSS query and HTML form constraints.	out-of-reach	types		problem
+unicorn/no-confusing-array-splice	Disallow confusing uses of `Array#{splice,toSpliced}()`.	native-other-name	nursery.noConfusingArraySplice		suggestion
+unicorn/no-confusing-array-with	Disallow confusing uses of `Array#with()`.	gap	none (closest: noConfusingArraySplice)		suggestion
+unicorn/no-console-spaces	Do not use leading/trailing space between `console.log` parameters.	native-other-name	nursery.noConsoleSpaces		suggestion
+unicorn/no-constant-zero-expression	Disallow arithmetic and bitwise operations that always evaluate to `0`.	native-other-name	nursery.noErasingOperation		problem
+unicorn/no-declarations-before-early-exit	Disallow declarations before conditional early exits when they are only used after the exit.	out-of-reach	types		suggestion
+unicorn/no-deprecated-css-features	Moved to `eslint-cssicorn` as `cssicorn/no-deprecated-features`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-document-cookie	Do not use `document.cookie` directly.	native-other-name	suspicious.noDocumentCookie		problem
+unicorn/no-double-comparison	Disallow two comparisons of the same operands that can be combined into one.	native-other-name	nursery.noDoubleComparison		suggestion
+unicorn/no-duplicate-css-selectors	Moved to `eslint-cssicorn` as `cssicorn/no-duplicate-selectors`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-duplicate-font-family-names	Moved to `eslint-cssicorn` as `cssicorn/no-duplicate-font-family-names`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-duplicate-if-branches	Disallow duplicate adjacent branches in if chains.	native-other-name	nursery.noDuplicateIfBranches		problem
+unicorn/no-duplicate-logical-operands	Disallow adjacent duplicate operands in logical expressions.	gap	none (closest: useSimplifiedLogicExpression)		problem
+unicorn/no-duplicate-loops	Disallow `.map()` and `.filter()` in `for…of` and `for await…of` loop headers.	native-other-name	nursery.noEagerArrayMethodsInLoops		suggestion
+unicorn/no-duplicate-set-values	Disallow duplicate values in `Set` constructor array literals.	gap	none		suggestion
+unicorn/no-empty-file	Disallow empty files.	native-other-name	suspicious.noEmptySource		suggestion
+unicorn/no-empty-link-text	Disallow empty link text in Markdown.	out-of-reach	file-path		problem
+unicorn/no-error-property-assignment	Disallow assigning to built-in error properties.	out-of-reach	types		problem
+unicorn/no-exports-in-scripts	Disallow exports in scripts.	out-of-reach	file-path		suggestion
+unicorn/no-for-each	Prefer `for…of` over the `forEach` method.	native-other-name	nursery.noArrayForEach		suggestion
+unicorn/no-for-loop	Do not use a `for` loop that can be replaced with a `for-of` loop.	native-other-name	style.useForOf		suggestion
+unicorn/no-global-object-property-assignment	Disallow assigning properties on the global object.	gap	none (closest: noGlobalAssign)		problem
+unicorn/no-hex-escape	Replaced by `unicorn/prefer-literal-ascii` and `unicorn/prefer-unicode-code-point-escapes`, which cover more cases.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-immediate-mutation	Disallow immediate mutation after assignment and initialization immediately after declaration.	native-other-name	nursery.noImmediateMutation		suggestion
+unicorn/no-impossible-length-comparison	Disallow impossible comparisons against `.length` or `.size`.	gap	none (closest: noConstantComparisons)		problem
+unicorn/no-incomplete-accessor-override	Disallow class accessors that hide an inherited getter or setter.	out-of-reach	types		problem
+unicorn/no-incorrect-query-selector	Disallow incorrect `querySelector()` and `querySelectorAll()` usage.	gap	none (closest: useDomQuerySelector)		suggestion
+unicorn/no-incorrect-template-string-interpolation	Disallow incorrect template literal interpolation syntax.	gap	none (closest: noTemplateCurlyInString)		problem
+unicorn/no-ineffective-csp-directives	Disallow ineffective CSP directives in `<meta>` elements.	out-of-reach	types		problem
+unicorn/no-instanceof-array	Replaced by `unicorn/no-instanceof-builtins` which covers more cases.	native-other-name	suspicious.useIsArray	deprecated	
+unicorn/no-instanceof-builtins	Disallow `instanceof` with built-in objects	gap	none (closest: useIsArray)		problem
+unicorn/no-invalid-argument-count	Disallow calling functions and constructors with an invalid number of arguments.	out-of-reach	types		problem
+unicorn/no-invalid-boolean-attribute-value	Disallow invalid values for HTML boolean attributes.	gap	none		problem
+unicorn/no-invalid-character-comparison	Disallow comparing a single character from a string to a multi-character string.	native-other-name	useValidCharacterComparison		problem
+unicorn/no-invalid-dom-token	Disallow invalid DOM tokens.	gap	none		problem
+unicorn/no-invalid-fetch-options	Disallow invalid options in `fetch()` and `new Request()`.	native-other-name	nursery.noInvalidFetchOptions		problem
+unicorn/no-invalid-file-input-accept	Disallow invalid `accept` values on file inputs.	native-other-name	nursery.noInvalidFileInputAccept		problem
+unicorn/no-invalid-integrity	Disallow invalid subresource integrity metadata.	out-of-reach	types		problem
+unicorn/no-invalid-intl-options	Disallow invalid or ignored Intl options.	out-of-reach	types		problem
+unicorn/no-invalid-media-features	Moved to `eslint-cssicorn` as `cssicorn/no-invalid-media-features`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-invalid-property-descriptor	Disallow invalid property descriptors.	gap	none		problem
+unicorn/no-invalid-remove-event-listener	Prevent calling `EventTarget#removeEventListener()` with the result of an expression.	native-other-name	nursery.noInvalidRemoveEventListener		problem
+unicorn/no-invalid-response-options	Disallow invalid options in `new Response()`, `Response.json()`, and `Response.redirect()`.	out-of-reach	types		problem
+unicorn/no-invalid-style-set-property	Disallow invalid arguments to `CSSStyleDeclaration#setProperty()`.	out-of-reach	types		problem
+unicorn/no-invalid-temporal-arithmetic	Disallow statically known invalid Temporal arithmetic.	out-of-reach	types		problem
+unicorn/no-invalid-url-protocol-comparison	Disallow invalid protocol strings in comparisons with `URL#protocol`.	gap	none		problem
+unicorn/no-invalid-well-known-symbol-methods	Disallow invalid implementations of well-known symbol methods.	out-of-reach	types		problem
+unicorn/no-javascript-url	Disallow `javascript:` URLs in Markdown.	out-of-reach	file-path		problem
+unicorn/no-keyword-prefix	Disallow identifiers starting with `new` or `class`.	gap	none		suggestion
+unicorn/no-late-current-target-access	Disallow accessing `event.currentTarget` after the synchronous event dispatch has finished.	native-other-name	nursery.noLateCurrentTargetAccess		problem
+unicorn/no-late-event-control	Disallow event-control method calls after the synchronous event dispatch has finished.	native-other-name	nursery.noLateEventControl		problem
+unicorn/no-leading-empty-lines	Disallow empty lines at the beginning of a file.	excluded	formatter: Biome 2.6.10 reports it as obsolete or covered by a formatter option		layout
+unicorn/no-length-as-slice-end	Replaced by `unicorn/no-unnecessary-slice-end` which covers more cases.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-lonely-if	Disallow `if` statements as the only statement in `if` blocks without `else`.	native-other-name	style.useCollapsedIf		suggestion
+unicorn/no-loop-iterable-mutation	Disallow mutating a loop iterable during iteration.	gap	none		problem
+unicorn/no-loss-of-precision	Disallow numeric literals that lose precision when represented as IEEE 754 binary64 values.	native-other-name	noPrecisionLoss		problem
+unicorn/no-magic-array-flat-depth	Disallow a magic number as the `depth` argument in `Array#flat(…).`	native-other-name	nursery.noMagicArrayFlatDepth		suggestion
+unicorn/no-manually-wrapped-comments	Disallow manually wrapped comments.	excluded	layout rule: the formatter owns it		layout
+unicorn/no-mismatched-map-key	Disallow checking a Map key before accessing a different key.	native-other-name	nursery.noMismatchedMapKey		problem
+unicorn/no-misrefactored-assignment	Disallow misrefactored compound assignments where the target is duplicated in the right-hand side.	native-other-name	noMisrefactoredShorthandAssign		problem
+unicorn/no-missing-local-resource	Disallow references to missing local resources.	out-of-reach	filesystem		problem
+unicorn/no-multiple-promise-resolver-calls	Disallow calling Promise executor resolver functions more than once on the same execution path.	out-of-reach	types		problem
+unicorn/no-named-default	Disallow named usage of default import and export.	gap	none		suggestion
+unicorn/no-negated-array-predicate	Disallow negated array predicate calls.	native-other-name	nursery.noNegatedArrayPredicate		suggestion
+unicorn/no-negated-comparison	Disallow negated comparisons.	native-other-name	nursery.noNegatedComparison		suggestion
+unicorn/no-negated-condition	Disallow negated conditions.	native-other-name	style.noNegationElse		suggestion
+unicorn/no-negation-in-equality-check	Disallow negated expression in equality check.	native-other-name	nursery.noNegationInEqualityCheck		problem
+unicorn/no-nested-ternary	Disallow nested ternary expressions.	native-other-name	style.noNestedTernary		suggestion
+unicorn/no-nesting-with-mixed-specificity	Moved to `eslint-cssicorn` as `cssicorn/no-nesting-with-mixed-specificity`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-new-array	Disallow `new Array()`.	native-other-name	nursery.noNewArray		suggestion
+unicorn/no-new-buffer	Enforce the use of `Buffer.from()` and `Buffer.alloc()` instead of the deprecated `new Buffer()`.	native-other-name	noBufferConstructor		problem
+unicorn/no-non-function-verb-prefix	Disallow non-function values with function-style verb prefixes.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
+unicorn/no-nonstandard-builtin-properties	Disallow non-standard properties on built-in objects.	out-of-reach	types		problem
+unicorn/no-null	Disallow the use of the `null` literal.	native-other-name	nursery.noNull		suggestion
+unicorn/no-object-as-default-parameter	Disallow the use of objects as default parameters.	gap	none (closest: noReactObjectTypeAsDefaultProp)		problem
+unicorn/no-object-methods-with-collections	Disallow `Object` methods with `Map` or `Set`.	out-of-reach	types		problem
+unicorn/no-optional-chaining-on-undeclared-variable	Disallow optional chaining on undeclared variables.	out-of-reach	types		problem
+unicorn/no-prevent-default-in-passive-listener	Disallow ineffective `preventDefault()` calls in passive event listeners.	out-of-reach	types		problem
+unicorn/no-process-exit	Disallow `process.exit()`.	native-other-name	nursery.noProcessExit		suggestion
+unicorn/no-redundant-comparison	Disallow comparisons made redundant by an equality check in the same logical AND.	out-of-reach	types		suggestion
+unicorn/no-redundant-nested-style-rules	Moved to `eslint-cssicorn` as `cssicorn/no-redundant-nested-style-rules`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-repeated-call-wrappers	Disallow repeating the same wrapper at every call to a function.	out-of-reach	cross-file		suggestion
+unicorn/no-return-array-push	Disallow using the return value of `Array#push()` and `Array#unshift()`.	native-other-name	nursery.noReturnArrayPush		problem
+unicorn/no-selector-as-dom-name	Disallow selector syntax in DOM names.	gap	none		problem
+unicorn/no-shorthand-property-overrides	Disallow shorthand properties that override related longhand properties.	out-of-reach	types		problem
+unicorn/no-single-promise-in-promise-methods	Disallow passing single-element arrays to `Promise` methods.	native-other-name	nursery.noSinglePromiseInPromiseMethods		suggestion
+unicorn/no-static-only-class	Disallow classes that only have static members.	native-other-name	complexity.noStaticOnlyClass		suggestion
+unicorn/no-subtraction-comparison	Prefer comparing values directly over subtracting and comparing to `0`.	native-other-name	nursery.noSubtractionComparison		suggestion
+unicorn/no-thenable	Disallow `then` property.	native-other-name	suspicious.noThenProperty		problem
+unicorn/no-this-assignment	Disallow assigning `this` to a variable.	native-other-name	noUselessThisAlias		suggestion
+unicorn/no-this-outside-of-class	Disallow `this` outside of classes.	native-other-name	nursery.noThisOutsideOfClass		problem
+unicorn/no-top-level-assignment-in-function	Disallow assigning to top-level variables from inside functions.	out-of-reach	types		problem
+unicorn/no-top-level-side-effects	Disallow top-level side effects in exported modules.	out-of-reach	types		problem
+unicorn/no-transition-all	Disallow `all` as a transition property.	gap	none		problem
+unicorn/no-typeof-undefined	Disallow comparing `undefined` using `typeof`.	gap	none (closest: useValidTypeof)		suggestion
+unicorn/no-uncalled-method	Disallow referencing methods without calling them.	out-of-reach	types		problem
+unicorn/no-undeclared-class-members	Require class members to be declared.	out-of-reach	types		problem
+unicorn/no-unknown-css-annotations	Moved to `eslint-cssicorn` as `cssicorn/no-unknown-annotations`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-unknown-pseudo-selectors	Moved to `eslint-cssicorn` as `cssicorn/no-unknown-pseudo-selectors`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-unnecessary-array-flat-depth	Disallow using `1` as the `depth` argument of `Array#flat()`.	gap	none (closest: noMagicArrayFlatDepth)		suggestion
+unicorn/no-unnecessary-array-flat-map	Disallow unnecessary use of `Array#flatMap()`.	out-of-reach	types		suggestion
+unicorn/no-unnecessary-array-splice-count	Disallow using `.length` or `Infinity` as the `deleteCount` or `skipCount` argument of `Array#{splice,toSpliced}()`.	gap	none		suggestion
+unicorn/no-unnecessary-await	Disallow awaiting non-promise values.	native-other-name	nursery.noUselessAwait		suggestion
+unicorn/no-unnecessary-boolean-comparison	Disallow unnecessary comparisons against boolean literals.	gap	none (closest: noExtraBooleanCast)		suggestion
+unicorn/no-unnecessary-default-arguments	Disallow arguments that match their parameter defaults.	out-of-reach	cross-file		suggestion
+unicorn/no-unnecessary-fetch-options	Disallow unnecessary options in `fetch()` and `new Request()`.	gap	none (closest: noInvalidFetchOptions)		suggestion
+unicorn/no-unnecessary-global-this	Disallow unnecessary `globalThis` references.	out-of-reach	types		suggestion
+unicorn/no-unnecessary-nested-ternary	Disallow unnecessary nested ternary expressions.	native-other-name	nursery.noUselessNestedTernary		suggestion
+unicorn/no-unnecessary-parameters	Disallow parameters that receive the same value at every call.	out-of-reach	cross-file		suggestion
+unicorn/no-unnecessary-polyfills	Enforce the use of built-in methods instead of unnecessary polyfills.	out-of-reach	types		suggestion
+unicorn/no-unnecessary-slice-end	Disallow using `.length` or `Infinity` as the `end` argument of `{Array,String,TypedArray}#slice()`.	gap	none		suggestion
+unicorn/no-unnecessary-splice	Disallow `Array#splice()` when simpler alternatives exist.	native-other-name	nursery.noUselessSplice		suggestion
+unicorn/no-unnecessary-string-trim	Disallow `String#trim()` before `String#startsWith()` or `String#endsWith()`.	native-other-name	nursery.noUnnecessaryStringTrim		suggestion
+unicorn/no-unreadable-array-destructuring	Disallow unreadable array destructuring.	gap	none		suggestion
+unicorn/no-unreadable-for-of-expression	Disallow unreadable iterable expressions in `for…of` and `for await…of` loop headers.	native-other-name	nursery.noUnreadableForOfExpression		suggestion
+unicorn/no-unreadable-iife	Disallow unreadable IIFEs.	native-other-name	nursery.noUnreadableIife		suggestion
+unicorn/no-unreadable-new-expression	Disallow unreadable `new` expressions.	gap	none		suggestion
+unicorn/no-unreadable-object-destructuring	Disallow unreadable object destructuring.	gap	none		suggestion
+unicorn/no-unsafe-buffer-conversion	Prevent unsafe use of ArrayBuffer view `.buffer`.	out-of-reach	types		problem
+unicorn/no-unsafe-dom-html	Disallow unsafe DOM HTML APIs.	gap	none (closest: noDangerouslySetInnerHtml)		problem
+unicorn/no-unsafe-json-serialization	Disallow known values that JSON serialization cannot represent faithfully.	out-of-reach	types		problem
+unicorn/no-unsafe-promise-all-settled-values	Disallow reading `.value` from `Promise.allSettled()` results without a fulfilled status guard.	out-of-reach	types		problem
+unicorn/no-unsafe-property-key	Disallow unsafe values as property keys.	out-of-reach	types		problem
+unicorn/no-unsafe-sqlite-interpolation	Disallow interpolation into SQL strings passed to Node’s `node:sqlite` APIs.	native-other-name	nursery.noUnsafeSqliteInterpolation		problem
+unicorn/no-unsafe-string-replacement	Disallow non-literal replacement values in `String#replace()` and `String#replaceAll()`.	out-of-reach	types		problem
+unicorn/no-unscoped-css-nesting-selector	Moved to `eslint-cssicorn` as `cssicorn/no-unscoped-nesting-selector`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-unused-array-method-return	Replaced by `unicorn/no-unused-builtin-method-return` which covers more cases.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/no-unused-builtin-method-return	Disallow ignoring the return value of selected built-in methods.	out-of-reach	types		suggestion
+unicorn/no-unused-iterator-helper	Disallow discarding lazy iterator helpers.	gap	none		problem
+unicorn/no-unused-properties	Disallow unused object properties.	out-of-reach	cross-file		suggestion
+unicorn/no-url-in-search-params	Disallow passing full URLs to `URLSearchParams`.	gap	none		problem
+unicorn/no-useless-boolean-cast	Disallow unnecessary `Boolean()` casts in array predicate callbacks.	gap	none (closest: noExtraBooleanCast)		suggestion
+unicorn/no-useless-coercion	Disallow useless type coercions of values that are already of the target type.	out-of-reach	types		suggestion
+unicorn/no-useless-collection-argument	Disallow useless values or fallbacks in `Set`, `Map`, `WeakSet`, or `WeakMap`.	gap	none		suggestion
+unicorn/no-useless-compound-assignment	Disallow useless compound assignments such as `x += 0`.	gap	none (closest: noErasingOperation)		suggestion
+unicorn/no-useless-concat	Disallow useless concatenation of literals.	native-other-name	complexity.noUselessStringConcat		suggestion
+unicorn/no-useless-continue	Disallow useless `continue` statements.	native	noUselessContinue		suggestion
+unicorn/no-useless-delete-check	Disallow unnecessary existence checks before deletion.	gap	none		suggestion
+unicorn/no-useless-else	Disallow `else` after a statement that exits.	native	noUselessElse		suggestion
+unicorn/no-useless-error-capture-stack-trace	Disallow unnecessary `Error.captureStackTrace(…)`.	gap	none		suggestion
+unicorn/no-useless-fallback-in-spread	Disallow useless fallback when spreading in object literals.	native-other-name	nursery.noUselessFallbackInSpread		suggestion
+unicorn/no-useless-iterator-to-array	Disallow unnecessary `.toArray()` on iterators.	gap	none		suggestion
+unicorn/no-useless-length-check	Disallow useless array length check.	native-other-name	nursery.noUselessLengthCheck		suggestion
+unicorn/no-useless-logical-operand	Disallow unnecessary operands in logical expressions involving boolean literals.	gap	none (closest: useSimplifiedLogicExpression)		suggestion
+unicorn/no-useless-override	Disallow useless overrides of class methods.	gap	none (closest: noUselessConstructor)		suggestion
+unicorn/no-useless-promise-resolve-reject	Disallow returning/yielding `Promise.resolve/reject()` in async functions or promise callbacks	gap	none		suggestion
+unicorn/no-useless-re-export	Disallow redundant re-exports.	out-of-reach	module-resolution		suggestion
+unicorn/no-useless-recursion	Disallow simple recursive function calls that can be replaced with a loop.	native-other-name	nursery.noUselessRecursion		suggestion
+unicorn/no-useless-set-construction	Disallow unnecessary `Set` construction around `Set` methods.	native-other-name	nursery.noUselessSetConstruction		suggestion
+unicorn/no-useless-spread	Disallow unnecessary spread.	native-other-name	nursery.noUselessSpread		suggestion
+unicorn/no-useless-switch-case	Disallow useless case in switch statements.	native-other-name	complexity.noUselessSwitchCase		suggestion
+unicorn/no-useless-template-literals	Disallow useless template literal expressions.	native-other-name	noUnnecessaryTemplateExpression		suggestion
+unicorn/no-useless-undefined	Disallow useless `undefined`.	native-other-name	complexity.noUselessUndefined		suggestion
+unicorn/no-using-resource-escape	Disallow returning or exporting resources declared with `using`, including through capturing functions.	out-of-reach	types		problem
+unicorn/no-xor-as-exponentiation	Disallow the bitwise XOR operator where exponentiation was likely intended.	native-other-name	nursery.noXorAsExponentiation		problem
+unicorn/no-zero-fractions	Require consistent decimal numbers without redundant zeros.	native-other-name	nursery.noZeroFractions		suggestion
+unicorn/number-literal-case	Enforce proper case for numeric literals.	gap	none		suggestion
+unicorn/numeric-separators-style	Enforce the style of numeric separators by correctly grouping digits.	native-other-name	style.useNumericSeparators.level,style.useNumericSeparators.options		suggestion
+unicorn/operator-assignment	Require assignment operator shorthand where possible.	native-other-name	useShorthandAssign		suggestion
+unicorn/prefer-abort-signal-any	Prefer `AbortSignal.any()` over manually forwarding abort events between signals.	gap	none		suggestion
+unicorn/prefer-abort-signal-timeout	Prefer `AbortSignal.timeout()` over manually aborting an `AbortController` with `setTimeout()`.	gap	none		suggestion
+unicorn/prefer-add-event-listener	Prefer `.addEventListener()` and `.removeEventListener()` over `on`-functions.	gap	none		suggestion
+unicorn/prefer-add-event-listener-options	Prefer an options object over a boolean in `.addEventListener()`.	gap	none		suggestion
+unicorn/prefer-aggregate-error	Prefer `AggregateError` when throwing collected errors.	out-of-reach	types		suggestion
+unicorn/prefer-array-find	Prefer `.find(…)` and `.findLast(…)` over the first or last element from `.filter(…)`.	native-other-name	useArrayFind		suggestion
+unicorn/prefer-array-flat	Prefer `Array#flat()` over legacy techniques to flatten arrays.	gap	none		suggestion
+unicorn/prefer-array-flat-map	Prefer `.flatMap(…)` over `.map(…).flat()` and `.filter(…).flatMap(…)`.	native-other-name	complexity.useFlatMap		suggestion
+unicorn/prefer-array-from-async	Prefer `Array.fromAsync()` over array accumulation loops.	gap	none		suggestion
+unicorn/prefer-array-from-map	Prefer using the `Array.from()` mapping function argument.	gap	none (closest: noFlatMapIdentity)		suggestion
+unicorn/prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.	gap	none		suggestion
+unicorn/prefer-array-index-of	Prefer `Array#{indexOf,lastIndexOf}()` over `Array#{findIndex,findLastIndex}()` when looking for the index of an item.	native-other-name	complexity.useIndexOf		suggestion
+unicorn/prefer-array-iterable-methods	Prefer iterating an array directly or with `Array#keys()` over `Array#entries()` when the index or value is unused.	gap	none		suggestion
+unicorn/prefer-array-last-methods	Prefer last-oriented array methods over `Array#reverse()` or `Array#toReversed()` followed by a method.	gap	none		suggestion
+unicorn/prefer-array-slice	Prefer `Array#slice()` over `Array#splice()` when reading from the returned array.	gap	none (closest: noUselessSplice)		suggestion
+unicorn/prefer-array-some	Prefer `.some(…)` over `.filter(…).length` check and `.{find,findLast,findIndex,findLastIndex}(…)`.	native-other-name	complexity.useArraySome		suggestion
+unicorn/prefer-at	Prefer `.at()` method for index access and `String#charAt()`.	native-other-name	style.useAtIndex		suggestion
+unicorn/prefer-await	Prefer `await` over promise chaining.	gap	none		suggestion
+unicorn/prefer-bigint-literals	Prefer `BigInt` literals over the constructor.	native-other-name	nursery.useBigintLiterals		suggestion
+unicorn/prefer-blob-reading-methods	Prefer `Blob#arrayBuffer()` over `FileReader#readAsArrayBuffer(…)` and `Blob#text()` over `FileReader#readAsText(…)`.	gap	none		suggestion
+unicorn/prefer-block-statement-over-iife	Prefer block statements over IIFEs used only for scoping.	native-other-name	nursery.useBlockStatementOverIife		suggestion
+unicorn/prefer-boolean-return	Prefer directly returning boolean expressions over `if` statements.	native-other-name	nursery.useSimplifiedBooleanReturn		suggestion
+unicorn/prefer-class-fields	Prefer class field declarations over `this` assignments in constructors.	gap	none		suggestion
+unicorn/prefer-classlist-toggle	Prefer using `Element#classList.toggle()` to toggle class names.	gap	none		suggestion
+unicorn/prefer-code-point	Prefer `String#codePointAt(…)` over `String#charCodeAt(…)` and `String.fromCodePoint(…)` over `String.fromCharCode(…)`.	gap	none		suggestion
+unicorn/prefer-combined-guards	Prefer combining consecutive guards with identical exit statements.	gap	none		suggestion
+unicorn/prefer-continue	Prefer early continues over conditionals wrapping the remainder of the loop body.	native-other-name	nursery.useEarlyContinue		suggestion
+unicorn/prefer-date-now	Prefer `Date.now()` to get the number of milliseconds since the Unix Epoch.	native-other-name	complexity.useDateNow		suggestion
+unicorn/prefer-default-parameters	Prefer default parameters and destructuring defaults over reassignment and fallback expressions.	gap	none (closest: noUselessDefaultAssignment)		suggestion
+unicorn/prefer-direct-iteration	Prefer direct iteration over default iterator method calls.	out-of-reach	types		suggestion
+unicorn/prefer-dispose	Prefer using `using`/`await using` over manual `try`/`finally` resource disposal.	gap	none (closest: useDisposables)		suggestion
+unicorn/prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	gap	none		suggestion
+unicorn/prefer-dom-node-dataset	Renamed to `unicorn/dom-node-dataset`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/prefer-dom-node-html-methods	Prefer `.getHTML()` and `.setHTML()` over `.innerHTML`.	gap	none		suggestion
+unicorn/prefer-dom-node-remove	Prefer `childNode.remove()` over `parentNode.removeChild(childNode)`.	gap	none		suggestion
+unicorn/prefer-dom-node-replace-children	Prefer `.replaceChildren()` when replacing DOM children.	gap	none		suggestion
+unicorn/prefer-dom-node-text-content	Prefer `.textContent` over `.innerText`.	native-other-name	performance.useDomNodeTextContent		suggestion
+unicorn/prefer-early-return	Prefer early returns over conditionals wrapping the remainder of the function body.	gap	none (closest: useEarlyContinue)		suggestion
+unicorn/prefer-else-if	Prefer `else if` over adjacent `if` statements with related conditions.	native-other-name	nursery.useElseIf		suggestion
+unicorn/prefer-error-is-error	Prefer `Error.isError()` when checking for errors.	gap	none (closest: useIsArray)		suggestion
+unicorn/prefer-escaped-irregular-whitespace	Prefer escape sequences for irregular whitespace characters.	gap	none (closest: noIrregularWhitespace)		suggestion
+unicorn/prefer-event-target	Prefer `EventTarget` over `EventEmitter`.	gap	none		suggestion
+unicorn/prefer-explicit-viewport-units	Moved to `eslint-cssicorn` as `cssicorn/prefer-explicit-viewport-units`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/prefer-export-from	Prefer `export…from` when re-exporting.	native-other-name	noExportedImports		suggestion
+unicorn/prefer-flat-math-min-max	Prefer flat `Math.min()` and `Math.max()` calls over nested calls.	native-other-name	nursery.useFlatMathMinMax		suggestion
+unicorn/prefer-get-or-insert-computed	Prefer `.getOrInsertComputed()` when the default value has side effects.	gap	none		suggestion
+unicorn/prefer-global-number-constants	Prefer global numeric constants over `Number` static properties.	gap	none (closest: useNumberNamespace)		suggestion
+unicorn/prefer-global-this	Prefer `globalThis` over `window`, `self`, and `global`.	native-other-name	style.useGlobalThis		suggestion
+unicorn/prefer-group-by	Prefer `Object.groupBy()` or `Map.groupBy()` over manual grouping.	out-of-reach	types		suggestion
+unicorn/prefer-has-check	Prefer `.has()` when checking existence.	out-of-reach	types		suggestion
+unicorn/prefer-hoisting-branch-code	Prefer moving code shared by all branches of an `if` statement out of the branches.	native-other-name	noSharedBranchCode		suggestion
+unicorn/prefer-https	Prefer HTTPS over HTTP.	gap	none		suggestion
+unicorn/prefer-identifier-import-export-specifiers	Prefer identifiers over string literals in import and export specifiers.	gap	none		suggestion
+unicorn/prefer-import-meta-properties	Prefer `import.meta.{dirname,filename}` over legacy techniques for getting file paths.	gap	none (closest: noGlobalDirnameFilename)		suggestion
+unicorn/prefer-includes	Prefer `.includes()` over `.indexOf()`, `.lastIndexOf()`, and `Array#some()` when checking for existence or non-existence.	native-other-name	nursery.useIncludes		suggestion
+unicorn/prefer-includes-over-repeated-comparisons	Prefer `.includes()` over repeated equality comparisons.	gap	none (closest: useIncludes)		suggestion
+unicorn/prefer-iterable-in-constructor	Prefer passing iterables directly to constructors instead of filling empty collections.	out-of-reach	types		suggestion
+unicorn/prefer-iterator-concat	Prefer `Iterator.concat(…)` over temporary spread arrays.	gap	none		suggestion
+unicorn/prefer-iterator-helpers	Prefer iterator helpers over temporary arrays from iterators.	out-of-reach	types		suggestion
+unicorn/prefer-iterator-to-array	Prefer `Iterator#toArray()` over temporary arrays from iterator spreads.	gap	none		suggestion
+unicorn/prefer-iterator-to-array-at-end	Prefer moving `.toArray()` to the end of iterator helper chains.	gap	none		suggestion
+unicorn/prefer-iterator-zip	Prefer `Iterator.zip()` over parallel-array indexing.	native-other-name	nursery.useIteratorZip		suggestion
+unicorn/prefer-json-import	Prefer JSON imports over reading and parsing JSON files.	gap	none (closest: useConsistentJsonFileRead)		suggestion
+unicorn/prefer-json-parse-buffer	Renamed to `unicorn/consistent-json-file-read`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/prefer-keyboard-event-key	Prefer `KeyboardEvent#key` over deprecated keyboard event properties.	gap	none		suggestion
+unicorn/prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	gap	none (closest: noUselessEscapeInString)		suggestion
+unicorn/prefer-location-assign	Prefer `location.assign()` over assigning to `location.href`.	gap	none		suggestion
+unicorn/prefer-logical-operator-over-ternary	Prefer using a logical operator over a ternary.	gap	none (closest: noUselessTernary)		suggestion
+unicorn/prefer-map-from-entries	Prefer `new Map()` over `Object.fromEntries()` when using the result as a map.	out-of-reach	types		suggestion
+unicorn/prefer-math-abs	Prefer `Math.abs()` over manual absolute value expressions and symmetric range checks.	native-other-name	nursery.useMathAbs		suggestion
+unicorn/prefer-math-constants	Prefer `Math` constants over their approximate numeric values.	native-other-name	suspicious.noApproximativeNumericConstant		suggestion
+unicorn/prefer-math-min-max	Prefer `Math.min()` and `Math.max()` over ternaries for simple comparisons.	native-other-name	complexity.useMathMinMax		problem
+unicorn/prefer-math-trunc	Prefer `Math.trunc()` for truncating numbers.	native-other-name	nursery.useMathTrunc		suggestion
+unicorn/prefer-media-feature-range-syntax	Moved to `eslint-cssicorn` as `cssicorn/prefer-media-feature-range-syntax`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/prefer-minimal-ternary	Prefer moving ternaries into the minimal varying part of an expression.	out-of-reach	types		suggestion
+unicorn/prefer-modern-dom-apis	Prefer modern DOM APIs.	gap	none (closest: useDomQuerySelector)		suggestion
+unicorn/prefer-modern-math-apis	Prefer modern `Math` APIs over legacy patterns.	native-other-name	nursery.useModernMathApis		suggestion
+unicorn/prefer-module	Prefer JavaScript modules (ESM) over CommonJS.	native-other-name	correctness.noGlobalDirnameFilename		suggestion
+unicorn/prefer-native-coercion-functions	Prefer using `String`, `Number`, `BigInt`, `Boolean`, and `Symbol` directly.	gap	none (closest: noImplicitCoercions)		suggestion
+unicorn/prefer-negative-index	Prefer negative index over `.length - index` when possible.	native-other-name	nursery.useNegativeIndex		suggestion
+unicorn/prefer-node-protocol	Prefer using the `node:` protocol when importing Node.js builtin modules.	native-other-name	style.useNodejsImportProtocol		suggestion
+unicorn/prefer-number-coercion	Prefer `Number()` over `parseFloat()` and base-10 `parseInt()`.	gap	none (closest: useNumericLiterals)		suggestion
+unicorn/prefer-number-is-safe-integer	Prefer `Number.isSafeInteger()` over integer checks.	gap	none		suggestion
+unicorn/prefer-number-properties	Prefer `Number` static methods over global functions and optionally static properties over global constants.	native-other-name	style.useNumberNamespace		suggestion
+unicorn/prefer-object-define-properties	Prefer `Object.defineProperties()` over multiple `Object.defineProperty()` calls.	gap	none		suggestion
+unicorn/prefer-object-destructuring-defaults	Prefer object destructuring defaults over default object literals with spread.	gap	none		suggestion
+unicorn/prefer-object-from-entries	Prefer using `Object.fromEntries(…)` to transform a list of key-value pairs into an object.	native-other-name	nursery.useObjectFromEntries		suggestion
+unicorn/prefer-object-iterable-methods	Prefer the most specific `Object` iterable method.	out-of-reach	types		suggestion
+unicorn/prefer-observer-apis	Prefer observer APIs over resize and scroll listeners with layout reads.	out-of-reach	types		suggestion
+unicorn/prefer-optional-catch-binding	Prefer omitting the `catch` binding parameter.	native-other-name	noUselessCatchBinding		suggestion
+unicorn/prefer-options-parameter	Prefer an options object over optional positional parameters.	out-of-reach	cross-file		suggestion
+unicorn/prefer-path2d	Prefer `Path2D` for repeatedly drawn canvas paths.	out-of-reach	types		suggestion
+unicorn/prefer-private-class-fields	Prefer private class fields over the underscore-prefix convention.	gap	none (closest: noDanglingUnderscore)		suggestion
+unicorn/prefer-promise-static-methods	Prefer `Promise.resolve()` and `Promise.reject()` over trivial `new Promise()` calls.	gap	none		suggestion
+unicorn/prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	gap	none		suggestion
+unicorn/prefer-promise-with-resolvers	Prefer `Promise.withResolvers()` when extracting resolver functions from `new Promise()`.	gap	none		suggestion
+unicorn/prefer-prototype-methods	Prefer borrowing methods from the prototype instead of the instance.	gap	none (closest: noPrototypeBuiltins)		suggestion
+unicorn/prefer-query-selector	Prefer `.querySelector()` and `.querySelectorAll()` over older DOM query methods.	native-other-name	style.useDomQuerySelector		suggestion
+unicorn/prefer-queue-microtask	Prefer `queueMicrotask()` over `process.nextTick()`, `setImmediate()`, and `setTimeout(…, 0)`.	gap	none		suggestion
+unicorn/prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	gap	none (closest: noUselessCall)		suggestion
+unicorn/prefer-regexp-escape	Prefer `RegExp.escape()` for escaping strings to use in regular expressions.	out-of-reach	types		suggestion
+unicorn/prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()` for non-global regular expressions.	native-other-name	useRegexpExec		suggestion
+unicorn/prefer-regexp-test	Prefer `RegExp#test()` over `String#match()`, `String#search()`, and `RegExp#exec()`.	native-other-name	complexity.useRegexpTest		suggestion
+unicorn/prefer-response-static-json	Prefer `Response.json()` over `new Response(JSON.stringify())`.	native-other-name	useStaticResponseMethods		suggestion
+unicorn/prefer-scoped-selector	Prefer `:scope` when using element query selector methods.	gap	none		suggestion
+unicorn/prefer-set-has	Prefer `Set#has()` over `Array#includes()` when checking for existence or non-existence.	out-of-reach	types		suggestion
+unicorn/prefer-set-methods	Prefer `Set` methods for Set operations.	native-other-name	nursery.useSetMethods		suggestion
+unicorn/prefer-set-size	Prefer using `Set#size` instead of `Array#length`.	native-other-name	nursery.useSetSize		suggestion
+unicorn/prefer-short-arrow-method	Prefer arrow function properties over methods with a single return.	gap	none		suggestion
+unicorn/prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.	gap	none (closest: noUselessEscapeInString)		suggestion
+unicorn/prefer-simple-condition-first	Prefer simple conditions first in logical expressions.	gap	none		suggestion
+unicorn/prefer-simple-sort-comparator	Prefer a simple comparison function for `Array#sort()`.	gap	none (closest: noBooleanSortComparator)		suggestion
+unicorn/prefer-simplified-conditions	Prefer simplified conditions.	gap	none (closest: useSimplifiedLogicExpression)		suggestion
+unicorn/prefer-single-array-predicate	Prefer a single `Array#some()` or `Array#every()` with a combined predicate.	gap	none (closest: noNegatedArrayPredicate)		suggestion
+unicorn/prefer-single-call	Enforce combining multiple `Array#{push,unshift}()`, `Element#classList.{add,remove}()`, and `importScripts()` into one call.	gap	none		suggestion
+unicorn/prefer-single-object-destructuring	Prefer a single object destructuring declaration per local const source.	gap	none		suggestion
+unicorn/prefer-single-replace	Enforce combining multiple single-character replacements into a single `String#replaceAll()` with a regular expression.	gap	none		suggestion
+unicorn/prefer-smaller-scope	Prefer declaring variables and type aliases in the smallest possible scope.	out-of-reach	types		suggestion
+unicorn/prefer-split-limit	Prefer `String#split()` with a limit.	gap	none		suggestion
+unicorn/prefer-spread	Prefer the spread operator over `Array.from(…)`, `Array#concat(…)`, `Array#{slice,toSpliced}()`, and trivial `for…of` copies.	gap	none (closest: useSpreadOverApply)		suggestion
+unicorn/prefer-string-match-all	Prefer `String#matchAll()` over `RegExp#exec()` loops.	gap	none (closest: useGlobalRegexInMatchAll)		suggestion
+unicorn/prefer-string-pad-start-end	Prefer `String#padStart()` and `String#padEnd()` over manual string padding.	gap	none		suggestion
+unicorn/prefer-string-raw	Prefer using the `String.raw` tag to avoid escaping `\`.	gap	none (closest: noUselessStringRaw)		suggestion
+unicorn/prefer-string-repeat	Prefer `String#repeat()` for repeated whitespace.	gap	none		suggestion
+unicorn/prefer-string-replace-all	Prefer `String#replaceAll()` over regex searches with the global flag and `String#split().join()`.	gap	none (closest: useGlobalRegexInReplaceAll)		suggestion
+unicorn/prefer-string-slice	Prefer `String#slice()` over `String#substr()` and `String#substring()`.	native-other-name	style.noSubstr		suggestion
+unicorn/prefer-string-starts-ends-with	Prefer `String#startsWith()` & `String#endsWith()` over regexes, `String#indexOf() === 0`, and slice checks.	native-other-name	useStringStartsEndsWith		suggestion
+unicorn/prefer-string-trim-start-end	Prefer `String#trimStart()` / `String#trimEnd()` over `String#trimLeft()` / `String#trimRight()`.	native-other-name	style.useTrimStartEnd		suggestion
+unicorn/prefer-structured-clone	Prefer using `structuredClone` to create a deep clone.	gap	none		suggestion
+unicorn/prefer-switch	Prefer `switch` over multiple `else-if`.	gap	none (closest: useElseIf)		suggestion
+unicorn/prefer-temporal	Prefer `Temporal` over `Date`.	out-of-reach	types		suggestion
+unicorn/prefer-temporal-conversion	Prefer direct Temporal conversion methods.	out-of-reach	types		suggestion
+unicorn/prefer-ternary	Prefer ternary expressions over simple `if` statements.	gap	none		suggestion
+unicorn/prefer-then-catch	Prefer `.then().catch()` over `.then(…, …)` for error handling.	gap	none		problem
+unicorn/prefer-toggle-attribute	Prefer using `Element#toggleAttribute()` to toggle attributes.	gap	none		suggestion
+unicorn/prefer-top-level-await	Prefer top-level await over top-level promises and async function calls.	gap	none		suggestion
+unicorn/prefer-type-error	Enforce throwing `TypeError` in type checking conditions.	gap	none		suggestion
+unicorn/prefer-type-literal-last	Require type literals to be last in union types.	gap	none		suggestion
+unicorn/prefer-uint8array-base64	Prefer `Uint8Array#toBase64()` and `Uint8Array.fromBase64()` over legacy base64 conversions and manual postprocessing.	gap	none		suggestion
+unicorn/prefer-uint8array-hex	Prefer `Uint8Array#toHex()` and `Uint8Array.fromHex()` over manual and Buffer hex conversions.	gap	none		suggestion
+unicorn/prefer-unary-minus	Prefer the unary minus operator over multiplying or dividing by `-1`.	native-other-name	nursery.useUnaryMinus		suggestion
+unicorn/prefer-unicode-code-point-escapes	Prefer Unicode code point escapes over legacy escape sequences.	gap	none (closest: noUselessEscapeInString)		suggestion
+unicorn/prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.	gap	none		suggestion
+unicorn/prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	out-of-reach	types		suggestion
+unicorn/prefer-url-search-parameters	Prefer `URLSearchParams` over manually splitting query strings.	gap	none		suggestion
+unicorn/prefer-while-loop-condition	Prefer putting the condition in the while statement.	native-other-name	nursery.useWhileLoopCondition		suggestion
+unicorn/prevent-abbreviations	Renamed to `unicorn/name-replacements`.	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	
+unicorn/relative-url-style	Enforce consistent relative URL style.	gap	none		suggestion
+unicorn/require-array-join-separator	Enforce using the separator argument with `Array#join()`.	gap	none		suggestion
+unicorn/require-array-sort-compare	Require a compare function when calling `Array#sort()` or `Array#toSorted()`.	native-other-name	useArraySortCompare		problem
+unicorn/require-css-escape	Require `CSS.escape()` for interpolated values in CSS selectors.	out-of-reach	types		suggestion
+unicorn/require-frontmatter-fields	Require configured YAML frontmatter fields.	out-of-reach	file-path		suggestion
+unicorn/require-module-attributes	Require non-empty module attributes for imports and exports	gap	none (closest: useJsonImportAttributes)		suggestion
+unicorn/require-module-specifiers	Require non-empty specifier list in import and export statements.	gap	none (closest: noUselessEmptyExport)		suggestion
+unicorn/require-number-to-fixed-digits-argument	Enforce using the digits argument with `Number#toFixed()`.	native-other-name	suspicious.useNumberToFixedDigitsArgument		suggestion
+unicorn/require-passive-events	Require passive event listeners for high-frequency events.	gap	none		suggestion
+unicorn/require-post-message-target-origin	Enforce using the `targetOrigin` argument with `window.postMessage()`.	gap	none		problem
+unicorn/require-proxy-trap-boolean-return	Require boolean-returning Proxy traps to return booleans.	gap	none		problem
+unicorn/require-spread-parentheses	Require parentheses around complex spread arguments.	excluded	layout rule: the formatter owns it		layout
+unicorn/require-text-decoder-streaming	Require streaming decoding of fetch-body chunks with `TextDecoder`.	out-of-reach	types		problem
+unicorn/single-line-block-comment-style	Enforce a consistent style for single-line block comments.	excluded	layout rule: the formatter owns it		layout
+unicorn/string-content	Enforce better string content.	gap	none		suggestion
+unicorn/switch-case-braces	Enforce consistent brace style for `case` clauses.	excluded	layout rule: the formatter owns it		layout
+unicorn/switch-case-break-position	Enforce consistent `break`/`return`/`continue`/`throw` position in `case` clauses.	excluded	layout rule: the formatter owns it		layout
+unicorn/template-indent	Fix whitespace-insensitive template indentation.	gap	none		suggestion
+unicorn/text-encoding-identifier-case	Enforce consistent case for text encoding identifiers.	gap	none		suggestion
+unicorn/throw-new-error	Require `new` when creating an error.	native-other-name	style.useThrowNewError		suggestion
+unicorn/try-complexity	Limit the complexity of `try` blocks.	gap	none		suggestion
+unused-imports/no-unused-imports	Disallow unused variables	native-other-name	correctness.noUnusedImports		problem
+unused-imports/no-unused-vars	Disallow unused variables	native-other-name	correctness.noUnusedVariables.level,correctness.noUnusedVariables.options		problem
