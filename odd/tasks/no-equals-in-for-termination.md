@@ -79,13 +79,22 @@ writes only through `publish_issues.py`; no direct `gh issue` mutation.
 
 | ID | Speaks to | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1-S5, S6.1 | worker | `ci: scaffold package, tests and fixture gate` |
-| T2 | S1, S3, S4 | worker | `feat: add first rule and package harness` |
-| T3 | S8 | parent | `docs: document noEqualsInForTermination` |
-| T4 | S7 | parent | `test: record the false-positive budget for noEqualsInForTermination` |
+| T1 | S1-S5, S6.1 | worker | `e014016` `ci: scaffold package, tests and fixture gate` |
+| T2 | S1, S3, S4 | worker | `7538f1a` `feat: add first rule and package harness` |
+| T3 | S8 | worker | `5ba454b` `docs: document noEqualsInForTermination` |
+| T4 | S7 | worker | `fa3bf80` `test: record the false-positive budget for noEqualsInForTermination` |
 
 T1 and T2 are one worker session because T2 depends on T1's RED observation. T3 and T4 follow the same worker session
 as a continuation once the parent has committed T1 and T2.
+
+## Slice boundaries
+
+Measured at each commit, authored lines excluding lock files, against `main` (`e26d1c7`):
+
+- `e014016` T1 scaffold: 606 authored lines, of which 85 are the two fixtures copied byte-exact from the issue and
+  about 300 are the test harness. Over the ~400-line review slice on its own. Recorded here per the slice notice; the
+  delivery shape for the pull request is a human decision at publish time, because the issue and the trace rule fix one
+  pull request per `[UPDATE]` issue while the slice rule asks for less than 400 lines per review.
 
 ## Log
 
@@ -103,3 +112,24 @@ L4 (human, decision): the trace gate refuses every commit on a repository with n
 to keep the gate unchanged and authorize one bootstrap commit through git plumbing (`write-tree`, `commit-tree`,
 `update-ref`). That commit is `e26d1c78bf2e84c02433fc1b97f067a467b83f0c` on `main` and holds `plan/` and this document.
 No later commit uses that route; the branch is readable from there on and every other commit goes through the gate.
+
+L5 (parent, verification at HEAD `fa3bf80`): every local acceptance criterion of issue #2 observed green. `npm test`
+exit 0 with `# pass 6`; the focused suite `# pass 4`; the manifest suite `# pass 2`; `biome lint --error-on-warnings` on
+the positive fixture exit 1 with 5 warnings on lines 4, 13, 22, 31 and 40; plain `biome lint` on it exit 0 with the same
+5; `--error-on-warnings` on the negative fixture exit 0 with 0 diagnostics; `npm run lint:fixture` exit 0 with both
+fixtures `ok`; `biome inspect plugins` exit 0 with "The configuration enables 1 plugin rule." and
+"noEqualsInForTermination (listed directly)". The ninth criterion, a green GitHub Actions run on the pull request head,
+is not verifiable without a push and stays pending.
+
+L6 (parent, deviations to post on issue #2): three implementation deviations, all measured, none changing a shipped or
+acceptance-visible behaviour, plus one measurement deviation.
+1. `scripts.test` is `node --test 'test/**/*.test.js'`. The issue writes `node --test test/`, which on Node 22.23.2
+   fails with `Cannot find module .../test`; bare `node --test` counts the helper and the fixtures as test files.
+2. The fixture-local `biome.json` carries `"root": false`, without which Biome exits on a nested root configuration.
+   The shipped consumer form is untouched.
+3. `devDependencies` names the package itself (`"biome-quality": "file:."`) so that the package-name plugin form
+   resolves from `test/fixtures/`. Without the link Biome reports `Biome couldn't find the plugin package
+   biome-quality.`
+4. The corpus produced 0 plugin hits over 126 files and 29,067 lines, so ten hand-classified corpus hits cannot exist;
+   `evidence/no-equals-in-for-termination/fp-corpus.md` classifies every hit that exists instead of inventing ten. The
+   threshold is not crossed and the shipped severity stays `warn`.
