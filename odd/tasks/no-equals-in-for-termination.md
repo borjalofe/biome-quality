@@ -133,3 +133,10 @@ acceptance-visible behaviour, plus one measurement deviation.
 4. The corpus produced 0 plugin hits over 126 files and 29,067 lines, so ten hand-classified corpus hits cannot exist;
    `evidence/no-equals-in-for-termination/fp-corpus.md` classifies every hit that exists instead of inventing ten. The
    threshold is not crossed and the shipped severity stays `warn`.
+
+L7 (parent, publication): the host repository had no default branch, so `main` was created at the base commit
+`e26d1c78bf2e84c02433fc1b97f067a467b83f0c` through the GitHub refs API and set as `default_branch`, with explicit human
+authorization and without any push to the default branch. The implementation branch was pushed and pull request #33
+opened against `main` with `Closes #2`. The `node 22` job passed on head `6708e41a973446ca2b5b7d6b4f447e6a4e5e0734`
+(run 48356946430), which closes the ninth acceptance criterion. Two comments were posted on issue #2: the deviations
+and the acceptance record, then the CI result.
