@@ -1,7 +1,7 @@
 # ADR 0001: Distribute rules as a Biome plugin package with a manifest
 
 Status: accepted
-Date: 2025-12-09
+Date: 2026-12-09
 
 ## Context
 
