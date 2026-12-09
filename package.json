@@ -1,0 +1,23 @@
+{
+  "name": "biome-quality",
+  "version": "0.1.0",
+  "description": "Biome 2.x GritQL plugins that implement the lint concepts Biome does not ship.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "biome": "./biome-manifest.json"
+  },
+  "files": [
+    "biome-manifest.json",
+    "rules"
+  ],
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'",
+    "lint:fixture": "node test/fixture-gate.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "ajv": "8.20.0",
+    "biome-quality": "file:."
+  }
+}
