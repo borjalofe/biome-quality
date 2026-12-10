@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "plugins": [
     "biome-quality/noEqualsInForTermination",
-    "biome-quality/preferPromiseShorthand"
+    "biome-quality/preferPromiseShorthand",
+    "biome-quality/noUselessPromiseResolveReject"
   ],
   "formatter": {
     "enabled": true,

@@ -44,10 +44,11 @@ npx biome inspect plugins
 | --- | --- | --- | --- |
 | `noEqualsInForTermination` | `sonarjs/no-equals-in-for-termination` | `warn` | Equality in a `for` termination condition whose step can skip the bound, or which is false on entry. |
 | `preferPromiseShorthand` | `sonarjs/prefer-promise-shorthand` | `info` | A `new Promise` executor whose body only forwards one value. |
+| `noUselessPromiseResolveReject` | `unicorn/no-useless-promise-resolve-reject` | `info` | A `Promise.resolve` or `Promise.reject` wrapper inside an async function's adopted position. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
-`docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md` and
-`docs/rules/prefer-promise-shorthand.md`.
+`docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`,
+`docs/rules/prefer-promise-shorthand.md` and `docs/rules/no-useless-promise-resolve-reject.md`.
 
 ## Severity and exit codes
 
