@@ -24,10 +24,11 @@ language js
 // ancestor and does no scope or binding analysis.
 //
 // Known false negatives: a block-bodied async arrow (`async () => { return ... }`),
-// a `yield` in an async generator, a wrapper handed to `.then`/`.catch`/`.finally`,
-// a `Promise` binding that is shadowed or patched, and destructured or defaulted
-// parameters. The rule reports and never rewrites: `throw error` is not equivalent
-// to `return Promise.reject(error)` inside a `try`.
+// a `yield` in an async generator, a wrapper inside a non-async `.then`/`.catch`/`.finally`
+// callback, a `Promise` binding that is shadowed or patched, and destructured or defaulted
+// parameters. A concise async arrow is reported wherever it appears, including as an async
+// callback handed to `.then`/`.catch`/`.finally`. The rule reports and never rewrites:
+// `throw error` is not equivalent to `return Promise.reject(error)` inside a `try`.
 
 or {
   // Async function declaration, whose body adopts every `return`.

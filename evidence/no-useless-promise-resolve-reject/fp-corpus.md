@@ -104,8 +104,8 @@ the known false positive, both stated in the rule header, the rule page and the 
 
 ## What this measurement does not cover
 
-- Tenants of the concept this rule keeps out of scope: `yield` in async generators and wrappers handed to
-  `.then`, `.catch` and `.finally`.
+- Tenants of the concept this rule keeps out of scope: `yield` in async generators and wrappers inside a
+  non-async `.then`, `.catch` and `.finally` callback. An `async` callback handed to those methods is reported.
 - Any dataflow question: the rule matches names and structure, not whether a given `Promise` is the global one.
 - The corpus is JavaScript and TypeScript from 2015–2025 libraries and CLIs. A codebase written before `async`
   existed has no adopted positions, and a codebase written after it rarely wraps, so the concept is thin on both

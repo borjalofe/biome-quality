@@ -17,7 +17,9 @@ diagnostic spans the member expression, so the reported line is the line that ca
 underline stops before the argument.
 
 Not reported: the same call in a non-async function, a call stored in a variable, a call passed as an
-argument, a call awaited into a variable, and a call inside a `.then`, `.catch` or `.finally` callback.
+argument, a call awaited into a variable, and a call inside a non-async `.then`, `.catch` or `.finally`
+callback. Where an `async` callback is handed to those methods the call is reported, because that callback is
+the adopting function.
 
 ## Why it matters
 
@@ -118,8 +120,10 @@ is still gated on the diagnostic count it reports, while the shipped file keeps 
 - A block-bodied `async` arrow, `async () => { return Promise.resolve(value); }`: only the concise body form is
   covered.
 - `yield Promise.resolve(value)` in an async generator.
-- A wrapper handed to `.then`, `.catch` or `.finally`. The upstream concept covers those callbacks; the
-  implemented subset is `async` function bodies and concise `async` arrow bodies.
+- A wrapper inside a non-async `.then`, `.catch` or `.finally` callback, as in
+  `promise.then(() => Promise.resolve(1))`. The upstream concept treats that arrow's implicit return as an
+  adopted position; this rule only looks at `async` functions and arrows, so it stays silent there. An `async`
+  callback handed to those methods is reported, whether it is a concise arrow or a function expression.
 - A `Promise` binding that is shadowed, patched or polyfilled: the pattern matches by name and does no scope
   or binding resolution.
 - Any dataflow question, such as whether the returned value is already a promise or whether the function must

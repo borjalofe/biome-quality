@@ -91,9 +91,9 @@ test/fixtures/no-useless-promise-resolve-reject/positive.js:20:12-20:27 info plu
 test/fixtures/no-useless-promise-resolve-reject/positive.js:27:12-27:27 info plugin
 ```
 
-Each span is 15 characters wide, the length of `Promise.resolve` (14) plus nothing: the underline starts at
-the `P` and stops before the argument, which is the member expression the issue asks for. The negative fixture
-reports 0 diagnostics.
+Each span covers exactly the member expression and nothing else: 15 characters for `Promise.resolve` and 14
+for `Promise.reject`, which is the shorter name. The underline starts at the `P` and stops before the
+argument, which is the member expression the issue asks for. The negative fixture reports 0 diagnostics.
 
 ## 4. Exit codes
 
@@ -166,3 +166,21 @@ issue comment rather than silently accepted:
 Three shapes are reported although issue #4 declared them out of scope, which is a deviation recorded in the
 issue comment: an arrow with several parameters, an arrow with destructured parameters and an arrow with a
 default value, plus `Promise.resolve()` with no argument. None is a false positive.
+
+## 9. Callback positions
+
+`.then`, `.catch` and `.finally` take a callback, and whether the wrapper is reported depends on that callback,
+not on the method. Four scratch cases, one file each, linted with the plugin from this checkout:
+
+| Case | Result |
+| --- | --- |
+| `promise.then(async (value) => Promise.resolve(value))` | reported, `2:40-2:55`, 15 columns |
+| `promise.catch(async function (error) { return Promise.resolve(error); })` | reported, `6:56-6:71` |
+| `promise.finally(async () => Promise.reject(new Error("x")))` | reported, `14:31-14:45`, 14 columns |
+| `promise.then(() => Promise.resolve(1))` and `promise.catch(function (e) { return Promise.reject(e); })` | 0 diagnostics |
+
+An anonymous `async function` callback is matched: two branches cover the function-expression forms, one binding
+a name and one taking the nameless `async function ($params)` shape. What the rule needs is an `async` function
+or a concise `async` arrow, not a name. The last row is the bypass the rule page calls a false negative: the
+non-async callback adopts nothing, so no adopting function encloses the wrapper, while the upstream concept
+still counts that implicit return as an adopted position.
