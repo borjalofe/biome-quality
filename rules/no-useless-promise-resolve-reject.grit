@@ -1,0 +1,63 @@
+language js
+
+// `noUselessPromiseResolveReject` reports a `Promise.resolve` or `Promise.reject`
+// wrapper that sits in a position an `async` function already adopts, because the
+// wrapper adds a promise object and a microtask deadline, not a different outcome.
+//
+// The adopted positions are the ones the fixture pair fixes: a `return` inside an
+// async function declaration, inside an async function expression, inside an async
+// method, and a concise async arrow body. The statement branches identify the
+// enclosing function with `within`, which is the dialect's only ancestor predicate,
+// and bind the enclosing form explicitly so a plain function nested in an async one
+// still counts as async (a known false positive, see below).
+//
+// Why `within` and not a body pattern: `$body <: contains `return $call`` also
+// works, but it binds the body of the one form it names, so each async form needs
+// its own top-level pattern instead of one shared statement pattern.
+//
+// The diagnostic span is the member expression `Promise.resolve` or
+// `Promise.reject`, so the reported line is the line that carries the call and the
+// underline stops before the argument.
+//
+// Known false positive: a `return Promise.resolve(value)` inside a plain function
+// or block-bodied arrow nested in an async function, because the pattern matches by
+// ancestor and does no scope or binding analysis.
+//
+// Known false negatives: a block-bodied async arrow (`async () => { return ... }`),
+// a `yield` in an async generator, a wrapper handed to `.then`/`.catch`/`.finally`,
+// a `Promise` binding that is shadowed or patched, and destructured or defaulted
+// parameters. The rule reports and never rewrites: `throw error` is not equivalent
+// to `return Promise.reject(error)` inside a `try`.
+
+or {
+  // Async function declaration, whose body adopts every `return`.
+  `return $call` as $statement where {
+    $statement <: within `async function $name($params) { $body }`,
+    $call <: `$member($value)`,
+    $member <: or { `Promise.resolve`, `Promise.reject` },
+    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+  },
+  // Async function expression: the same shape without a name.
+  `return $call` as $statement where {
+    $statement <: within `async function ($params) { $body }`,
+    $call <: `$member($value)`,
+    $member <: or { `Promise.resolve`, `Promise.reject` },
+    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+  },
+  // Async method: `async` directly on the member name, so the function-declaration
+  // forms are excluded to keep one diagnostic per call.
+  `return $call` as $statement where {
+    $statement <: within `async $name($params) { $body }`,
+    $statement <: not within `async function $name($params) { $body }`,
+    $statement <: not within `async function ($params) { $body }`,
+    $call <: `$member($value)`,
+    $member <: or { `Promise.resolve`, `Promise.reject` },
+    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+  },
+  // Concise async arrow body: the body is the adopted expression itself.
+  `async $params => $body` as $arrow where {
+    $body <: `$member($value)`,
+    $member <: or { `Promise.resolve`, `Promise.reject` },
+    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+  }
+}
