@@ -24,8 +24,8 @@ function normalizeDiagnostic(diagnostic, cwd) {
   const file = path.isAbsolute(reported) ? reported : path.resolve(cwd, reported);
   return {
     category: diagnostic?.category,
-    // The JSON reporter prints the lowercased Rust enum: `warning` is a `warn`
-    // diagnostic, `information` an `info` one.
+    // The JSON reporter prints its severity enum: a plugin `warn` arrives as
+    // `warning` and a plugin `info` arrives as `info`.
     severity: diagnostic?.severity,
     file,
     line: diagnostic?.location?.start?.line ?? null,

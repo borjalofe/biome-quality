@@ -1,0 +1,77 @@
+language js
+
+// `preferPromiseShorthand` reports a `new Promise` whose executor only forwards
+// one value, because `Promise.resolve(value)` and `Promise.reject(error)` say
+// the same thing without an executor frame that carries no decision.
+//
+// The executor must be written inline and its body must be exactly one
+// statement: a call to one of its own parameter names with exactly one
+// argument. Three branches cover the executor forms the fixture set fixes,
+// concise arrow, block arrow and function expression.
+//
+// Three constraints identify the forward:
+//  - `$params <: contains $callee` binds the callee to a node that is also a
+//    parameter of this executor, so `new Promise((resolve) => finish(value))`
+//    matches nothing while the first (`resolve`) and the second (`reject`)
+//    parameter both do.
+//  - `$value <: r"[\s\S]+"` requires a bound argument node: with no argument the
+//    metavariable stays unbound and the constraint fails, which is how
+//    `resolve()` is excluded.
+//  - the `not` patterns exclude calls with two, three and four arguments, because
+//    a single metavariable in argument position is a wildcard over the whole
+//    argument list in this dialect and `resolve(1, 2)` would otherwise match.
+//
+// The single-statement requirement needs a different tool per form. A concise
+// arrow binds its body to the call itself. A block body cannot hold a call
+// pattern in this dialect: `{ $callee($value); }` silently matches nothing,
+// while `{ $statements }` binds a list node whose text is empty, so neither a
+// structural match nor a regex over the statements works. The block branches
+// therefore check the executor's own text, which does expose the body, and
+// require exactly one statement separator between the braces.
+//
+// Known false positive: a forward with five or more arguments still matches.
+// Known false negatives, both in the block and function-expression forms, which
+// are the ones the text checks cover: a forwarded value whose own text contains
+// a semicolon, and a parameter list whose text contains a closing parenthesis.
+// The concise arrow form needs neither check, so it reports both.
+//
+// The diagnostic span is the `new Promise` expression, so the reported line is
+// the line that starts it.
+
+or {
+  // Concise arrow executor: the body is the forwarding call itself.
+  `new Promise($executor)` as $new_promise where {
+    $executor <: `($params) => $body`,
+    $body <: `$callee($value)`,
+    $value <: r"[\s\S]+",
+    $params <: contains $callee,
+    $body <: not `$callee($_first, $_second)`,
+    $body <: not `$callee($_first, $_second, $_third)`,
+    $body <: not `$callee($_first, $_second, $_third, $_fourth)`,
+    register_diagnostic(span=$new_promise, message="This executor only forwards one value: `Promise.resolve(value)` or `Promise.reject(error)` says the same thing without the executor frame.", severity="info")
+  },
+  // Block arrow executor: one statement between the braces.
+  `new Promise($executor)` as $new_promise where {
+    $executor <: `($params) => { $statements }`,
+    $executor <: r"^\s*\([^)]*\)\s*=>\s*\{\s*[^;]*;\s*\}\s*$",
+    $statements <: contains `$callee($value)`,
+    $value <: r"[\s\S]+",
+    $params <: contains $callee,
+    $statements <: not `$callee($_first, $_second)`,
+    $statements <: not `$callee($_first, $_second, $_third)`,
+    $statements <: not `$callee($_first, $_second, $_third, $_fourth)`,
+    register_diagnostic(span=$new_promise, message="This executor only forwards one value: `Promise.resolve(value)` or `Promise.reject(error)` says the same thing without the executor frame.", severity="info")
+  },
+  // Function expression executor: one statement between the braces.
+  `new Promise($executor)` as $new_promise where {
+    $executor <: `function ($params) { $statements }`,
+    $executor <: r"^\s*function\s*\([^)]*\)\s*\{\s*[^;]*;\s*\}\s*$",
+    $statements <: contains `$callee($value)`,
+    $value <: r"[\s\S]+",
+    $params <: contains $callee,
+    $statements <: not `$callee($_first, $_second)`,
+    $statements <: not `$callee($_first, $_second, $_third)`,
+    $statements <: not `$callee($_first, $_second, $_third, $_fourth)`,
+    register_diagnostic(span=$new_promise, message="This executor only forwards one value: `Promise.resolve(value)` or `Promise.reject(error)` says the same thing without the executor frame.", severity="info")
+  }
+}

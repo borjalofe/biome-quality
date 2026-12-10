@@ -43,22 +43,27 @@ npx biome inspect plugins
 | Rule | Parity | Severity | Reports |
 | --- | --- | --- | --- |
 | `noEqualsInForTermination` | `sonarjs/no-equals-in-for-termination` | `warn` | Equality in a `for` termination condition whose step can skip the bound, or which is false on entry. |
+| `preferPromiseShorthand` | `sonarjs/prefer-promise-shorthand` | `info` | A `new Promise` executor whose body only forwards one value. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
-`docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`.
+`docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md` and
+`docs/rules/prefer-promise-shorthand.md`.
 
 ## Severity and exit codes
 
-Every rule ships at `warn`. The severity is what makes the dev/prod cut work: a warning alone never fails
-a build, and a project that runs `--error-on-warnings` in its own CI is the one that fails.
+A rule ships at `warn` when its defect is silent at the failure point, and at `info` when what it reports is
+a readability rewrite with no behavior change for a consumer. `warn` is what makes the dev/prod cut work: a
+warning alone never fails a build, and a project that runs `--error-on-warnings` in its own CI is the one that
+fails. `info` never fails a build at all.
 
-| Command                          | Positive fixture                       | Negative fixture |
-| -------------------------------- | -------------------------------------- | ---------------- |
-| `biome lint`                     | exit 0, diagnostics printed as warnings | exit 0           |
-| `biome lint --error-on-warnings` | exit 1, diagnostics printed as warnings | exit 0           |
+| Rule severity | `biome lint`                            | `biome lint --error-on-warnings` |
+| ------------- | --------------------------------------- | -------------------------------- |
+| `warn`        | exit 0, diagnostics printed as warnings | exit 1 on the positive fixture   |
+| `info`        | exit 0, diagnostics printed as infos    | exit 0                           |
 
-`npm run lint:fixture` asserts exactly this matrix for every rule on its fixtures, so a rule that turns
-silent or turns into an error fails the suite rather than a consumer.
+`npm run lint:fixture` asserts this matrix for every rule on its fixtures. It copies each rule into a throwaway
+package with `severity="info"` promoted to `severity="warn"`, so an `info` rule is gated as well and a rule that
+turns silent fails the suite rather than a consumer.
 
 ## Tests
 

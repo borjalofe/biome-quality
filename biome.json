@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "plugins": ["biome-quality/noEqualsInForTermination"],
+  "plugins": [
+    "biome-quality/noEqualsInForTermination",
+    "biome-quality/preferPromiseShorthand"
+  ],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
