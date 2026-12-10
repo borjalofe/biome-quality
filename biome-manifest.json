@@ -7,6 +7,9 @@
       },
       {
         "preferPromiseShorthand": "./rules/prefer-promise-shorthand.grit"
+      },
+      {
+        "noUselessPromiseResolveReject": "./rules/no-useless-promise-resolve-reject.grit"
       }
     ]
   }
