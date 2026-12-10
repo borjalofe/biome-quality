@@ -17,8 +17,10 @@ could only have excluded it.
 ## What was measured
 
 - Rule under measurement: `rules/prefer-promise-shorthand.grit`, unmodified.
-  `sha256 df261018e2348b7a1c0eed175a529f7f34883808563ceaa0325e40cc08c72d57`, and
-  `git status --short -- rules/` prints nothing, so the file is byte-identical to the committed rule.
+  `sha256 c7b6b85fdb766e302ef125da52d9db2044ae1a06b753bfdf17a883a249de9b1a`, and
+  `git status --short -- rules/` prints nothing, so the file is byte-identical to the committed rule. The
+  measurement was repeated after a comment-only edit to that file, which changed the hash and left every
+  number in this document the same.
 - Corpus: reused from `evidence/corpus.md` without a new pin, because the pins there are immutable tags and
   they were re-verified before measuring: `ofetch` `d61b2fcf7755ece3fa89b2eaa0415d1d1638216e` (tag `v1.5.1`),
   `http-server` `af0ac3e4b9bd5fff55337aee32bf37f6116c7b4f` (`v14.1.1`), `DOMPurify`

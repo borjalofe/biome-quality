@@ -30,9 +30,10 @@ language js
 // require exactly one statement separator between the braces.
 //
 // Known false positive: a forward with five or more arguments still matches.
-// Known false negatives: a forwarded value whose text contains a semicolon or a
-// closing parenthesis inside the parameter list, which the text checks read as a
-// second statement.
+// Known false negatives, both in the block and function-expression forms, which
+// are the ones the text checks cover: a forwarded value whose own text contains
+// a semicolon, and a parameter list whose text contains a closing parenthesis.
+// The concise arrow form needs neither check, so it reports both.
 //
 // The diagnostic span is the `new Promise` expression, so the reported line is
 // the line that starts it.
