@@ -105,3 +105,9 @@ exit 0 with 4 infos on `3:10`, `8:10`, `15:10`, `22:10`; positive fixture under 
 same 4 infos; negative fixture under both invocations exit 0 with 0 plugin diagnostics; `npm run lint:fixture` 4 files
 checked, 0 failures; `npx biome inspect plugins` reports 2 plugin rules with `preferPromiseShorthand (listed
 directly)`. The CI run on the pull request head is the tenth item and is pending publication.
+
+L11 (parent, publication): branch uploaded, pull request #34 opened against the default branch with the closing
+reference, and the deviations plus the observed acceptance posted as a comment on issue #3:
+https://github.com/borjalofe/biome-quality/issues/3#issuecomment-7585265068. CI on head `128b6cc` is green:
+pull request run `48541168384`, job `node 22` success; the pull request reports `MERGEABLE` with `CLEAN` merge
+state. The merge is the human's decision and stays open.
