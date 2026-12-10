@@ -107,13 +107,22 @@ document does not restate it; where they disagree, the issue wins.
    innermost-function predicate, and excluding plain functions by pattern would exclude the async forms too, because
    `function $name($params)` also matches them.
 6. Known false negative kept and documented: a block-bodied async arrow, `async () => { return ... }`, because the
-   arrow branch binds a concise body only.
+   arrow branch binds a concise body only, and a wrapper inside a non-async `.then`, `.catch` or `.finally`
+   callback, because no adopting function encloses it.
+7. The native review approved the candidate and left ten advisory findings. Two factual errors it found are fixed
+   here: the probe evidence called every span 15 characters and `Promise.resolve` 14 characters long, while the
+   member expressions are 15 and 14 characters, and the rule header, the rule page and the budget file said
+   wrappers handed to `.then`, `.catch` or `.finally` are never reported, while an async callback there is reported.
+   Both were re-probed before the correction (`evidence/no-useless-promise-resolve-reject/probe.md`, section 9).
+   The remaining eight are advisory and stay as later work: the single message reusing `throw error` for the
+   rejection branch, the fourfold duplication of the diagnostic registration, and the missing regression tests for
+   the documented boundaries, which cannot enter the byte-exact fixture pair.
 
 ## Slice
 
-781 authored changed lines in 5 commits, above the ~400-line review slice, delivered as one pull request with a
+804 authored changed lines in 6 commits, above the ~400-line review slice, delivered as one pull request with a
 reading guide over the commits instead of chained pull requests, which is the shape issue #3 used and its review
-accepted. The feature document itself is the last commit.
+accepted. The feature document is the last commit and the review corrections follow it.
 
 ## Log
 
@@ -123,3 +132,9 @@ the corpus, both in non-async code; supplementary measurement 0 hits / 198 files
 node-fetch, p-limit and p-retry.
 L3 (agent, decision): keep the broader arrow coverage rather than narrowing to the declared subset, and post it on
 issue #4 as a deviation instead of silently exceeding the declared scope.
+L4 (agent, evidence): native review `review-7a874351f8a58f01` approved the candidate at 12 files and 781 lines
+(risk, readability and reliability lenses), with ten non-blocking findings; the acknowledgement burned the receipt.
+L5 (agent, decision): fix the two factual errors the review found (span widths, callback boundary) in two docs files,
+the rule header and the budget file, after re-probing both claims; leave the eight advisory findings as later work,
+since the message wording, the branch duplication and the boundary tests change the rule or its fixtures and would
+need their own candidate.
