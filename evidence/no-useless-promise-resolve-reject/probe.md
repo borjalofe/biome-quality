@@ -184,3 +184,47 @@ a name and one taking the nameless `async function ($params)` shape. What the ru
 or a concise `async` arrow, not a name. The last row is the bypass the rule page calls a false negative: the
 non-async callback adopts nothing, so no adopting function encloses the wrapper, while the upstream concept
 still counts that implicit return as an adopted position.
+
+## 10. The boundary suite and its failure experiment
+
+Issue #36 added `test/boundaries/no-useless-promise-resolve-reject/`, one fixture per documented boundary plus its
+own `biome.json`, and `test/boundaries/no-useless-promise-resolve-reject.test.js`, which lints the directory once and
+asserts one count per fixture. `npm test` reports 26 tests and 26 passes: the 14 that pin the byte-exact pair and the
+12 new ones.
+
+A boundary test is only worth its line if it fails when the behaviour moves. Two rows were broken on purpose, each
+time with a copy of the rule restored from a backup and verified by `sha256sum`
+(`29b090928c2ec16773f3b326c6b8db3e852cc632100fc368d93ba439cf118787` before and after).
+
+**Narrowing the arrow branch.** Adding `$value <: r"[\s\S]+"` to the concise-arrow branch, which is the kind of
+tightening `preferPromiseShorthand` already carries, drops `async () => Promise.resolve()` from one diagnostic to
+none. The suite answers:
+
+```text
+not ok 4 - no-argument.js: a wrapper with no argument is reported
+    expected 1 diagnostics, got 0:
+  expected: 1
+  actual: 0
+# tests 26
+# pass 25
+# fail 1
+```
+
+**Reporting a yielded wrapper.** The first attempt added a `yield $call` branch and changed nothing: this dialect does
+not match the yield statement with that pattern. The working mutation adds a branch that reports any wrapper inside an
+async generator, `$call <: within \`async function* $name($params) { $body }\``, which is the plausible regression of
+widening the ancestor predicate. The suite answers:
+
+```text
+not ok 9 - yield.js: a wrapper yielded from an async generator is the documented false negative
+    expected 0 diagnostics, got 1:
+  expected: 0
+  actual: 1
+# tests 26
+# pass 25
+# fail 1
+```
+
+Both runs left the rest of the suite green: one assertion moves, nothing else. That is the property the pair could not
+give, because the pair's byte-exact files cannot grow a case and the count assertion hides a boundary shift inside the
+five diagnostics it already expects.
