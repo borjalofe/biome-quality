@@ -110,3 +110,33 @@ to arbitrary strings.
 - A different marker character used by another bundler's plugin request syntax.
 - Loader strings kept as data, for example a list of loader names passed to a configuration builder.
 - An autofix.
+
+## Measured false positives
+
+Eleven modern repositories pinned by tag plus two webpack-era applications, 833,317 lintable lines, and this
+package's own `rules/` and `test/` once the fixtures exist, with the rule enabled alone. The full table, the pinned
+commits, every hit classified and the threshold decision are in
+`evidence/no-webpack-loader-syntax/fp-corpus.md`.
+
+| Scope | Lines | Hits | Hits / 1k lines | Max in one file |
+| --- | --- | --- | --- | --- |
+| Thirteen repositories | 833,317 | 29 | 0.035 | 4 |
+| This package (`rules/`, `test/`) | 1,111 | 7 | 6.301 | 5 |
+| Total measured | 834,428 | 36 | 0.043 | 5 |
+
+The eleven modern repositories report nothing: inline requests are a webpack-only convention. The 29 hits come from the
+two applications that still use it, `Etheremon/cubego.io` (25, one stylesheet per component) and `quantopian/qgrid`
+(4, in one file that imports four stylesheets), and every one is the defect the rule exists to report. The seven in this
+package are lines of the fixtures that exist to produce them. There is no false positive anywhere in the measurement: no
+ordinary string, no ordinary specifier, and no `webpack.config.js` loader string.
+
+Two things come from the measurement rather than from reasoning:
+
+- **The corpus found a coverage defect.** The first run reported 0 hits in `cubego.io`, which a code search said holds
+  the syntax. It holds it with single quotes, `require('style-loader!./Battle.scss')`, and the constraint only matched
+  the double-quoted form. The rule now carries two full-match constraints under one `or`, `r"^\".*!.*\"$"` and
+  `r"^'.*!.*'$"`, and `test/fixtures/no-webpack-loader-syntax/quotes.js` pins it.
+- **The per-file threshold trips on true positives.** `qgrid/js/src/qgrid.widget.js` holds four inline requests, and the
+  declared budget excluded a rule with more than 3 hits in one file. All four are the defect. The maintainer kept the
+  rule in v1.0.0 at `info` after the measurement; the tripped clause is recorded in the evidence file, and a future
+  corpus that trips it on classified false positives is a separate decision.

@@ -129,3 +129,59 @@ L2. Probe (`/tmp/b7/probe`, probes recorded in `evidence/no-webpack-loader-synta
 - The loose shape is not usable: a `contains` over any string literal produced 51 diagnostics on the same file,
   several per statement, and it reports the pin line. Anchoring the constraint to the specifier node is what keeps the
   pin silent.
+
+L3. T1 committed `a6efed0` (205 authored lines). RED observed: the suite 4 of 4 failing, `npm test` 41 tests, 37 pass,
+4 fail; the parent commit prints 37, so GREEN owes 41.
+
+L4. T2 committed `859a8c5` (259 lines, 6 files). GREEN observed: the suite `# pass 4` / `# fail 0`; `npm test`
+`# pass 41` / `# fail 0`; `npm run lint:fixture` 12 files, 0 failures; the positive fixture 5 `info` diagnostics on
+lines 1 to 5 with exit 0; the negative fixture 0 diagnostics; `--error-on-warnings` on the negative fixture exit 0;
+`node --test test/manifest.test.js` 2 of 2; `biome inspect plugins` lists `noWebpackLoaderSyntax (listed directly)`;
+`biome lint --profile-rules` on the positive fixture shows 5 runs of `plugin/biome-quality/noWebpackLoaderSyntax` and
+one built-in rule, `correctness/noTypeOnlyImportAttributes`, which executed and reported nothing.
+
+L5. Slice boundary crossed at 466 authored lines in 2 commits, at the same place as #6: the rule is 50 lines and the
+rest is the documentation page, the probe evidence and the tracking document. Delivered as one PR, recorded here rather
+than splitting the delivery, because the three commits are one behavior and its evidence.
+
+L6. Deviations from the issue, to be reported on it:
+
+- S1 says the message quotes the request. `register_diagnostic` takes a literal message and a metavariable inside one
+  prints verbatim, so the message names the defect and the span names the statement. Third rule in this package with the
+  same limit.
+- S7 names `location.span`. The JSON reporter emits `location.path`, `location.start` and `location.end`, with no
+  `span` field; the acceptance checks read `location.start.line`, which is what the reporter offers.
+
+L7. The corpus surfaced a coverage defect the fixture could not, and it changed the rule. The eleven modern repositories
+report nothing, as expected, so two webpack-era applications were added, found through code search on the request
+syntax: `Etheremon/cubego.io` and `quantopian/qgrid`. The first still reported nothing, because it writes its requests
+with single quotes and the constraint only matched `"..."`. Measured on a four-line probe: the shipped constraint
+reported 1 diagnostic, an `or` of `r"^\".*!.*\"$"` and `r"^'.*!.*'$"` reported 4, and a single-quoted ordinary string
+stayed silent. The rule now carries the two constraints under one `or` in both branches.
+
+Two deviations follow, recorded here and for the issue:
+
+- S7 fixes the suite at four subtests and `# pass` at the parent count plus 4. The quote regression needs a fifth
+  subtest and a third fixture (`quotes.js`), so GREEN lands at `# pass 42`, `# fail 0`, and the fixture gate stays at
+  12 files because it pairs `positive.js` with `negative.js` per rule.
+- S3 and S4 stay byte-exact: the extra fixture is an addition, and the five-line files are untouched.
+
+Slice boundary re-recorded at 483 authored lines in 3 commits: the rule is 50 lines and the delivery stays one PR, for
+the same reason as L5.
+
+L8. T3 measured 833,317 lines over thirteen repositories plus 1,111 lines of this package: 36 hits, 0 false positives,
+0.043 per 1,000 lines. The rule changed because of it (see L7) and the extra fixture landed in `342ada4`.
+
+The declared per-file threshold tripped: `qgrid/js/src/qgrid.widget.js` holds 4 hits, over the limit of 3. The human
+decided, after the measurement, to keep the rule in v1.0.0 at `info` and record the tripped clause in
+`evidence/no-webpack-loader-syntax/fp-corpus.md` instead of treating a true-positive concentration as a
+false-positive signal. The global threshold passes at 0.043 against 5.
+
+L9. Deviations from the issue, complete list, for the comment on #7: the literal message (S1) and the reporter's
+`location.start.line` in place of `location.span` (S7) from L6; the fifth subtest and the third fixture (S7, L7); and the
+tripped per-file threshold kept with the maintainer's decision (S8, L8). No others.
+
+L10. Final slice: 682 authored lines in 4 commits, 13 files, 680 insertions and 2 deletions. The rule file is 50 lines;
+the rest is three fixtures, the suite, the documentation page, the probe evidence, the false-positive evidence and this
+document. Delivered as one PR, as in #6. Self-lint after the change: 133 files, 5 warnings (unchanged from the baseline)
+and 34 infos, the 7 extra infos being the fixture lines the rule reports.
