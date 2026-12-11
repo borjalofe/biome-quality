@@ -139,7 +139,7 @@ eslint_rule	description	verdict	evidence	deprecated	rule_type
 @typescript-eslint/no-for-in-array	Disallow iterating over an array with a for-in loop	native-other-name	suspicious.noForIn		problem
 @typescript-eslint/no-generated-empty-object-type	Disallow type operations that resolve to the "empty object" type	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
 @typescript-eslint/no-implied-eval	Disallow the use of `eval()`-like functions	native-other-name	nursery.noImpliedEval		suggestion
-@typescript-eslint/no-import-type-side-effects	Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers	gap	none (closest: useImportType)		problem
+@typescript-eslint/no-import-type-side-effects	Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers	covered	lint/style/useImportType reports all-inline-type imports and rewrites them with --write (evidence/no-import-type-side-effects/builtin-coverage.md)		problem
 @typescript-eslint/no-inferrable-types	Disallow explicit type declarations for variables or parameters initialized to a number, string, or boolean	native-other-name	style.noInferrableTypes		suggestion
 @typescript-eslint/no-invalid-this	Disallow `this` keywords outside of classes or class-like objects	native	noInvalidThis		suggestion
 @typescript-eslint/no-invalid-void-type	Disallow `void` type outside of generic or return types	native-other-name	suspicious.noConfusingVoidType		problem
