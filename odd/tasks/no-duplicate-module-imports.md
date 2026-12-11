@@ -69,12 +69,29 @@ budget` (corpus table, risk low).
 
 | ID | Specs | Route | State |
 | --- | --- | --- | --- |
-| T1 | S3-S8, S15 | inline | pending |
-| T2 | S1, S2, S9-S10, S12-S13, S15 | inline | pending |
-| T3 | S11, S13 | inline + corpus measurement | pending |
+| T1 | S3-S8, S15 | inline | done, f1e04e0 |
+| T2 | S1, S2, S9-S10, S12-S13, S15 | inline | done, 6e9f6fc |
+| T3 | S11, S13 | inline + corpus measurement | done, 6331adb |
 
 ## Log
 
 L1 (user, verbatim): "#41 mergeada, con qué continuamos?" then the choice of issue #5 over #6, #7 and #8.
 L2 (agent, decision): the specification is the issue body, so this document points at it instead of copying it, and
 records only the session-level trace.
+L3 (agent, RED): `node --test test/rules/no-duplicate-module-imports.test.js` fails 5 of 5 before the rule exists
+("the positive fixture must report diagnostics to assert on"); `npm test` reads 28 pass and 5 fail.
+L4 (agent, dialect limit): one diagnostic per statement right after a statement carrying the same specifier text is the
+only shape that reports with a usable span. Nine measured shapes in `evidence/no-duplicate-module-imports/probe.md`;
+`positive.js:9` stays in the fixture and out of the assertions as a documented false negative. The message cannot
+interpolate the specifier.
+L5 (agent, GREEN): `npm test` 33 of 33, `npm run lint:fixture` 8 files and 0 failures, `node --test
+test/manifest.test.js` 2 of 2, `biome inspect plugins` lists the key as listed directly, `biome lint .` at 114 files
+with 5 warnings and 22 infos. The four extra infos are the new fixtures tripping this rule on purpose.
+L6 (agent, S11 scope): the corpus started at the five repositories the issue names (two rule hits between them) and grew
+to eleven when ten hand-classified hits were out of reach, staying inside the same taxonomy. The pre-declared per-file
+threshold of 3 is exceeded only inside `tests/` trees, by prettier formatter fixtures that repeat one import on purpose;
+source code peaks at 2 hits in one file over 260,149 lines, so the exclusion rule does not fire. Recorded as a scope
+note on the issue, with the numbers attached.
+L7 (agent, slice): 520 authored changed lines in three commits, past the ~400-line review slice. The code is one rule
+file; the overflow is documentation and evidence, and splitting them from the rule would produce dependent PRs for one
+reviewable change, so the slice ships as one PR with the three work-unit commits.
