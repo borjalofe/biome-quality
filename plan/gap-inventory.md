@@ -1,4 +1,4 @@
-# Gap inventory: 292 concepts Biome 2.6.10 does not cover
+# Gap inventory: 291 concepts Biome 2.6.10 does not cover
 
 Candidate pool for later releases. Every entry is a `gap` verdict in `parity-table.tsv`:
 syntax-only expressible and not covered by a Biome lint rule or assist action.
@@ -298,13 +298,12 @@ syntax-only expressible and not covered by a Biome lint rule or assist action.
 - `promise/spec-only` — Disallow use of non-standard Promise static methods. [none]
 - `promise/valid-params` — Enforces the proper number of arguments are passed to Promise functions. [none]
 
-## @typescript-eslint (6)
+## @typescript-eslint (5)
 
 - `@typescript-eslint/class-literal-property-style` — Enforce that literals on classes are exposed in a consistent style [none]
 - `@typescript-eslint/consistent-generic-constructors` — Enforce specifying generic type arguments on type annotation or constructor name of a constructor call [none]
 - `@typescript-eslint/consistent-type-assertions` — Enforce consistent usage of type assertions [none]
 - `@typescript-eslint/init-declarations` — Require or disallow initialization in variable declarations [none]
-- `@typescript-eslint/no-import-type-side-effects` — Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers [closest: useImportType]
 - `@typescript-eslint/no-non-null-asserted-nullish-coalescing` — Disallow non-null assertions in the left operand of a nullish coalescing operator [closest: noNonNullAssertedOptionalChain]
 
 ## regexp (6)
