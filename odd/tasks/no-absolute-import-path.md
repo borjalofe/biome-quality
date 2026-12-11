@@ -53,8 +53,8 @@ S14. Trace. The issue's `## Trace` block names this branch.
 
 | ID | Specs | Route | State |
 | --- | --- | --- | --- |
-| T1 | S4-S6, S12 | inline | pending |
-| T2 | S1-S3, S7-S8, S10, S12-S13 | inline, after the dialect probes | pending |
+| T1 | S4-S6, S12 | inline | done, `258524d` |
+| T2 | S1-S3, S7-S8, S10, S12-S13 | inline, after the dialect probes | done |
 | T3 | S9, S10 | inline plus corpus measurement | pending |
 
 ## Log
@@ -64,3 +64,15 @@ L1 (user, verbatim): "#42 mergeada, continúa con #6"
 L2 (agent, decision): the same dialect limits recorded for #5 apply here, so the rule is patterned on statement forms
 and constrained on the specifier node's own text. The message is a literal, because `register_diagnostic` takes no
 interpolation; `#5` measured it and the deviation is recorded on the issue rather than in the rule.
+
+L3 (agent, evidence): observable RED before any rule existed, `npm test` 33 pass and 4 fail with
+`the positive fixture must report diagnostics to assert on`, and 4 of 4 in the file. The parent count matches the issue's
+expectation of 37 passing assertions once T2 lands.
+
+L4 (agent, measurement): the dialect constraints the rule's shape. `$spec` binds the string literal and the regex
+constraint is a full match over its own source text, quotes included: `r"^\"/"` reports nothing, `r"^\"/.*$"` reports
+the import. An alternation inside one regex reports line 0, so the two prefixes are two constraints under an `or`. One
+`import $imported from $spec` branch covers default, named, namespace and `import type` clauses; `export type { ... }`
+and `export * as ...` need a branch each. `within` does not rebind a span and a statement-level `contains` does not
+compile, so the two call positions span the call expression. All of it is in
+`evidence/no-absolute-import-path/probe.md`.
