@@ -31,6 +31,13 @@ The rejection side is easier to misread than to misjudge. `return Promise.reject
 surrounding `try` cannot catch, while `throw error` in the same place is catchable, which is exactly the
 difference a reader has to reconstruct from the wrapper.
 
+Each member carries its own message, because one text cannot be true for both. `Promise.resolve` reports that
+the `async` function already adopts the value, so `return value` says the same thing without the wrapper.
+`Promise.reject` reports that the rejection is adopted too, and names the one place where the two forms
+diverge: outside a `try` `return Promise.reject(error)` equals throwing the error, and inside a `try` it
+bypasses the local `catch`. Both texts are pinned by
+`test/rules/no-useless-promise-resolve-reject.test.js`.
+
 ## Examples
 
 Reported:
@@ -169,7 +176,7 @@ Verify the entry resolved before trusting a clean run: `npx biome inspect plugin
 - `test/fixtures/no-useless-promise-resolve-reject/`: the positive and negative fixtures and the fixture-local
   `biome.json`.
 - `test/rules/no-useless-promise-resolve-reject.test.js`: 5 diagnostics on lines 3, 9, 15, 20 and 27, zero on
-  the negative fixture, `info` on every diagnostic.
+  the negative fixture, `info` on every diagnostic, and one message per member.
 - `evidence/no-useless-promise-resolve-reject/probe.md`: the RED run, the plugin inventory, the lint output
   with spans, the exit codes with and without `--error-on-warnings`, the rule profile, and the presets that
   were checked for the same lines.
