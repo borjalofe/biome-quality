@@ -1,0 +1,47 @@
+language js
+
+// `import {} from "./side-effects.js"` states an empty binding list where the
+// author either meant a side-effect import or lost a binding during a refactor,
+// and the empty list survives review because it reads as intentional. The
+// type-only form claims a type dependency while importing no name. Biome 2.6.10
+// reports nothing here at lint time (parity row `gap`, `none`).
+//
+// The shape rests on dialect limits measured for this rule and recorded with
+// the probes in `evidence/no-empty-named-blocks/probe.md`:
+//
+// - The import clause position binds one child node, so `import $clause from
+//   $spec` matches `import {} from`, `import type {} from` and `import x from`,
+//   and never `import defaultOnly, {} from`: a clause with a default binding plus
+//   a named block binds nothing, and no metavariable name, spacing variant,
+//   anonymous `$_` or variadic `...` changes that. Only the statement text
+//   reaches that form, so the statement itself is the anchor and the text
+//   constraint decides.
+// - A bare metavariable matches the program node as well as the statement, and an
+//   anchor regex written with `[\s\S]` then reports the whole file next to the
+//   correct lines. `[^\n]` removes that match, and requiring a descendant empty
+//   block under `contains` removes it again, measured on a one-line file.
+// - `contains` is what makes the span precise: with the statement bound, the
+//   empty block is underlined exactly, including `{ }` written with a space,
+//   because the match is structural rather than textual. The export clause binds
+//   no node at all (`export $named from $spec` reports nothing, the literal
+//   `export {} from $spec` reports the statement), so the export forms underline
+//   the statement instead.
+// - `register_diagnostic` takes a literal message, so it names the two forms the
+//   author most likely meant and the span carries the position.
+//
+// `export {};` without a specifier is deliberately silent: it is a legal module
+// marker that requests no module. Every branch below requires `from`, which is
+// what keeps that form out.
+or {
+  `$statement` as $statement where {
+    $statement <: r"^\s*import[^\n]*\{\s*\}[^\n]*from[^\n]+$",
+    $statement <: contains `{}` as $block,
+    register_diagnostic(span = $block, message = "An empty named block names nothing. Import the module for its side effects, or list the bindings this statement was meant to take.", severity = "info")
+  },
+  `export {} from $spec` as $statement where {
+    register_diagnostic(span = $statement, message = "An empty named block names nothing. Import the module for its side effects, or list the bindings this statement was meant to take.", severity = "info")
+  },
+  `export type {} from $spec` as $statement where {
+    register_diagnostic(span = $statement, message = "An empty named block names nothing. Import the module for its side effects, or list the bindings this statement was meant to take.", severity = "info")
+  }
+}
