@@ -120,10 +120,24 @@ statement asks for one, which is why the rule patterns statement forms and call 
 
 ## Measured false positives
 
-Filled by the false-positive budget commit: eleven pinned repositories plus this package's `rules/` and `test/`, hits
-per file, hits per 1,000 lines, and the hand-classified hits. The full table is in
+Eleven repositories pinned by tag (781,447 lintable lines) plus this package's own `rules/` and `test/`, with the rule
+enabled alone. The full table, the pinned commits and the threshold decision are in
 `evidence/no-absolute-import-path/fp-corpus.md`.
 
+| Scope | Lines | Hits | Hits / 1k lines | Max in one file |
+| --- | --- | --- | --- | --- |
+| Eleven repositories | 781,447 | 0 | 0.000 | 0 |
+| This package (`rules/`, `test/`) | 1,028 | 5 | 4.864 | 5 |
+
+Every one of the five hits is a line of `test/fixtures/no-absolute-import-path/positive.js`, the fixture that exists to
+produce them. The corpus produced none, so there was nothing to classify beyond the five the fixture holds.
+
+Zero is the expected number and not a coincidence. Both halves of the predicate are syntactic: a fixed set of
+module-specifier positions, and a string literal whose own text starts with `/` or a drive letter. The rule resolves
+nothing, so it cannot confuse a path with a URL, a package, a builtin, a relative path, a bundler alias or an ordinary
+string in any other position, and there is no loose predicate to over-report through. A project that really does import
+from an absolute path is the one case that reports while considering the import correct.
+
 Thresholds declared before the measurement: more than 3 hits in one file, or more than 5 hits per 1,000 lines, excludes
-the rule from v1.0.0 with the measurement attached to the issue. `info` is the lowest severity, so exclusion is the only
-lever left.
+the rule from v1.0.0 with the measurement attached to the issue. The corpus sits at 0.000 and the only file over 3 is
+the fixture above, so the rule stays, and `info` remains the severity.
