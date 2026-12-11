@@ -140,6 +140,10 @@ Known false positive, by the same mechanism: a `return Promise.resolve(value)` i
 block-bodied arrow nested in an `async` function. The enclosing function is found with the dialect's only
 ancestor predicate, which does not distinguish the innermost function.
 
+Every behaviour in this section is pinned by `test/boundaries/no-useless-promise-resolve-reject.test.js`, one
+fixture per boundary, so an edit that moves one of them fails the suite instead of passing silently. The
+byte-exact fixture pair cannot hold these cases, which is why they live in their own directory.
+
 A deliberate adoption boundary is the debatable class: a function kept `async`, and kept wrapping its result,
 because its signature is a stable contract. The wrapper is then documentation rather than dead weight, which
 is one of the reasons this rule stays at `info` and never rises to `warn`.
