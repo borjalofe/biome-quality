@@ -1,0 +1,47 @@
+language js
+
+// An absolute module specifier names a file by its position on one machine:
+// `"/usr/lib/helper.js"` resolves on the box that wrote it and nowhere else, so
+// it breaks in a container, on a CI runner and inside an installed package
+// while the source still lints clean. Biome 2.6.10 ships no rule for it (parity
+// row `gap`, `none`), and `style/noRestrictedImports` only bans what each
+// consumer writes into its own configuration.
+//
+// The shape rests on four measured dialect limits, recorded with their probes in
+// `evidence/no-absolute-import-path/probe.md`:
+//
+// - `$spec` binds the string literal node and a regex constraint matches that
+//   node's own source text in full, quotes included. `r"^\"/"` matches nothing;
+//   `r"^\"/.*$"` matches `"/usr/lib/helper.js"`.
+// - One `import $imported from $spec` branch covers a default, named, namespace
+//   and `import type` clause alike, because the metavariable holds the clause.
+//   `export type { ... }` and `export * as ...` are separate statement forms and
+//   need a branch each.
+// - Alternation inside one regex reports line 0, so the two prefixes are two
+//   constraints under one `or` instead of one pattern.
+// - `register_diagnostic` takes a literal message, so the text names the defect
+//   and the span names the statement; the specifier itself is not quoted.
+//
+// The two call positions report the call expression rather than its statement:
+// `within` does not rebind a span, and enumerating every statement form a call
+// can sit in is unbounded, so the call is the span.
+or {
+  or {
+    `import $imported from $spec` as $statement,
+    `import $spec` as $statement,
+    `export { $name } from $spec` as $statement,
+    `export type { $name } from $spec` as $statement,
+    `export * from $spec` as $statement,
+    `export * as $name from $spec` as $statement
+  } where {
+    $spec <: or { r"^\"/.*$", r"^\"[A-Za-z]:[\\/].*$" },
+    register_diagnostic(span = $statement, message = "An absolute module specifier resolves only on the machine that wrote it. Use a path relative to this file, or a package name.", severity = "info")
+  },
+  or {
+    `import($spec)` as $call,
+    `require($spec)` as $call
+  } where {
+    $spec <: or { r"^\"/.*$", r"^\"[A-Za-z]:[\\/].*$" },
+    register_diagnostic(span = $call, message = "An absolute module specifier resolves only on the machine that wrote it. Use a path relative to this file, or a package name.", severity = "info")
+  }
+}

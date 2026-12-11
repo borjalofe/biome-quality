@@ -13,6 +13,9 @@
       },
       {
         "noDuplicateModuleImports": "./rules/no-duplicate-module-imports.grit"
+      },
+      {
+        "noAbsoluteImportPath": "./rules/no-absolute-import-path.grit"
       }
     ]
   }

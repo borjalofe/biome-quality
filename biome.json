@@ -4,7 +4,8 @@
     "biome-quality/noEqualsInForTermination",
     "biome-quality/preferPromiseShorthand",
     "biome-quality/noUselessPromiseResolveReject",
-    "biome-quality/noDuplicateModuleImports"
+    "biome-quality/noDuplicateModuleImports",
+    "biome-quality/noAbsoluteImportPath"
   ],
   "formatter": {
     "enabled": true,

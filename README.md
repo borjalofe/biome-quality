@@ -46,11 +46,12 @@ npx biome inspect plugins
 | `preferPromiseShorthand` | `sonarjs/prefer-promise-shorthand` | `info` | A `new Promise` executor whose body only forwards one value. |
 | `noUselessPromiseResolveReject` | `unicorn/no-useless-promise-resolve-reject` | `info` | A `Promise.resolve` or `Promise.reject` wrapper inside an async function's adopted position. |
 | `noDuplicateModuleImports` | `import-x/no-duplicates` | `info` | A second import statement or require call for a module specifier already used in the same file. |
+| `noAbsoluteImportPath` | `import-x/no-absolute-path` | `info` | A module specifier that is an absolute filesystem path, in `import`, `export ... from`, `import()` or `require()`. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`,
-`docs/rules/prefer-promise-shorthand.md`, `docs/rules/no-useless-promise-resolve-reject.md` and
-`docs/rules/no-duplicate-module-imports.md`.
+`docs/rules/prefer-promise-shorthand.md`, `docs/rules/no-useless-promise-resolve-reject.md`,
+`docs/rules/no-duplicate-module-imports.md` and `docs/rules/no-absolute-import-path.md`.
 
 ## Severity and exit codes
 
