@@ -10,7 +10,7 @@ A gap rule enters v1.0.0 only when all five hold:
 4. It does not collide with the security posture scope of the sibling `biome-security` package.
 5. Its false-positive surface is bounded by construction, or an explicit allow-list can bound it.
 
-## The twelve rules
+## The v1.0.0 rules
 
 | Key | Source ESLint rule | Detects | Severity | Known false positives |
 | --- | --- | --- | --- | --- |
@@ -31,10 +31,17 @@ Nine `info`, three `warn` with a correctness argument (`noEqualsInForTermination
 `noCodeAfterDone`), zero `error`. The dev/prod cut is
 `biome lint --error-on-warnings` in CI.
 
+**Correction, issue #9.** `noExportsAssign` left v1.0.0 during implementation. Biome's default preset already ships
+`lint/suspicious/noGlobalAssign`, which reports every in-scope form at the same line, resolves scope where the planned
+name-based GritQL pattern could not, and runs at `error`. With the duplicate removed, v1.0.0 ships eleven rules: nine
+`info` and two `warn` (`noEqualsInForTermination`, `noCodeAfterDone`). The measurement is in
+[`evidence/no-exports-assign/builtin-coverage.md`](../evidence/no-exports-assign/builtin-coverage.md) and the parity row
+now reads `covered`.
+
 ## Band A, v1.1.0: fifteen literal-shape rules
 
 Admitted on the same argument as v1.0.0, without a corpus measurement, because the detected form is literal and no
-legitimate code matches it. Triage behind the selection: of the 293 gaps, 78 are upstream `problem` rules and 215 are
+legitimate code matches it. Triage behind the selection: of the 292 gaps, 77 are upstream `problem` rules and 215 are
 `suggestion` rules; about 30 of the 78 are security posture and belong to `biome-security`; of what remains, these
 fifteen need no member-name knowledge, no call-arity semantics and no judgment.
 
@@ -76,7 +83,7 @@ model of how an escaping mistake renders, and `unicorn/consistent-assert` needs 
 | Security posture rules | about 30 candidates | The sibling `biome-security` package owns that scope: `sonarjs/no-os-command-from-path`, cookie flags, CSP, HSTS, clear-text protocols, weak ciphers |
 | `promise/no-multiple-resolved` | 1 | Needs counting resolutions inside a function body; GritQL has no counting primitive |
 
-Remaining gap pool for later releases: 293 concepts in `plan/gap-inventory.tsv`.
+Remaining gap pool for later releases: 292 concepts in `plan/gap-inventory.md`.
 
 ## False-positive budget
 

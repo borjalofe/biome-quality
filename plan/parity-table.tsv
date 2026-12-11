@@ -371,7 +371,7 @@ n/handle-callback-err	require error handling in callbacks	gap	none		suggestion
 n/hashbang	require correct usage of hashbang	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
 n/no-callback-literal	enforce Node.js-style error-first callback pattern is followed	gap	none		problem
 n/no-deprecated-api	disallow deprecated APIs	native-other-name	nursery.noBufferConstructor		problem
-n/no-exports-assign	disallow the assignment to `exports`	gap	none		problem
+n/no-exports-assign	disallow the assignment to `exports`	covered	lint/suspicious/noGlobalAssign reports every in-scope form at the same line under the default preset (evidence/no-exports-assign/builtin-coverage.md)		problem
 n/no-extraneous-import	disallow `import` declarations which import extraneous modules	native-other-name	noUndeclaredDependencies		problem
 n/no-extraneous-require	disallow `require()` expressions which import extraneous modules	native-other-name	noUndeclaredDependencies		problem
 n/no-hide-core-modules	disallow third-party modules which are hiding core modules	excluded	layout/formatting by ESLint rule type and Biome formatter coverage	deprecated	problem
