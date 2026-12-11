@@ -1,0 +1,66 @@
+# noAbsoluteImportPath
+
+Issue #6 is the specification. This document records the session trace, the task order and the evidence each task
+leaves behind; it never restates a requirement the issue already states.
+
+## Specs
+
+S1. Detection. The issue's `## Scope`: a string literal module specifier that starts with `/`, or with a Windows drive
+prefix matching `^[A-Za-z]:[\\/]`, in one of four positions: a static `import` statement, an `export ... from`
+statement, a dynamic `import(...)` call and a bare `require(...)` call. One diagnostic per specifier.
+
+S2. Span and message. Same section: the span sits on the statement, and the message quotes the offending specifier.
+
+S3. Languages and severity. Same section: JavaScript, TypeScript and JSX; severity `info`; parity
+`import-x/no-absolute-path`.
+
+S4. Positive fixture. The issue's `## Cases` block for `test/fixtures/no-absolute-import-path/positive.js`, byte for
+byte, and 5 diagnostics on lines 1, 2, 3, 4 and 5.
+
+S5. Negative fixture. The issue's `## Cases` block for `test/fixtures/no-absolute-import-path/negative.js`, byte for
+byte, and 0 diagnostics. Row `negative.js:9` (`const route = "/api/users";`) is the false-positive pin for the rule.
+
+S6. Suite. 4 assertions, the acceptance list in `## Acceptance`: 5 diagnostics, those 5 lines, 0 on the negative
+fixture, every severity `info`.
+
+S7. Manifest and resolution. The issue's `## Acceptance`: the `biome-manifest.json` entry
+`{"noAbsoluteImportPath": "./rules/no-absolute-import-path.grit"}`, `test/manifest.test.js` green and
+`npx biome inspect plugins` listing the key as "listed directly".
+
+S8. What Biome covers. The issue's `## Why Biome 2.6.10 does not cover it`: the parity row stays `gap`, and two
+measurements are recorded in the PR body: `biome lint --profile-rules` over the positive fixture shows no built-in
+rule reporting, and the `style/noRestrictedImports` probe outcome.
+
+S9. False-positive budget. The issue's `## False-positive budget`: five pinned OSS repositories plus this package's
+`rules/` and `test/`, a scratch config in a system temp directory, hits per file and per 1,000 lines, ten
+hand-classified hits minimum, and exclusion from v1.0.0 above 3 per file or 5 per 1,000 lines.
+
+S10. Documentation. The issue's `## Documentation`: the README row verbatim, and `docs/rules/no-absolute-import-path.md`
+with the outline it lists.
+
+S11. Out of scope. The issue's `## Out of scope`: run-time assembled paths, `file://` URLs, Windows UNC paths,
+bundler aliases that look absolute, relative paths that climb out, and any autofix. Each stays unreported.
+
+S12. Commit plan. The issue's `## Commit plan`: T1 tests, T2 rule plus manifest plus README plus docs (ships alone),
+T3 budget.
+
+S13. Consumer key. The issue's `## How to use`: `"plugins": ["biome-quality/noAbsoluteImportPath"]`, the manifest key
+after the slash and not the file name.
+
+S14. Trace. The issue's `## Trace` block names this branch.
+
+## Tasks
+
+| ID | Specs | Route | State |
+| --- | --- | --- | --- |
+| T1 | S4-S6, S12 | inline | pending |
+| T2 | S1-S3, S7-S8, S10, S12-S13 | inline, after the dialect probes | pending |
+| T3 | S9, S10 | inline plus corpus measurement | pending |
+
+## Log
+
+L1 (user, verbatim): "#42 mergeada, continúa con #6"
+
+L2 (agent, decision): the same dialect limits recorded for #5 apply here, so the rule is patterned on statement forms
+and constrained on the specifier node's own text. The message is a literal, because `register_diagnostic` takes no
+interpolation; `#5` measured it and the deviation is recorded on the issue rather than in the rule.
