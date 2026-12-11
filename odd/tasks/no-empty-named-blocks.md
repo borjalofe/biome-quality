@@ -211,3 +211,22 @@ Acceptance measurements, verbatim from the run:
   span.
 - Self-lint baseline unchanged: `npx biome lint .` 142 files, 5 warnings, 38 infos (the 4 new infos are this rule on
   its own fixtures).
+
+L6. T3 (false-positive budget). Declared corpus measured at pinned commits: 5 repositories, 272 files, 50,182 lines,
+0 hits, 0 hits per 1,000 lines, 0 per file. Own `rules/` and `test/`: 39 files, 1,191 lines, 4 hits, 3.36 per 1,000
+lines, 3 in one file, all four the positive fixtures.
+
+The declared corpus holds no instance of the form, so the ten-hit minimum could not be met from it. Six repositories
+whose code a literal search says carries the form were added as a supplementary tier: 911 files, 68,343 lines, 18 hits,
+0.26 per 1,000 lines, 7 in one file. Classification: 14 true positives, 4 debatable (`import type {} from` used to pull
+in ambient declarations), 0 false positives, 22 rows in total. A text scan of all eleven repositories found 19 lines
+matching the shapes; the single unreported one is a bare `export {}`, which is the declared narrowing.
+
+`leaflet-vectorgrid/src/bundle-extra.js` trips the per-file threshold with 7 hits against a limit of 3. Per S10 that
+means exclusion from v1.0.0. The maintainer was asked with the measurement in hand and chose to keep the rule at `info`
+and record the cluster, because all 7 are bundling statements that are the defect the rule reports. Decision recorded
+in the issue comment, in `evidence/no-empty-named-blocks/fp-corpus.md` and in the docs page. Same shape as the `qgrid`
+decision for `noWebpackLoaderSyntax`.
+
+Slice: 556 authored changed lines in two commits before this one, past the ~400-line slice. Recorded here rather than
+rewritten; delivery is one pull request with three commits, the test slice first so the RED is visible.

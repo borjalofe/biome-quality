@@ -102,6 +102,22 @@ The implementation confirms it with two measurements, recorded in the pull reque
 - **The message is literal.** `register_diagnostic` takes a literal message and prints a metavariable inside one
   verbatim, so the message names the two intended forms and the span carries the position.
 
+## Measured hits
+
+Over eleven repositories and 119,716 lines the rule produced 22 diagnostics, all hand-classified in
+`evidence/no-empty-named-blocks/fp-corpus.md`: 14 true positives, 4 debatable and 0 false positives. The five pinned
+repositories the issue declares report nothing at all, so the density budget is unused where it counts, and a text scan
+found no missed line: the only unreported empty block in the corpora is a bare `export {}`, which is the declared
+narrowing working.
+
+The 4 debatable hits are the same idiom three times: `import type {} from` a module written to pull in its ambient
+declarations, once with a comment that says so. The rule reports the statement accurately, but the replacement it
+suggests is a value import, which is not what those files need.
+
+One file trips the per-file budget: `Leaflet.VectorGrid/src/bundle-extra.js`, 7 hits against a limit of 3. It is a
+bundling file whose seven statements are the defect the rule exists to report, so the maintainer kept the rule in
+v1.0.0 at `info` and recorded the cluster instead of excluding it.
+
 ## Known bypasses
 
 - `export {};` without a specifier, the module marker form.
