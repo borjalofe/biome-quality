@@ -160,7 +160,7 @@ and adds only the `plugins` entry; no `overrides` and no severity entry are need
 
 | ID | Task | Specs | Route | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Measure built-in coverage over the spec fixture and the compound forms | S1, S5, S8, S13, S14 | inline | pending |
+| T1 | Measure built-in coverage over the spec fixture and the compound forms | S1, S5, S8, S13, S14 | inline | `d17e059` |
 | T2 | Rule `rules/no-exports-assign.grit` plus manifest entry | S1-S4, S8 | dropped: a built-in covers every in-scope form | none |
 | T3 | Docs page, README row, corpus false-positive evidence | S9, S11, S13 | dropped with T2 | none |
 
