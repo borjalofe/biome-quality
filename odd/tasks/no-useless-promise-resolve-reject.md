@@ -138,3 +138,8 @@ L5 (agent, decision): fix the two factual errors the review found (span widths, 
 the rule header and the budget file, after re-probing both claims; leave the eight advisory findings as later work,
 since the message wording, the branch duplication and the boundary tests change the rule or its fixtures and would
 need their own candidate.
+L6 (agent, decision): the shared message this document lists as later work was split per member in issue #37,
+`feat(rules): split the noUselessPromiseResolveReject message per member`. The resolve side keeps the adoption
+message; the reject side states that the rejection is adopted and names the `try` boundary where `return
+Promise.reject(error)` stops being equivalent to `throw error`. Span, severity and reported positions are
+unchanged, and `test/rules/no-useless-promise-resolve-reject.test.js` now asserts both texts.

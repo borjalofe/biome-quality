@@ -19,6 +19,11 @@ language js
 // `Promise.reject`, so the reported line is the line that carries the call and the
 // underline stops before the argument.
 //
+// The message is per member, not per rule: the adoption is the same, but
+// `return Promise.reject(error)` is only equivalent to `throw error` outside a
+// `try`, and inside a `try` it bypasses the local `catch`. One shared message would
+// promise an equivalence the rule denies for that shape.
+//
 // Known false positive: a `return Promise.resolve(value)` inside a plain function
 // or block-bodied arrow nested in an async function, because the pattern matches by
 // ancestor and does no scope or binding analysis.
