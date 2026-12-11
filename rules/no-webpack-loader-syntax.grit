@@ -13,7 +13,9 @@ language js
 //
 // - `$spec` binds the string literal node, and the regex constraint matches
 //   that node's own source text in full, quotes included. `r"^\".*!.*\"$"`
-//   reports `"style-loader!./styles.css"`.
+//   reports `"style-loader!./styles.css"`, and a single-quoted request needs its
+//   own constraint: `r"^'.*!.*'$"`. Two constraints under one `or`, never one
+//   alternation, which reports line 0 in this dialect.
 // - Constraining the specifier node is the whole false-positive control. The
 //   same test written as a `contains` over any string literal reports
 //   `const shout = "no! inline loader syntax here";` plus 50 more lines on the
@@ -37,14 +39,14 @@ or {
     `export * from $spec` as $statement,
     `export * as $name from $spec` as $statement
   } where {
-    $spec <: r"^\".*!.*\"$",
+    $spec <: or { r"^\".*!.*\"$", r"^'.*!.*'$" },
     register_diagnostic(span = $statement, message = "This module specifier carries webpack inline loader syntax, which no other consumer of this file can resolve. Move the loader into webpack.config.js and import the resource directly.", severity = "info")
   },
   or {
     `import($spec)` as $call,
     `require($spec)` as $call
   } where {
-    $spec <: r"^\".*!.*\"$",
+    $spec <: or { r"^\".*!.*\"$", r"^'.*!.*'$" },
     register_diagnostic(span = $call, message = "This module specifier carries webpack inline loader syntax, which no other consumer of this file can resolve. Move the loader into webpack.config.js and import the resource directly.", severity = "info")
   }
 }
