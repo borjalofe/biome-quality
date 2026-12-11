@@ -1,0 +1,52 @@
+language js
+
+// A webpack inline loader request (`"style-loader!./styles.css"`) writes the
+// bundler into the module specifier. Only webpack parses the `!`, so a plain
+// Node script, a test runner, another bundler or an ESM-aware tool resolves the
+// whole string as a module name and finds nothing, while the source still lints
+// clean because the request is a legal string. Biome 2.6.10 ships no rule for
+// it (parity row `gap`, `none`).
+//
+// The shape rests on dialect limits measured for noAbsoluteImportPath and
+// re-measured here for the `!` predicate, recorded with the probes in
+// `evidence/no-webpack-loader-syntax/probe.md`:
+//
+// - `$spec` binds the string literal node, and the regex constraint matches
+//   that node's own source text in full, quotes included. `r"^\".*!.*\"$"`
+//   reports `"style-loader!./styles.css"`, and a single-quoted request needs its
+//   own constraint: `r"^'.*!.*'$"`. Two constraints under one `or`, never one
+//   alternation, which reports line 0 in this dialect.
+// - Constraining the specifier node is the whole false-positive control. The
+//   same test written as a `contains` over any string literal reports
+//   `const shout = "no! inline loader syntax here";` plus 50 more lines on the
+//   probe file, so the loose shape is not usable.
+// - One `import $imported from $spec` branch covers a default, named, namespace
+//   and `import type` clause, because the metavariable holds the clause.
+//   `export type { ... }` and `export * as ...` are separate statement forms and
+//   need a branch each.
+// - `register_diagnostic` takes a literal message, so the text names the defect
+//   and the span names the statement; the specifier itself is not quoted.
+//
+// The two call positions report the call expression rather than its statement:
+// `within` does not rebind a span, and the statement forms a call can sit in
+// are unbounded.
+or {
+  or {
+    `import $imported from $spec` as $statement,
+    `import $spec` as $statement,
+    `export { $name } from $spec` as $statement,
+    `export type { $name } from $spec` as $statement,
+    `export * from $spec` as $statement,
+    `export * as $name from $spec` as $statement
+  } where {
+    $spec <: or { r"^\".*!.*\"$", r"^'.*!.*'$" },
+    register_diagnostic(span = $statement, message = "This module specifier carries webpack inline loader syntax, which no other consumer of this file can resolve. Move the loader into webpack.config.js and import the resource directly.", severity = "info")
+  },
+  or {
+    `import($spec)` as $call,
+    `require($spec)` as $call
+  } where {
+    $spec <: or { r"^\".*!.*\"$", r"^'.*!.*'$" },
+    register_diagnostic(span = $call, message = "This module specifier carries webpack inline loader syntax, which no other consumer of this file can resolve. Move the loader into webpack.config.js and import the resource directly.", severity = "info")
+  }
+}
