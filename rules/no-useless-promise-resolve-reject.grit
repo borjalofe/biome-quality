@@ -19,6 +19,12 @@ language js
 // `Promise.reject`, so the reported line is the line that carries the call and the
 // underline stops before the argument.
 //
+// Registration is one site, not four: each position branch binds `$call`, the `or`
+// ends, and the single `where` after it tests `$member` and registers. Registering
+// inside each branch meant four copies of each message, and the copies drifted. The
+// position branches themselves cannot merge into one pattern, because `within`
+// cannot pick the innermost enclosing function; the probe records both limits.
+//
 // The message is per member, not per rule: the adoption is the same, but
 // `return Promise.reject(error)` is only equivalent to `throw error` outside a
 // `try`, and inside a `try` it bypasses the local `catch`. One shared message would
