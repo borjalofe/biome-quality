@@ -117,7 +117,7 @@ body with `Closes #10`".
 
 | ID | Task | Specs | Route | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Measure `useImportType` over the spec fixture and the negative shapes | S1, S4, S9, S14 | inline | pending |
+| T1 | Measure `useImportType` over the spec fixture and the negative shapes | S1, S4, S9, S14 | inline | `6348063` |
 | T2 | Rule `rules/no-import-type-side-effects.grit` plus manifest entry | S2-S6 | dropped: the built-in reports all three spans | none |
 | T3 | Docs page, README row, corpus false-positive evidence | S12, S15 | dropped with T2 | none |
 
