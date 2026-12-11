@@ -16,6 +16,9 @@
       },
       {
         "noAbsoluteImportPath": "./rules/no-absolute-import-path.grit"
+      },
+      {
+        "noWebpackLoaderSyntax": "./rules/no-webpack-loader-syntax.grit"
       }
     ]
   }
