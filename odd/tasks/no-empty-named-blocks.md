@@ -137,9 +137,9 @@ block, and a pattern that ignores the form would report `negative.js:4`. The ste
 
 | ID | Spec | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S4, S5, S6, S7, S8, S9, S16 | inline: fixtures, fixture-local `biome.json`, suite; RED first | `test(rules): pin noEmptyNamedBlocks cases` |
-| T2 | S1, S2, S3, S9, S11, S12, S15, S16 | inline: rule, manifest entry, root `biome.json`, README row, docs page, probe evidence; GREEN | `feat(rules): noEmptyNamedBlocks` |
-| T3 | S10, S13 | inline: corpus measurement, classified hits, threshold decision | `docs(rules): record noEmptyNamedBlocks false-positive budget` |
+| T1 | S4, S5, S6, S7, S8, S9, S16 | inline: fixtures, fixture-local `biome.json`, suite; RED first | `ddffa5f test(rules): pin noEmptyNamedBlocks cases` |
+| T2 | S1, S2, S3, S9, S11, S12, S15, S16 | inline: rule, manifest entry, root `biome.json`, README row, docs page, probe evidence; GREEN | `8ea8aa4 feat(rules): noEmptyNamedBlocks` |
+| T3 | S10, S13 | inline: corpus measurement, classified hits, threshold decision | `9bc3f97 docs(rules): record noEmptyNamedBlocks false-positive budget` |
 
 S16 keeps T2 alone in its own commit: a pattern that ignores the statement form would also report `negative.js:4`, and
 the T1 suite catches it.
@@ -230,3 +230,14 @@ decision for `noWebpackLoaderSyntax`.
 
 Slice: 556 authored changed lines in two commits before this one, past the ~400-line slice. Recorded here rather than
 rewritten; delivery is one pull request with three commits, the test slice first so the RED is visible.
+
+L7. Delivery. Branch `issue/8-no-empty-named-blocks`, three commits, 687 authored changed lines across 13 files.
+Pull request https://github.com/borjalofe/biome-quality/pull/45 with `Closes #8` in the body from the first version,
+CI `node 22` green twice, and the decision plus the deviations written to
+https://github.com/borjalofe/biome-quality/issues/8#issuecomment-7624479801. RDD assess on the committed range
+`11cd002..HEAD`: risk `medium`, reason `configuration_change` on `biome-manifest.json`, `reviewDue` false
+(`under_budget`), plan `writerSelfVerification` with no independent verifier, so no native review was started.
+
+Checks observed at the delivered head, in order: suite `# pass 5` / `# fail 0`, `npm test` `# pass 47` / `# fail 0`,
+`node --test test/manifest.test.js` 2 of 2, `npm run lint:fixture` 14 files checked 0 failures, `npx biome lint .` 142
+files with the baseline 5 warnings and 38 infos, working tree clean. Merging remains the maintainer's decision.
