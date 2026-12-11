@@ -3,7 +3,8 @@
   "plugins": [
     "biome-quality/noEqualsInForTermination",
     "biome-quality/preferPromiseShorthand",
-    "biome-quality/noUselessPromiseResolveReject"
+    "biome-quality/noUselessPromiseResolveReject",
+    "biome-quality/noDuplicateModuleImports"
   ],
   "formatter": {
     "enabled": true,

@@ -1,0 +1,65 @@
+// noDuplicateModuleImports: a second import statement or require call for a
+// module specifier the statement right above already carries.
+//
+// The dialect has no ordered search backwards: `after` addresses the previous
+// sibling only, `contains ... until ...` orders statements but reports one
+// match per file and cannot span a node bound inside it, and a multi-statement
+// snippet does not match a statement sequence at all. Measured shapes are in
+// evidence/no-duplicate-module-imports/probe.md; the practical consequence is
+// that a duplicate separated from its twin by other statements is out of reach
+// and stays documented as a false negative.
+//
+// The message cannot interpolate the specifier: `register_diagnostic` takes a
+// literal, and `message="duplicates $spec"` prints the metavariable verbatim.
+language js
+
+or {
+  `import $imported from $spec` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the statement above, so one module's bindings live in two places. Keep a single import and merge what it names, using inline `type` modifiers when the earlier statement is type-only.",
+      severity = "info"
+    )
+  },
+  `import * as $namespace from $spec` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the statement above, so one module's bindings live in two places. Keep a single import and merge what it names, using inline `type` modifiers when the earlier statement is type-only.",
+      severity = "info"
+    )
+  },
+  `import { $name } from $spec` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the statement above, so one module's bindings live in two places. Keep a single import and merge what it names, using inline `type` modifiers when the earlier statement is type-only.",
+      severity = "info"
+    )
+  },
+  `import $spec` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the statement above, so one module's bindings live in two places. Keep a single import and merge what it names, using inline `type` modifiers when the earlier statement is type-only.",
+      severity = "info"
+    )
+  },
+  `const $required = require($spec)` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the require call above, so one module is loaded into two bindings. Keep a single require call and merge what it names.",
+      severity = "info"
+    )
+  },
+  `require($spec)` as $statement where {
+    $statement <: after (`$earlier` where { $earlier <: contains $spec }),
+    register_diagnostic(
+      span = $statement,
+      message = "This module specifier already appears in the require call above, so one module is loaded into two bindings. Keep a single require call and merge what it names.",
+      severity = "info"
+    )
+  }
+}

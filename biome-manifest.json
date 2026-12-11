@@ -10,6 +10,9 @@
       },
       {
         "noUselessPromiseResolveReject": "./rules/no-useless-promise-resolve-reject.grit"
+      },
+      {
+        "noDuplicateModuleImports": "./rules/no-duplicate-module-imports.grit"
       }
     ]
   }
