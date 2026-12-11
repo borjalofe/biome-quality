@@ -35,15 +35,19 @@ or {
   `return $call` as $statement where {
     $statement <: within `async function $name($params) { $body }`,
     $call <: `$member($value)`,
-    $member <: or { `Promise.resolve`, `Promise.reject` },
-    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+    $member <: or {
+      `Promise.resolve` where register_diagnostic(span=$member, message="The surrounding async function already adopts this value, so `return value` says the same thing without the wrapper.", severity="info"),
+      `Promise.reject` where register_diagnostic(span=$member, message="The surrounding async function already adopts this rejection, so `return Promise.reject(error)` equals throwing the error outside a `try`, and inside a `try` it bypasses a local `catch`.", severity="info")
+    }
   },
   // Async function expression: the same shape without a name.
   `return $call` as $statement where {
     $statement <: within `async function ($params) { $body }`,
     $call <: `$member($value)`,
-    $member <: or { `Promise.resolve`, `Promise.reject` },
-    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+    $member <: or {
+      `Promise.resolve` where register_diagnostic(span=$member, message="The surrounding async function already adopts this value, so `return value` says the same thing without the wrapper.", severity="info"),
+      `Promise.reject` where register_diagnostic(span=$member, message="The surrounding async function already adopts this rejection, so `return Promise.reject(error)` equals throwing the error outside a `try`, and inside a `try` it bypasses a local `catch`.", severity="info")
+    }
   },
   // Async method: `async` directly on the member name, so the function-declaration
   // forms are excluded to keep one diagnostic per call.
@@ -52,13 +56,17 @@ or {
     $statement <: not within `async function $name($params) { $body }`,
     $statement <: not within `async function ($params) { $body }`,
     $call <: `$member($value)`,
-    $member <: or { `Promise.resolve`, `Promise.reject` },
-    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+    $member <: or {
+      `Promise.resolve` where register_diagnostic(span=$member, message="The surrounding async function already adopts this value, so `return value` says the same thing without the wrapper.", severity="info"),
+      `Promise.reject` where register_diagnostic(span=$member, message="The surrounding async function already adopts this rejection, so `return Promise.reject(error)` equals throwing the error outside a `try`, and inside a `try` it bypasses a local `catch`.", severity="info")
+    }
   },
   // Concise async arrow body: the body is the adopted expression itself.
   `async $params => $body` as $arrow where {
     $body <: `$member($value)`,
-    $member <: or { `Promise.resolve`, `Promise.reject` },
-    register_diagnostic(span=$member, message="The surrounding async function already adopts this value: `return value` and `throw error` say the same thing without the wrapper.", severity="info")
+    $member <: or {
+      `Promise.resolve` where register_diagnostic(span=$member, message="The surrounding async function already adopts this value, so `return value` says the same thing without the wrapper.", severity="info"),
+      `Promise.reject` where register_diagnostic(span=$member, message="The surrounding async function already adopts this rejection, so `return Promise.reject(error)` equals throwing the error outside a `try`, and inside a `try` it bypasses a local `catch`.", severity="info")
+    }
   }
 }
