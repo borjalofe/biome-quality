@@ -228,3 +228,84 @@ not ok 9 - yield.js: a wrapper yielded from an async generator is the documented
 Both runs left the rest of the suite green: one assertion moves, nothing else. That is the property the pair could not
 give, because the pair's byte-exact files cannot grow a case and the count assertion hides a boundary shift inside the
 five diagnostics it already expects.
+
+## 11. One registration site, and the two dialect limits that decide it
+
+Branch `issue/38-single-registration`, `@biomejs/biome` 2.6.10. The rule registered its diagnostic
+inside each of the four position branches, so each of the two messages appeared four times. Collapsing
+that needed two answers this dialect does not document.
+
+**Does a `where` after an `or` block see what the branches bound?** Yes, when the branches bind the
+variable being constrained. A scratch rule in `/tmp` with its own `biome.json`:
+
+```text
+language js
+or {
+  `const $a = $b` as $site,
+  `var $a = $b` as $site
+} where {
+  $b <: r"[0-9]+",
+  register_diagnostic(span=$site, message="numeric", severity="info")
+}
+```
+
+On `const a = 1; const b = "x"; var c = 2; var d = "y";` it reports exactly the two numeric
+declarations, lines 1 and 3. The same shape with the member test and the registration moved into the
+outer `where` reports the two members from one site:
+
+```text
+or {
+  `const $a = $b` as $site,
+  `var $a = $b` as $site
+} where {
+  $b <: `$obj.$m($v)`,
+  $m <: or {
+    `resolve` where register_diagnostic(span=$m, message="resolve member", severity="info"),
+    `reject` where register_diagnostic(span=$m, message="reject member", severity="info")
+  }
+}
+```
+
+On `const e = Promise.resolve(1); var f = Promise.reject(new Error("x"));` it reports both, with the
+member-specific text, from one registration site.
+
+**Why not the shape that reads best.** Wrapping the `or` and the registration in an `and` block, with
+the position branches as one alternative and the member registration as the other, does not compile:
+
+```text
+$ node node_modules/@biomejs/biome/bin/biome lint test/fixtures/no-useless-promise-resolve-reject/positive.js
+plugin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Error(s) during loading of plugins:
+    Failed to compile the Grit plugin
+```
+
+Biome prints no further detail, so the working shape is the one the scratch probe verified, not the one
+that reads best.
+
+**Is the behaviour identical?** The `register_diagnostic` count drops from 8 to 2. The diagnostics do not
+move, measured per fixture group on the rule before and after the change:
+
+```text
+positive fixture    5 diagnostics, lines 3, 9, 15, 20, 27, columns 10/12/38/12/12 to 25/26/53/27/27, info
+negative fixture    0 diagnostics
+boundary fixtures   9 diagnostics across 7 of the 11 files, same files, lines, columns and severity
+```
+
+**Does the suite still guard the structure?** Deleting the async-method branch, which is the branch a
+future fold is most likely to break, fails three tests:
+
+```text
+not ok 19 - the positive fixture reports exactly 5 diagnostics
+not ok 20 - the 5 diagnostics land on lines 3, 9, 15, 20 and 27
+not ok 22 - the resolve member reports the value message on lines 3, 15, 20 and 27
+# tests 28
+# pass 25
+# fail 3
+```
+
+**Why the position branches stay four.** `within` is the dialect's only ancestor predicate and it cannot
+pick the innermost enclosing function, so a declaration, an expression, a method and a concise arrow need
+one branch each, and the method branch needs two `not within` guards to avoid a second diagnostic on the
+same call. Merging them is a different change with a different candidate; folding the registration is the
+one this branch could make without moving a diagnostic.
