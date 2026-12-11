@@ -1,4 +1,4 @@
-# Gap inventory: 293 concepts Biome 2.6.10 does not cover
+# Gap inventory: 292 concepts Biome 2.6.10 does not cover
 
 Candidate pool for later releases. Every entry is a `gap` verdict in `parity-table.tsv`:
 syntax-only expressible and not covered by a Biome lint rule or assist action.
@@ -239,13 +239,12 @@ syntax-only expressible and not covered by a Biome lint rule or assist action.
 - `sonarjs/vitest-mock-at-module-scope` — vi.mock should be declared at module scope [none]
 - `sonarjs/weak-ssl` — Weak SSL/TLS protocols should not be used [none]
 
-## n (20)
+## n (19)
 
 - `n/callback-return` — require `return` statements after callbacks [none]
 - `n/exports-style` — enforce either `module.exports` or `exports` [closest: noCommonJs]
 - `n/handle-callback-err` — require error handling in callbacks [none]
 - `n/no-callback-literal` — enforce Node.js-style error-first callback pattern is followed [none]
-- `n/no-exports-assign` — disallow the assignment to `exports` [none]
 - `n/no-mixed-requires` — disallow `require` calls to be mixed with regular variable declarations [none]
 - `n/prefer-global/buffer` — enforce either `Buffer` or `require("buffer").Buffer` [none]
 - `n/prefer-global/console` — enforce either `console` or `require("console")` [none]

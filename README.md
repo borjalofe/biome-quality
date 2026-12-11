@@ -106,6 +106,7 @@ git config core.hooksPath .githooks
 | `rules/`                    | One `.grit` source file per rule                            |
 | `docs/rules/`               | One page per rule                                           |
 | `docs/adr/0001-distribution.md` | Why the package ships as a manifest-backed plugin package |
+| `docs/adr/0002-built-in-coverage-wins.md` | Why a rule that duplicates a built-in does not ship |
 | `test/rules/`               | Behaviour tests per rule                                    |
 | `test/fixtures/`            | Positive and negative fixtures per rule                     |
 | `test/manifest.test.js`     | Manifest schema and filesystem agreement                    |
