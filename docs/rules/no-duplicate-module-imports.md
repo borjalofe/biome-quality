@@ -104,6 +104,27 @@ one prints verbatim. The span carries which statement the report is about.
 
 ## Measured false positives
 
-Measured against a five-repository corpus pinned by commit, plus this package's own `rules/` and `test/`. The numbers,
-the corpus list and ten hand-classified hits are recorded by the third commit of the issue that introduced the rule;
-the section is filled from the JSON reporter, never estimated.
+Eleven repositories pinned by commit (781,447 lines) plus this package's own `rules/` and `test/`, with the rule enabled
+alone and the numbers taken from the JSON reporter. The full table, the split by scope and twelve hand-classified hits
+are in `evidence/no-duplicate-module-imports/fp-corpus.md`.
+
+| Scope | Lines | Hits | Hits / 1k lines | Max in one file |
+| --- | --- | --- | --- | --- |
+| Source code, outside a top-level `tests/` | 260,149 | 4 | 0.015 | 2 |
+| Fixture trees | 521,298 | 94 | 0.180 | 21 |
+
+Nine of the twelve classified hits are true positives; both false positives come from one mechanism, a `require` whose
+argument is a variable declared in the statement directly above:
+
+```js
+const docsPackagePath = path.join(__dirname, "docs", "package.json");
+const docsPackage = require(docsPackagePath);
+```
+
+The loose earlier-side predicate reads the declaration as a repeat of the specifier. It is the cost of the only
+earlier-side predicate the dialect accepts, measured in `evidence/no-duplicate-module-imports/probe.md`: a precise list
+of statement forms on that side stops matching as soon as a `require($spec)` branch joins it. A caller that computes a
+path into a variable is the case to expect this rule to over-report.
+
+No source-code file in the corpus reaches three hits. The files that exceed that are formatter fixtures that repeat one
+import on purpose, such as `prettier`'s `tests/format/js/import/empty-import.js` with 21 side-effect imports of `'a'`.
