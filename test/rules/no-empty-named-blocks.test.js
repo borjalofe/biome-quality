@@ -37,7 +37,11 @@ test("the positive TypeScript fixture reports exactly 1 diagnostic at line 1", (
   const { status, diagnostics } = lintFixture(SLUG, "positive.ts");
 
   assert.deepEqual(diagnosticLines(diagnostics), EXPECTED_TYPE_LINES);
-  assert.equal(diagnostics.length, 1, "import type {} declares a type dependency that names nothing");
+  assert.equal(
+    diagnostics.length,
+    1,
+    "import type {} declares a type dependency that names nothing",
+  );
   assert.equal(status, 0, "biome lint without --error-on-warnings must exit 0 on info");
 });
 

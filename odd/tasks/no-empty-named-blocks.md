@@ -187,3 +187,27 @@ L4. T1 (fixtures, fixture-local `biome.json`, suite). RED observed: `node --test
 test/rules/no-empty-named-blocks.test.js` exits 1 with `# pass 0` / `# fail 5`, because the plugin key named by the
 fixture config does not exist yet, so the positive fixtures yield 0 diagnostics where 3 and 1 are expected; `npm test`
 prints `# tests 47`, `# pass 42`, `# fail 5`. The parent commit prints 42, so GREEN owes 47.
+
+L5. T2 (rule, manifest entry, root `biome.json`, README row, docs page, probe evidence). GREEN observed: the suite
+`# pass 5` / `# fail 0`; `npm test` `# pass 47` / `# fail 0`; `node --test test/manifest.test.js` 2 of 2;
+`npx biome inspect plugins` lists `noEmptyNamedBlocks (listed directly)`; `npm run lint:fixture` 14 files checked, 0
+failures, with `no-empty-named-blocks/positive.js` exiting 1 under `--error-on-warnings` against the severity-promoted
+copy and `negative.js` exiting 0.
+
+Acceptance measurements, verbatim from the run:
+
+- `positive.js`: exit 0, 3 diagnostics, `plugin` `info`, lines 1, 2 and 3, columns 8, 1 and 21.
+- `positive.ts`: exit 0, 1 diagnostic, `plugin` `info`, line 1, column 13.
+- `negative.js`: exit 0, 0 diagnostics.
+- `--error-on-warnings` on `negative.js`: exit 0. On `positive.js`: exit 0, because `info` never fails.
+- `--profile-rules` on both positive fixtures: `plugin/biome-quality/noEmptyNamedBlocks` 2 runs, 20.031ms total, plus
+  `correctness/noTypeOnlyImportAttributes` 4 runs that report no diagnostic; the four infos printed are all this rule.
+- `biome check --write --linter-enabled=false` on a temp copy of `positive.js`: exit 0, "Fixed 1 file", and the only
+  change is a blank line inserted between statements. The import assist does not drop the empty block, so a project
+  running `biome check --write` still sees the diagnostic afterwards.
+- Stress probe on a temp directory: `.tsx` (default plus empty block in JSX file) 2 diagnostics with the block and the
+  statement spanned; a `.ts` file with `import type {}`, `export {};` and `export type {}` 2 diagnostics and nothing on
+  `export {};`; a file of object literals 0; a one-line file with two empty-block imports 2 diagnostics, no program
+  span.
+- Self-lint baseline unchanged: `npx biome lint .` 142 files, 5 warnings, 38 infos (the 4 new infos are this rule on
+  its own fixtures).

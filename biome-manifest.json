@@ -19,6 +19,9 @@
       },
       {
         "noWebpackLoaderSyntax": "./rules/no-webpack-loader-syntax.grit"
+      },
+      {
+        "noEmptyNamedBlocks": "./rules/no-empty-named-blocks.grit"
       }
     ]
   }

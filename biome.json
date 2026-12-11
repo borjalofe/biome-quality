@@ -6,7 +6,8 @@
     "biome-quality/noUselessPromiseResolveReject",
     "biome-quality/noDuplicateModuleImports",
     "biome-quality/noAbsoluteImportPath",
-    "biome-quality/noWebpackLoaderSyntax"
+    "biome-quality/noWebpackLoaderSyntax",
+    "biome-quality/noEmptyNamedBlocks"
   ],
   "formatter": {
     "enabled": true,
