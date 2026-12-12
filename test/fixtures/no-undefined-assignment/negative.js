@@ -12,6 +12,8 @@ config.p = undefined;
 const list = [1];
 list[0] = undefined;
 const { p = undefined } = config;
+const enabled = state !== undefined;
+const absent = state === undefined;
 
 function optional() {
   return undefined;

@@ -29,7 +29,9 @@ exported bindings, once a project enables it.
 Neither built-in reports the reassignment form, the `const` declarator or the logical assignment, and that residue is
 what this rule exists for. `x ||= undefined;` is the third shape for the same reason as the other two: no built-in sees
 it. The measurement, with the invocations and the exact spans, is in
-[`evidence/no-undefined-assignment/measurement.md`](../../evidence/no-undefined-assignment/measurement.md).
+[`evidence/no-undefined-assignment/measurement.md`](../../evidence/no-undefined-assignment/measurement.md), and the
+false-positive budget that fixed this scope in
+[`evidence/no-undefined-assignment/fp-corpus.md`](../../evidence/no-undefined-assignment/fp-corpus.md).
 
 | Form                                             | This rule | `noUselessUndefinedInitialization` |
 | ------------------------------------------------ | --------- | ---------------------------------- |
@@ -45,6 +47,7 @@ it. The measurement, with the invocations and the exact spans, is in
 | `obj.x = undefined;`, `arr[0] = undefined;`      | no        | no                                 |
 | `const { p = undefined } = config;`              | no        | no                                 |
 | `if (x === undefined) {}`, `return undefined;`   | no        | no                                 |
+| `const enabled = a !== undefined;`              | no        | no                                 |
 | `function f(name = undefined) {}`                | no        | no                                 |
 
 ## Why it is `info`
@@ -107,6 +110,11 @@ entry without touching it.
 - A deliberate reset to `undefined` in a state machine or a cache, where the absence is meant to be explicit and later
   guards test for it.
 - A `const` binding declared as `undefined` on purpose before a later branch replaces the object holding it.
+- On a line that holds multi-byte characters before the match, the reported columns can land on the wrong bytes, so the
+  diagnostic points at text that is not a statement. The cause is the column mapping, not the pattern: on one line with
+  two U+2192 characters inside a string literal and then `x = undefined;`, the statement starts at byte column 16 and
+  Biome reports columns 12-26, a shift equal to the extra bytes those characters carry. The same statement on its own
+  line, or preceded by ASCII, reports correctly, and a rule cannot correct the columns it is handed.
 
 ## Known false negatives
 
