@@ -123,10 +123,16 @@ absent key).", "Comparisons, `typeof` checks and `in` tests.", "Shadowed meaning
 | T2 | Rule, fixtures and failing test | S2, S3, S4, S6 | inline | `95258f8` |
 | T3 | Manifest entry and GREEN | S6, S7 | inline | `23d1db1` |
 | T4 | Docs page and README row | S11 | inline | `8fba672` |
-| T5 | False-positive corpus | S8, S10 | delegated: background writer, `evidence/no-undefined-assignment/` only | `pending` |
+| T5 | False-positive corpus, and the defect it found | S8, S10 | delegated writer for the measurement, parent for the fix | see L10-L12 |
 
 Slice boundary: three commits and 452 authored changed lines before the corpus; the package delivers one pull request
-per issue, so the corpus and the session record land on the same branch.
+per issue, so the corpus, the defect it found and the session record land on the same branch.
+
+Path divergence from S10, recorded rather than hidden: the issue names three flat files
+(`evidence/no-undefined-assignment-profile.txt`, `-probe.txt`, `-fp.md`) and this branch writes one directory per rule
+instead, `evidence/no-undefined-assignment/measurement.md` (profile plus probe matrix) and
+`evidence/no-undefined-assignment/fp-corpus.md`. The measurement content is the same and the deviation is posted on the
+issue.
 
 ## Log
 
@@ -185,3 +191,19 @@ L9. Incident, recorded so it is not repeated: an edit script built its replaceme
 `str.replace("", new)` inserted the new block between every character and the session document grew to 8 MiB. Biome's
 own file-size rule caught it (`odd/tasks/no-undefined-assignment.md 0 | lint`). The document was rewritten in full from
 its source text instead of patched in place, and the check that a slice is nonempty belongs in every such script.
+
+L10. False-positive corpus, run over the five pinned repositories, six more selected with `gh search code` for the
+literal form, and this package's own `rules/` and `test/`. 60 hits over 1,573 files and 276,045 lines, of which 3 are
+the positive fixture by construction.
+
+L11. The corpus found a defect the unit tests had not: `const enabled = crisp !== undefined;` was reported, because the
+`const` branch was greedy (`[^\n]*` ate `const enabled = crisp !==` and the `=` of `!==` satisfied the assignment). The
+branch now requires an identifier character immediately before the `=`. RED under the old pattern: the negative fixture
+reports two diagnostics at lines 15 and 16; GREEN under the new one: zero, while the positive fixture still reports its
+three. Two rows in `negative.js` pin it. After the fix the corpus stands at 57 hits (26 in cyph, 53 in the supplementary
+tier), 56 false positives, 4 true positives, 0 debatable.
+
+L12. One unactionable report survives and it belongs to the channel, not the pattern: on a line holding multi-byte
+characters before the match, the plugin's columns are counted in characters while the reporter's are read as bytes, so
+the span lands on unrelated text. Reproduced in one line: `x = undefined;` starts at byte column 16 and is reported at
+12-26. Recorded in the docs page under known false positives; a rule cannot correct the columns it is handed.
