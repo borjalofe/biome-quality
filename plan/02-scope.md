@@ -38,10 +38,16 @@ name-based GritQL pattern could not, and runs at `error`. With the duplicate rem
 [`evidence/no-exports-assign/builtin-coverage.md`](../evidence/no-exports-assign/builtin-coverage.md) and the parity row
 now reads `covered`.
 
+**Correction, issue #10.** `noImportTypeSideEffects` left v1.0.0 for the same reason, one step stronger: its premise
+treated `useImportType` as an assist action, and in 2.6.10 it is the recommended lint rule `lint/style/useImportType`,
+which reports the three specified spans and rewrites all of them with `biome check --write`. v1.0.0 ships ten rules:
+eight `info` and two `warn`. The measurement is in
+[`evidence/no-import-type-side-effects/builtin-coverage.md`](../evidence/no-import-type-side-effects/builtin-coverage.md).
+
 ## Band A, v1.1.0: fifteen literal-shape rules
 
 Admitted on the same argument as v1.0.0, without a corpus measurement, because the detected form is literal and no
-legitimate code matches it. Triage behind the selection: of the 292 gaps, 77 are upstream `problem` rules and 215 are
+legitimate code matches it. Triage behind the selection: of the 291 gaps, 76 are upstream `problem` rules and 215 are
 `suggestion` rules; about 30 of the 78 are security posture and belong to `biome-security`; of what remains, these
 fifteen need no member-name knowledge, no call-arity semantics and no judgment.
 
@@ -83,7 +89,7 @@ model of how an escaping mistake renders, and `unicorn/consistent-assert` needs 
 | Security posture rules | about 30 candidates | The sibling `biome-security` package owns that scope: `sonarjs/no-os-command-from-path`, cookie flags, CSP, HSTS, clear-text protocols, weak ciphers |
 | `promise/no-multiple-resolved` | 1 | Needs counting resolutions inside a function body; GritQL has no counting primitive |
 
-Remaining gap pool for later releases: 292 concepts in `plan/gap-inventory.md`.
+Remaining gap pool for later releases: 291 concepts in `plan/gap-inventory.md`.
 
 ## False-positive budget
 
