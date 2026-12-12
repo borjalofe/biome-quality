@@ -49,12 +49,14 @@ npx biome inspect plugins
 | `noAbsoluteImportPath` | `import-x/no-absolute-path` | `info` | A module specifier that is an absolute filesystem path, in `import`, `export ... from`, `import()` or `require()`. |
 | `noWebpackLoaderSyntax` | `import-x/no-webpack-loader-syntax` | `info` | A module specifier that carries webpack inline loader syntax, in `import`, `export ... from`, `import()` or `require()`. |
 | `noEmptyNamedBlocks` | `import-x/no-empty-named-blocks` | `info` | An empty `{}` named block in an `import`, an `import type` or an `export ... from` statement that has a module specifier. |
+| `noUndefinedAssignment` | `sonarjs/no-undefined-assignment` | `info` | An assignment of `undefined` to a binding, in the shapes no built-in reports: a plain reassignment, a `const` declarator and a logical assignment. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`,
 `docs/rules/prefer-promise-shorthand.md`, `docs/rules/no-useless-promise-resolve-reject.md`,
 `docs/rules/no-duplicate-module-imports.md`, `docs/rules/no-absolute-import-path.md`,
-`docs/rules/no-webpack-loader-syntax.md` and `docs/rules/no-empty-named-blocks.md`.
+`docs/rules/no-webpack-loader-syntax.md`, `docs/rules/no-empty-named-blocks.md` and
+`docs/rules/no-undefined-assignment.md`.
 
 ## Severity and exit codes
 
