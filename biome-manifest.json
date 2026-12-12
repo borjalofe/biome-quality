@@ -22,6 +22,9 @@
       },
       {
         "noEmptyNamedBlocks": "./rules/no-empty-named-blocks.grit"
+      },
+      {
+        "noUndefinedAssignment": "./rules/no-undefined-assignment.grit"
       }
     ]
   }
