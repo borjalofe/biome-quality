@@ -34,6 +34,9 @@
       },
       {
         "noDuplicateLogicalOperands": "./rules/no-duplicate-logical-operands.grit"
+      },
+      {
+        "noImpossibleLengthComparison": "./rules/no-impossible-length-comparison.grit"
       }
     ]
   }
