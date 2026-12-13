@@ -207,3 +207,14 @@ L12. One unactionable report survives and it belongs to the channel, not the pat
 characters before the match, the plugin's columns are counted in characters while the reporter's are read as bytes, so
 the span lands on unrelated text. Reproduced in one line: `x = undefined;` starts at byte column 16 and is reported at
 12-26. Recorded in the docs page under known false positives; a rule cannot correct the columns it is handed.
+
+L13. The native review started on the whole candidate (`baseRef` = `5c5c622`, committed only, twelve paths, lens
+readability and reliability, tier medium). Readability was captured and admitted; reliability never produced a verdict:
+the reviewer exhausted its reasoning budget, 37,816 output tokens all of them thinking, against a 65,536 ceiling, and
+stopped with `stopReason` `length`, so nothing was admitted for that slot. The maintainer chose to disable receipt-driven
+development for this clone instead of re-routing the reviewer, so the candidate ships with one lens of two and the gap is
+recorded here rather than retried.
+
+L14. Delivery: six commits, 860 authored lines, one pull request (#48). That is over the 400-line review slice the process
+asks for; the issue explicitly wants its rule, test, evidence and docs in a single review, so the slice boundary stops
+here and the next rule starts its own branch.
