@@ -199,7 +199,7 @@ pull request body carries `Closes #15` with the default branch as base.
 | --- | --- | --- | --- | --- |
 | T1 | S4, S5, S6, S7.1 | inline: fixtures byte-exact, fixture config, RED test, probe transcript | `563ee08` | done |
 | T2 | S2, S3, S7.2, S11 page | inline: rule plus manifest entry plus package `biome.json` plus the rule page | see Log | pending |
-| T3 | S11 README row, S9 | inline: README row, corpus measurement | see Log | pending |
+| T3 | S11 README row, S9 | inline: README row, corpus measurement | see Log | done |
 | T4 | S8, S13 | inline: acceptance battery, push, PR, issue comment | see Log | pending |
 
 ## Log
@@ -223,3 +223,10 @@ five spans under the recommended preset, and none under `complexity/useSimplifie
 L5 (T2 evidence): the rule as written reports the seven scoped shapes and none of the eight excluded ones in a scratch
 probe, and the fixture pair lands 5 diagnostics on lines 3, 8, 16, 21 and 28. `npm test` at the unit boundary: 66 tests,
 66 pass, 0 fail. `npx biome inspect plugins` lists `noDuplicateLogicalOperands (listed directly)`.
+
+L6 (T3 evidence): the corpus measurement is 0 hits over the five declared repositories (127 files, 37,513 lines) and 0
+over the sixteen supplementary ones (1,695 files, 338,867 lines). The harness check is the package's own source: 5 hits,
+all in the positive fixture, so the rule was loaded and a zero is a produced zero. The three declared false-positive
+classes report on a three-case probe at lines 3, 8 and 13, which is why the severity stays `warn`; the corpus itself
+contains none of them, so there is no hand-classified hit to record and the table says so. Budget: 0 per file against 3,
+0.00 per 1,000 lines against 5.
