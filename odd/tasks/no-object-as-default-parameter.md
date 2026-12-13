@@ -165,3 +165,9 @@ L10. Slice boundary. The branch holds 4 commits and 871 authored changed lines a
 ~400-line review slice. The delivery shape is the one PR S10 asks for: the issue is a single rule and the four commits
 are its RED unit, its rule unit, one precision fix and its documentation, so splitting them across PRs would split one
 rule's history. The size is recorded here for the reviewer instead.
+
+L11. T4 closed. Acceptance battery observed on `774c37a`: `npm test` 74 pass 0 fail, the rule test 4 pass 0 fail, the
+manifest test 2 pass 0 fail, `biome inspect plugins` lists `noObjectAsDefaultParameter (listed directly)`,
+`npm run lint:fixture` 26 files 0 failures, and the four lint runs of S6 at exit 1 / 0 / 0 / 0 with 5 warnings on lines
+2, 8, 15, 21 and 26. Pull request #55 opened with `Closes #17` against `main`, both CI jobs green. The deviations of L9
+and L8 are posted as a comment on issue #17. The merge stays with the issue owner.
