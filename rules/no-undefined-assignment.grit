@@ -1,0 +1,59 @@
+language js
+
+// `noUndefinedAssignment` reports an assignment of the identifier `undefined` to a
+// binding, because it states the value a missing initializer already produces and a
+// reader cannot tell it apart from a value that was never set.
+//
+// The rule is deliberately narrower than the concept: it reports only the shapes no
+// built-in reports. `lint/complexity/noUselessUndefinedInitialization` (default
+// preset) already reports the `let` and `var` declarator initializers, and
+// `lint/complexity/noUselessUndefined` covers them once a project enables it, so
+// this rule stays out of both forms and never emits a second diagnostic on a
+// statement the tool already flags. The measurement is in
+// `evidence/no-undefined-assignment/measurement.md`.
+//
+// What remains is two shapes, and both are unreachable by a snippet in this dialect:
+//
+// - The declarator initializer `$target = undefined` binds the *declarator* and not
+//   the assignment statement, so a rule built on it duplicates the built-in exactly
+//   where the measurement says it must stay silent; the same snippet with a trailing
+//   semicolon fails to compile. Node-kind patterns (`variable_declarator()`,
+//   `js"variable_declarator"`) report a compile error and no matches respectively.
+//   The statement text is therefore the anchor, and the trailing semicolon inside
+//   the regex keeps the match to one node per statement.
+// - The identifier requirement lives in the same regex, which is what keeps
+//   `obj.x = undefined` and `arr[0] = undefined` out: neither starts with a bare
+//   identifier and ends at `= undefined;`. The logical assignment operators need their
+//   own alternative, because `||=`, `&&=` and `??=` are not `=`: the non-capturing group
+//   below is what keeps one statement from matching twice.
+//
+// Known false negatives: a chained assignment (`a = b = undefined;`), a statement
+// broken across lines, a `const` whose initializer ends in another expression
+// (`const x = undefined as unknown;` in TypeScript), and any binding that shadows
+// the global `undefined`, which a pattern cannot distinguish from it.
+or {
+  // A plain assignment to a binding that already exists: `cache = undefined;`.
+  `$statement` as $statement where {
+    $statement <: r"^\s*[A-Za-z_$][A-Za-z0-9_$]*\s*=\s*undefined\s*;$",
+    register_diagnostic(span = $statement, message = "Assigning `undefined` states what a missing initializer already means, and a reader cannot tell it apart from a value that was never set. Omit the initializer, or assign the value the binding is meant to hold.", severity = "info")
+  },
+  // A `const` declaration whose last declarator initialises to `undefined`, which is
+  // the only declaration form the built-in leaves alone: a `const` cannot drop the
+  // initializer, so the redundancy argument does not apply and the convention does.
+  //
+  // The greedy wildcard cannot be used as-is: `const enabled = a !== undefined;`
+  // matches it, because `[^\n]*` eats `const enabled = a !==` and the `=` of the
+  // comparison operator satisfies the assignment. Requiring an identifier character
+  // immediately before the `=` (with the lazy wildcard stepping back to it) is what
+  // keeps `==`, `===`, `!==`, `<=` and `>=` out of reach.
+  `$statement` as $statement where {
+    $statement <: r"^\s*const[^\n]*?[A-Za-z0-9_$)\]\"']\s*=\s*undefined\s*;$",
+    register_diagnostic(span = $statement, message = "Assigning `undefined` states what a missing initializer already means, and a reader cannot tell it apart from a value that was never set. Omit the initializer, or assign the value the binding is meant to hold.", severity = "info")
+  },
+  // A logical assignment whose right-hand side is `undefined`: `x ||= undefined;` and
+  // its `&&=` and `??=` siblings. None of the built-ins reports this form.
+  `$statement` as $statement where {
+    $statement <: r"^\s*[A-Za-z_$][A-Za-z0-9_$]*\s*(?:\|\||&&|\?\?)=\s*undefined\s*;$",
+    register_diagnostic(span = $statement, message = "Assigning `undefined` states what a missing initializer already means, and a reader cannot tell it apart from a value that was never set. Omit the initializer, or assign the value the binding is meant to hold.", severity = "info")
+  }
+}
