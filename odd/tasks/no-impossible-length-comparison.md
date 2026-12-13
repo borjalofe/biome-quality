@@ -156,3 +156,9 @@ corpus rows to hold; the three classes S8 named were probed on a 32-line hand-wr
 L10. Acceptance on the final tree: `npm test` 70 passed and 0 failed, the rule suite 4 of 4, `test/manifest.test.js` 2 of
 2, `npm run lint:fixture` 24 files and 0 failures, `biome inspect plugins` listing 11 rules plus the new one as
 `noImpossibleLengthComparison (listed directly)`.
+
+L11. PR #54 opened with `Closes #16`, base `main`, and both `node 22` checks green (`9s` and `17s`,
+`https://github.com/borjalofe/biome-quality/actions/runs/49177810705/job/151283293306` and
+`https://github.com/borjalofe/biome-quality/actions/runs/49177824443/job/151283337603`). A fourth commit records this
+closing state; the three work-unit commits above hold the behavior, its tests and its documentation. Merge is the
+maintainer's decision, so this task closes on the green checks and the merge stays pending.
