@@ -1,0 +1,92 @@
+language js
+
+// `noImpossibleLengthComparison` reports a comparison against `.length` or
+// `.size` whose numeric literal makes the result constant, because neither is
+// ever negative.
+//
+// The five pairs the issue scopes in, each of them always false or always
+// true, so one branch of the guard around them is unreachable:
+//
+//   `length < 0`, `length <= -1`, `length === -1`  always false
+//   `length >= 0`, `length > -1`                   always true
+//
+// The literal is not tied to one operator: `-1 < size` is as constant as
+// `size > -1`, so each side needs its own snippet. Ten branches, five for a
+// member on the left and five for a member on the right, because the pair that
+// makes a comparison constant depends on the operator and on which side the
+// literal sits. `0 < length` and `length > 0` read the same boundary in the
+// other direction and are meaningful, and no branch matches them.
+//
+// Both operands are constrained by a full-match regex over their own text. The
+// member regex requires the text to end in `.length` or `.size`, so a call
+// (`items().length`), a chain ending elsewhere (`items.length - 1`) or a bare
+// identifier (`index >= 0`) never reports. The literal regex is exact, so a
+// variable, a constant reference or an arithmetic expression on the other side
+// never reports either. The rule knows no types: a string receiver, an array
+// and a custom object with its own getter are all read as a member access.
+//
+// `register_diagnostic` takes a literal message, so the text names the defect
+// in general terms and cannot repeat the comparison it was found on.
+
+or {
+  // `length < 0`: a length or size is never negative, so the branch is dead.
+  `$left < $right` as $cmp where {
+    $left <: r"^.*\.(?:length|size)$",
+    $right <: r"^0$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `-1 < length`: the same boundary read from the literal's side.
+  `$left < $right` as $cmp where {
+    $left <: r"^-1$",
+    $right <: r"^.*\.(?:length|size)$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `length <= -1`: no length is at most -1.
+  `$left <= $right` as $cmp where {
+    $left <: r"^.*\.(?:length|size)$",
+    $right <: r"^-1$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `0 <= length`: every length is at least zero, so the branch always runs.
+  `$left <= $right` as $cmp where {
+    $left <: r"^0$",
+    $right <: r"^.*\.(?:length|size)$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `length === -1`: a length is never -1.
+  `$left === $right` as $cmp where {
+    $left <: r"^.*\.(?:length|size)$",
+    $right <: r"^-1$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `-1 === length`: equality reads the same from either side.
+  `$left === $right` as $cmp where {
+    $left <: r"^-1$",
+    $right <: r"^.*\.(?:length|size)$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `length >= 0`: always true.
+  `$left >= $right` as $cmp where {
+    $left <: r"^.*\.(?:length|size)$",
+    $right <: r"^0$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `-1 >= length`: no length is at most -1.
+  `$left >= $right` as $cmp where {
+    $left <: r"^-1$",
+    $right <: r"^.*\.(?:length|size)$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `length > -1`: every length is greater than -1, so the branch always runs.
+  `$left > $right` as $cmp where {
+    $left <: r"^.*\.(?:length|size)$",
+    $right <: r"^-1$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  },
+  // `0 > length`: the same dead branch read from the literal's side.
+  `$left > $right` as $cmp where {
+    $left <: r"^0$",
+    $right <: r"^.*\.(?:length|size)$",
+    register_diagnostic(span = $cmp, message = "This comparison against a length or size can never change its result: neither is ever negative, so one branch is unreachable and the condition carries no information. Test the value that can differ, such as `.length > 0` or `.length === 0`.", severity = "warn")
+  }
+}
