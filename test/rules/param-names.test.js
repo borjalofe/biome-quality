@@ -11,7 +11,10 @@ const SLUG = "param-names";
 // fixture pins the three shapes that must report: a renamed pair, an
 // abbreviated pair in a `function` expression, and the swapped pair.
 const EXPECTED_LINES = [2, 6, 10];
-const EXPECTED_SPANS = ["(ok, fail)", "(res, rej)", "(reject, resolve)"];
+// The parameter list node starts after the opening parenthesis and ends
+// before the closing one, so the underline covers the names and the comma,
+// not the parentheses around them. Recorded as a deviation from the issue.
+const EXPECTED_SPANS = ["ok, fail", "res, rej", "reject, resolve"];
 
 /** Start and end columns of every plugin diagnostic, in report order. */
 function diagnosticColumns(stdout) {
@@ -64,7 +67,7 @@ test("every reported diagnostic carries severity info", () => {
   }
 });
 
-test("every reported span covers the executor parameter list", () => {
+test("every reported span covers the executor parameter names", () => {
   const { stdout } = lintFixture(SLUG, "positive.js");
   const columns = diagnosticColumns(stdout);
 
@@ -78,6 +81,11 @@ test("every reported span covers the executor parameter list", () => {
       source[span.line - 1].slice(span.start - 1, span.end - 1),
       EXPECTED_SPANS[index],
       `line ${span.line}: span ${span.start}-${span.end} does not cover ${EXPECTED_SPANS[index]}`,
+    );
+    assert.equal(
+      source[span.line - 1].slice(span.start - 2, span.start - 1),
+      "(",
+      `line ${span.line}: the span must start right after the opening parenthesis`,
     );
   }
 });

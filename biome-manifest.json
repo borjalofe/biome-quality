@@ -28,6 +28,9 @@
       },
       {
         "noCodeAfterDone": "./rules/no-code-after-done.grit"
+      },
+      {
+        "paramNames": "./rules/param-names.grit"
       }
     ]
   }
