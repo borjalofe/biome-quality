@@ -169,3 +169,24 @@ The four exit codes, from `biome lint` with the package `biome.json` in effect:
 | `biome lint .../positive.js` | 0 | 5 |
 | `biome lint --error-on-warnings .../negative.js` | 0 | 0 |
 | `biome lint .../negative.js` | 0 | 0 |
+
+## Shape tightening after the corpus measurement
+
+The first shape read the parameter list from its text alone. Two shapes that are not parameter lists satisfied that
+reading, and both were measured on the corpus before the rule was closed.
+
+1. A call whose first argument holds an `=` inside a string, `fetch("/x?page=1", { a: 1 })`, matched: the argument
+   list starts with `(`, and the `=` inside the string stood in for the assignment separator. The final rule matches a
+   string literal whole, in all three quote forms, so the `=` inside it is consumed before the separator is reached.
+   `\x22`, `\x27` and `\x60` are used instead of quote characters because an unescaped quote closes the GritQL string
+   and the plugin stops compiling.
+2. A parenthesized assignment expression, `(this.cache = {})`, `b || (b = [])`, matched: it starts with `(`, holds a
+   top-level `=` and ends with a literal. The final rule allows a dot only as part of a rest element, `...rest`, so a
+   member assignment cannot pass while `({ label = "x", ...rest } = {})` still does.
+
+Measured effect, in hits over the 1,822 files and 376,380 lines of the corpus: 416 before the first tightening, 378
+after it, 263 after both. The declared five repositories went from 14 hits to 10, and every remaining hit there is a
+real parameter default.
+
+Spans and counts on the probe shapes are unchanged by both tightenings: `positive.js` 5 hits at 2:37, 8:33, 15:17,
+21:37 and 26:49, `negative.js` 0, the edge fixture 6, the extra shapes 4, the arrow-callback probe 1.

@@ -42,19 +42,32 @@ language js
 //
 // `register_diagnostic` takes a literal message, so the text names the defect
 // in general terms and cannot repeat the parameter it was found on.
+//
+// String literals are matched whole and never opened, so an `=` inside one
+// cannot stand in for the assignment: a call whose first argument holds one,
+// `fetch("/x?page=1", { a: 1 })`, is a call argument, and the quoted text
+// consumes its own `=` before the separator is reached. All three quote forms
+// take the same shape, `\x22` for a double quote, `\x27` for a single one and
+// `\x60` for a backtick, because only the escape keeps the pattern readable in
+// a GritQL string.
+//
+// A dot is allowed only as part of a rest element, `...rest`. A parameter name
+// never holds one, while a parenthesized assignment does, `(this.cache = {})`,
+// so the restriction keeps an assignment expression from reading as a
+// parameter list; the destructuring rest form still matches.
 
 or {
   // An empty object or array literal default, including the fallback of a
   // destructured pattern.
   `$params` where {
-    $params <: r"^\((?:[^()=]|=[^=>])*=[^=<>()]*\)$",
+    $params <: r"^\((?:[^()=\x22\x27\x60.]|\x22[^\x22]*\x22|\x27[^\x27]*\x27|\x60[^\x60]*\x60|\x2e\x2e\x2e|=[^=>])*=[^=<>()]*\)$",
     $params <: contains $literal,
     $literal <: or { r"^\{\}$", r"^\[\]$" },
     register_diagnostic(span = $literal, message = "This parameter default is an object or array literal, so it is created again on every call: a write into it is discarded when the call returns, and a caller who passes a value replaces the whole default instead of overriding one key. Move the defaults to a module-level constant and merge the argument into it, or keep the default out of the signature.", severity = "warn")
   },
   // An object literal default with entries, `options = { retries: 1 }`.
   `$params` where {
-    $params <: r"^\((?:[^(){}=]|=[^=>])*=[^=<>{}()]*\{[\s\S]*\)$",
+    $params <: r"^\((?:[^(){}=\x22\x27\x60.]|\x22[^\x22]*\x22|\x27[^\x27]*\x27|\x60[^\x60]*\x60|\x2e\x2e\x2e|=[^=>])*=[^=<>{}()]*\{[\s\S]*\)$",
     $params <: contains $literal,
     $literal <: r"^\{[\s\S]*\}$",
     register_diagnostic(span = $literal, message = "This parameter default is an object or array literal, so it is created again on every call: a write into it is discarded when the call returns, and a caller who passes a value replaces the whole default instead of overriding one key. Move the defaults to a module-level constant and merge the argument into it, or keep the default out of the signature.", severity = "warn")
