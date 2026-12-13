@@ -139,8 +139,6 @@ a write into it is lost and the object in the signature reads like persisted sta
 - A destructured parameter with a non-empty fallback, `function f({ a } = { a: 1 })`, is not reported: the text before
   the assignment holds the pattern's braces, so the rule cannot tell the fallback literal from the pattern.
 - A parameter list that holds two literal defaults, `pair(a = {}, b = [])`, reports once, on the first literal only.
-- A literal default placed after a string default in the same list, `function f(a = "x", b = {})`, which the second
-  assignment's text already rules out.
 
 The measured corpus, the hand-classified hits and the final severity decision are in
 `evidence/no-object-as-default-parameter/fp-corpus.md`.
