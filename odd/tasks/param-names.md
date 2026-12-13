@@ -157,10 +157,10 @@ the head commit of the branch when the record is written. Branch `issue/13-param
 
 | ID | Specs | Route | Evidence |
 | --- | --- | --- | --- |
-| T1 | S4, S5, S6 unit 1, S10 probe | inline: probe matrix, built-in profile, fixtures, failing test | pending |
-| T2 | S2, S3, S6 unit 2, S7 | inline: rule + manifest entry, focused test green | pending |
-| T3 | S8, S11, S10 fp | inline: docs page, README row, corpus and budget | pending |
-| T4 | S7, S8, S10 | inline: full acceptance run, PR with `Closes #13` | pending |
+| T1 | S4, S5, S6 unit 1, S10 probe | inline: probe matrix, built-in profile, fixtures, failing test | done in `0c6166a` (RED, 5 fail) |
+| T2 | S2, S3, S6 unit 2, S7 | inline: rule + manifest entry, focused test green | done in `d02363d` (5 pass, 0 fail) |
+| T3 | S8, S11, S10 fp | inline: docs page, README row, corpus and budget | done in `f9d00f2` (62 pass, gate 20/0) |
+| T4 | S7, S8, S10 | inline: full acceptance run, PR with `Closes #13` | acceptance run green in `f9d00f2`; PR next |
 
 The commit plan is the issue's, three units. A fourth commit opens only if the corpus finds a defect in the shipped
 rule, and it carries the fix plus the corpus case that found it.
@@ -168,3 +168,29 @@ rule, and it carries the fix plus the corpus case that found it.
 ## Log
 
 L1. "continúa con #13" - the human's instruction after #12 merged as `1c8f528`.
+
+L2. Probe matrix closed before the rule existed, sixteen measured shapes, recorded in `evidence/param-names/probe.md`.
+Two findings decide the rule's shape: the parameter list node and the individual parameters cannot be captured by one
+pattern, so each branch binds the two parameters for the decision and reaches back through `within` for the span; and a
+`new Promise<void>(...)` type argument breaks the plain call anchor, so the rule carries two anchors. A regex constraint
+over the parameter list never matches, and a `\??` inside a constraint fails the plugin load.
+
+L3. Span deviation. S2 says the reported span is the executor's parameter list; the parameter list node starts after the
+opening parenthesis and ends before the closing one, so the underline covers `ok, fail` and not `(ok, fail)`. Measured
+columns on the fixture: line 2, 28 to 36, with the `(` at column 27. No shape in this dialect widens it. The test asserts
+the exact slice and the parenthesis before it, so the deviation is pinned rather than tolerated.
+
+L4. Evidence paths follow the repository convention of one directory per rule (`evidence/param-names/probe.md`,
+`profile.txt`, `fp-corpus.md`) instead of the flat files S10 and S8 name (`evidence/param-names-probe.txt`,
+`evidence/param-names-profile.txt`, `evidence/param-names-fp.md`). Same content, same eight rules already shipping.
+
+L5. Commit slice boundary. The three commits hold 947 authored changed lines, past the ~400-line slice: the fixtures, the
+probe matrix and the profile are the first, the rule and the manifest entry the second, and the docs page with the corpus
+budget the third. The second commit leaves one suite test red on purpose, `test/manifest.test.js` asserting that every
+manifest entry has a docs page; the issue's own commit plan puts the page in unit three, and the third commit makes the
+suite green at 62 pass, 0 fail.
+
+L6. Corpus. Declared five: 0 hits over 272 files and 59,913 lines. Supplementary eleven: 7 hits, all in ractive, max 4 in
+one file and 0.09 per 1,000 lines, every one of them the expected convention class. The package's own source reports 3
+hits, all three in this rule's positive fixture. DOMPurify's generated bundle adds 4 hits from a vendored regenerator
+helper in `dist/`, outside the counted scope and recorded as such.

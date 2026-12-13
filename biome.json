@@ -9,7 +9,8 @@
     "biome-quality/noWebpackLoaderSyntax",
     "biome-quality/noEmptyNamedBlocks",
     "biome-quality/noUndefinedAssignment",
-    "biome-quality/noCodeAfterDone"
+    "biome-quality/noCodeAfterDone",
+    "biome-quality/paramNames"
   ],
   "formatter": {
     "enabled": true,

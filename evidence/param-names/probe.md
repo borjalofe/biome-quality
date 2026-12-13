@@ -30,7 +30,7 @@ So the call anchor needs two spellings: with and without a type argument.
 
 | Shape | Files | Hits | Span / notes |
 | --- | --- | --- | --- |
-| `` `($params) => $body` `` | p1, p2, p4 | 9 | span is `(ok, fail)`, `(resolve)`, `(resolve, reject, extra)`, `(...args)`, `({ ok, fail })`, `async (resolve, reject)`: binds any arity, so arity is not implied |
+| `` `($params) => $body` `` | p1, p2, p4 | 9 | span is the name list without its parentheses, `ok, fail`, `resolve`, `resolve, reject, extra`, `...args`, `{ ok, fail }`, `resolve, reject`: binds any arity, so arity is not implied |
 | `` `($a, $b) => $body` `` | p1, p2, p4 | 5 | binds the two parameters as their own nodes (`ok`, `fail`), and matches nothing for three parameters, rest or destructured |
 | `` `function ($params) { $body }` `` | p1 | 1 | the anonymous function expression only |
 | `` `function $name($params) { $body }` `` | p1, p2 | 3 | anonymous and named function expressions; `$name` binds empty on the anonymous one |
@@ -79,16 +79,24 @@ the snippet node does.
 
 | Case | File | Span |
 | --- | --- | --- |
-| `new Promise((ok, fail) => ...)` | p1.js:2 | `(ok, fail)` |
-| `new Promise(function (res, rej) { ... })` | p1.js:6 | `(res, rej)` |
-| `new Promise((reject, resolve) => ...)` | p1.js:10 | `(reject, resolve)` |
-| `new Promise(function executor(ok, fail) { ... })` | p2.js:7 | `(ok, fail)` |
-| `new Promise((onDone, onFail) => ...)` | p4.js:14 | `(onDone, onFail)` |
-| `new Promise((ok, fail) => ok(1))` | p9.js:1 | `(ok, fail)` |
-| `new Promise(async (ok, fail) => ...)` | p9.js:3 | `(ok, fail)` |
-| `new Promise((ok, fail): void => ...)` | p5.ts:13 | `(ok, fail)` |
+| `new Promise((ok, fail) => ...)` | p1.js:2 | `ok, fail` |
+| `new Promise(function (res, rej) { ... })` | p1.js:6 | `res, rej` |
+| `new Promise((reject, resolve) => ...)` | p1.js:10 | `reject, resolve` |
+| `new Promise(function executor(ok, fail) { ... })` | p2.js:7 | `ok, fail` |
+| `new Promise((onDone, onFail) => ...)` | p4.js:14 | `onDone, onFail` |
+| `new Promise((ok, fail) => ok(1))` | p9.js:1 | `ok, fail` |
+| `new Promise(async (ok, fail) => ...)` | p9.js:3 | `ok, fail` |
+| `new Promise((ok, fail): void => ...)` | p5.ts:13 | `ok, fail` |
 | `new Promise((ok: (v: number) => void, fail: (r?: unknown) => void) => ...)` | p5.ts:7 | the whole typed list |
-| `new Promise((resolveLater, rejectNow) => ...)` | p7.js:13 | `(resolveLater, rejectNow)` |
+| `new Promise((resolveLater, rejectNow) => ...)` | p7.js:13 | `resolveLater, rejectNow` |
+
+## Where the span lands
+
+The parameter list node starts after the opening parenthesis and ends before the closing one, so the underline covers
+the names and the comma between them and not the parentheses: `ok, fail` spans columns 28 to 36 on
+`const first = new Promise((ok, fail) => {`, whose `(` sits at column 27. No shape in this dialect widens it to include
+the parentheses, and the rule ships with the narrower span; the issue's "span is the executor parameter list" holds for
+the names the message talks about.
 
 ## Loaded shape
 
