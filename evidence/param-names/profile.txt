@@ -1,0 +1,197 @@
+positive.js:2:7 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This variable first is unused.
+  
+    1 │ // test/fixtures/param-names/positive.js
+  > 2 │ const first = new Promise((ok, fail) => {
+      │       ^^^^^
+    3 │   load((error, data) => (error ? fail(error) : ok(data)));
+    4 │ });
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend first with an underscore.
+  
+     1  1 │   // test/fixtures/param-names/positive.js
+     2    │ - const·first·=·new·Promise((ok,·fail)·=>·{
+        2 │ + const·_first·=·new·Promise((ok,·fail)·=>·{
+     3  3 │     load((error, data) => (error ? fail(error) : ok(data)));
+     4  4 │   });
+  
+
+positive.js:6:7 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This variable second is unused.
+  
+    4 │ });
+    5 │ 
+  > 6 │ const second = new Promise(function (res, rej) {
+      │       ^^^^^^
+    7 │   res(1);
+    8 │ });
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend second with an underscore.
+  
+     4  4 │   });
+     5  5 │   
+     6    │ - const·second·=·new·Promise(function·(res,·rej)·{
+        6 │ + const·_second·=·new·Promise(function·(res,·rej)·{
+     7  7 │     res(1);
+     8  8 │   });
+  
+
+positive.js:6:28 lint/complexity/useArrowFunction  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This function expression can be turned into an arrow function.
+  
+     4 │ });
+     5 │ 
+   > 6 │ const second = new Promise(function (res, rej) {
+       │                            ^^^^^^^^^^^^^^^^^^^^^
+   > 7 │   res(1);
+   > 8 │ });
+       │ ^
+     9 │ 
+    10 │ const third = new Promise((reject, resolve) => {
+  
+  i Function expressions that don't use this can be turned into arrow functions.
+  
+  i Safe fix: Use an arrow function instead.
+  
+     4  4 │   });
+     5  5 │   
+     6    │ - const·second·=·new·Promise(function·(res,·rej)·{
+        6 │ + const·second·=·new·Promise((res,·rej)·=>·{
+     7  7 │     res(1);
+     8  8 │   });
+  
+
+positive.js:6:43 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter rej is unused.
+  
+    4 │ });
+    5 │ 
+  > 6 │ const second = new Promise(function (res, rej) {
+      │                                           ^^^
+    7 │   res(1);
+    8 │ });
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend rej with an underscore.
+  
+     4  4 │   });
+     5  5 │   
+     6    │ - const·second·=·new·Promise(function·(res,·rej)·{
+        6 │ + const·second·=·new·Promise(function·(res,·_rej)·{
+     7  7 │     res(1);
+     8  8 │   });
+  
+
+positive.js:10:7 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This variable third is unused.
+  
+     8 │ });
+     9 │ 
+  > 10 │ const third = new Promise((reject, resolve) => {
+       │       ^^^^^
+    11 │   resolve(1);
+    12 │ });
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend third with an underscore.
+  
+     8  8 │   });
+     9  9 │   
+    10    │ - const·third·=·new·Promise((reject,·resolve)·=>·{
+       10 │ + const·_third·=·new·Promise((reject,·resolve)·=>·{
+    11 11 │     resolve(1);
+    12 12 │   });
+  
+
+positive.js:10:28 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter reject is unused.
+  
+     8 │ });
+     9 │ 
+  > 10 │ const third = new Promise((reject, resolve) => {
+       │                            ^^^^^^
+    11 │   resolve(1);
+    12 │ });
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend reject with an underscore.
+  
+     8  8 │   });
+     9  9 │   
+    10    │ - const·third·=·new·Promise((reject,·resolve)·=>·{
+       10 │ + const·third·=·new·Promise((_reject,·resolve)·=>·{
+    11 11 │     resolve(1);
+    12 12 │   });
+  
+
+Checked 1 file in 60ms. No fixes applied.
+Found 6 warnings.
+Rule execution time (does not include any preprocessing)
+  total       avg         min         max         count rule      
+   180.452µs    16.404µs   391.000ns   138.642µs     11  correctness/noUnusedVariables
+   171.274µs    34.254µs     2.805µs   159.532µs      5  correctness/noUnreachable
+   170.273µs    15.479µs   741.000ns   160.323µs     11  suspicious/noGlobalIsFinite
+    93.157µs    93.157µs    93.157µs    93.157µs      1  suspicious/useAdjacentOverloadSignatures
+    89.319µs    89.319µs    89.319µs    89.319µs      1  suspicious/noIrregularWhitespace
+    84.430µs    21.107µs     5.520µs    66.306µs      4  suspicious/noDuplicateParameters
+    75.453µs    37.726µs     4.228µs    71.225µs      2  correctness/noPrecisionLoss
+    69.421µs     6.311µs     1.062µs    21.801µs     11  suspicious/noRedeclare
+    63.892µs    21.297µs     3.407µs    55.806µs      3  suspicious/noAsyncPromiseExecutor
+    63.369µs     7.921µs     1.763µs    45.847µs      8  correctness/noInvalidBuiltinInstantiation
+    59.634µs    11.926µs     1.753µs    48.081µs      5  a11y/noPositiveTabindex
+    58.380µs     7.297µs     1.292µs    45.857µs      8  complexity/useDateNow
+    54.673µs    10.934µs     6.522µs    21.261µs      5  suspicious/noFallthroughSwitchClause
+    50.887µs    10.177µs     1.092µs    45.356µs      5  style/useNodejsImportProtocol
+    49.154µs    16.384µs     2.084µs    44.164µs      3  complexity/noUselessUndefinedInitialization
+    46.688µs     9.337µs   491.000ns    44.594µs      5  correctness/noUnsafeOptionalChaining
+    37.781µs     3.434µs     1.423µs     8.657µs     11  correctness/noInvalidUseBeforeDeclaration
+    35.038µs     3.185µs     1.453µs     6.934µs     11  correctness/noUnusedFunctionParameters
+    32.321µs    32.321µs    32.321µs    32.321µs      1  suspicious/noTsIgnore
+    27.591µs     3.448µs     1.933µs     8.015µs      8  complexity/useRegexLiterals
+    25.990µs     2.362µs     1.303µs     7.915µs     11  suspicious/noShadowRestrictedNames
+    22.262µs    11.131µs     1.142µs    21.120µs      2  complexity/useArrowFunction
+    17.333µs     2.166µs     1.643µs     3.948µs      8  correctness/noGlobalObjectCalls
+    12.564µs     1.570µs     1.202µs     3.346µs      8  style/useArrayLiterals
+    12.172µs     1.106µs   801.000ns     2.364µs     11  security/noGlobalEval
+    12.063µs     2.412µs     1.192µs     3.757µs      5  complexity/useFlatMap
+    11.540µs     1.049µs   762.000ns     1.904µs     11  suspicious/noGlobalIsNan
+    10.240µs   930.000ns   411.000ns     2.124µs     11  complexity/noArguments
+     9.437µs     1.887µs   992.000ns     5.189µs      5  suspicious/noThenProperty
+     8.285µs     1.657µs     1.232µs     2.515µs      5  correctness/noVoidElementsWithChildren
+     8.216µs     2.738µs     2.375µs     3.006µs      3  complexity/noUselessThisAlias
+     8.197µs     1.639µs     1.123µs     3.056µs      5  correctness/useParseIntRadix
+     7.946µs     1.589µs     1.082µs     2.335µs      5  a11y/useButtonType
+     7.755µs     1.551µs   431.000ns     3.717µs      5  suspicious/useIterableCallbackReturn
+     7.614µs     1.522µs     1.092µs     2.064µs      5  security/noScriptUrl
+     7.574µs     1.514µs   852.000ns     2.905µs      5  complexity/useNumericLiterals
+     7.153µs     1.430µs   721.000ns     2.655µs      5  correctness/noConstantMathMinMaxClamp
+     6.772µs     1.354µs   451.000ns     3.246µs      5  complexity/noExtraBooleanCast
+     5.330µs     5.330µs     5.330µs     5.330µs      1  correctness/noConstantCondition
+     5.310µs     1.062µs   672.000ns     1.823µs      5  complexity/noFlatMapIdentity
+     4.809µs     1.603µs   902.000ns     2.885µs      3  style/useConst
+     4.688µs   781.000ns   381.000ns     2.083µs      6  correctness/noTypeOnlyImportAttributes
+     4.679µs   935.000ns   651.000ns     1.423µs      5  style/useExponentiationOperator
+     4.338µs   867.000ns   661.000ns     1.373µs      5  suspicious/noPrototypeBuiltins
+     4.068µs   813.000ns   602.000ns     1.553µs      5  complexity/useIndexOf
+     3.306µs     1.102µs   631.000ns     1.763µs      3  correctness/noInnerDeclarations
+     3.215µs   535.000ns   310.000ns     1.493µs      6  complexity/noUselessLabel
+     2.756µs     1.378µs   642.000ns     2.114µs      2  suspicious/noApproximativeNumericConstant
+     2.755µs   551.000ns   330.000ns     1.403µs      5  correctness/noUnreachableSuper
+     2.655µs     2.655µs     2.655µs     2.655µs      1  complexity/useMathMinMax
+     2.186µs   437.000ns   321.000ns   892.000ns      5  suspicious/useGetterReturn
+     1.863µs   621.000ns   410.000ns     1.012µs      3  suspicious/noImplicitAnyLet
+     1.813µs     1.813µs     1.813µs     1.813µs      1  complexity/noUselessTernary
+

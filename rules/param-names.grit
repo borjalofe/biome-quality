@@ -1,0 +1,94 @@
+language js
+
+// The two callbacks `new Promise` hands to its executor are not
+// interchangeable: the first settles the promise, the second rejects it. A
+// renamed pair hides which is which, and the swapped pair makes every call
+// site read correctly while inverting the outcome.
+//
+// The dialect cannot capture the parameter list and the individual parameters
+// in one pattern, so each branch binds `$a` and `$b` for the decision and
+// reaches back through `within` for `$params`, which is what the diagnostic
+// spans. Two call anchors are needed: a `new Promise<void>(...)` type argument
+// breaks the plain shape (`evidence/param-names/probe.md`).
+or {
+  `new Promise($executor)` where {
+    $executor <: or {
+      `($a, $b) => $body` where {
+        $a <: within `($params) => $anybody`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      },
+      `($a, $b): $return => $body` where {
+        $a <: within `($params): $anybody => $anybody2`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      },
+      `function $name($a, $b) { $body }` where {
+        $a <: within `function $anyname($params) { $anybody }`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      }
+    }
+  },
+  `new Promise<$type>($executor)` where {
+    $executor <: or {
+      `($a, $b) => $body` where {
+        $a <: within `($params) => $anybody`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      },
+      `($a, $b): $return => $body` where {
+        $a <: within `($params): $anybody => $anybody2`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      },
+      `function $name($a, $b) { $body }` where {
+        $a <: within `function $anyname($params) { $anybody }`,
+        or {
+          not $a <: or { r"^resolve$", r"^resolve\s*:[\s\S]*$" },
+          not $b <: or { r"^reject$", r"^reject\s*:[\s\S]*$" }
+        },
+        register_diagnostic(
+          span=$params,
+          message="A Promise executor should name its parameters `resolve` and `reject`, in that order. The first callback settles the promise and the second rejects it, so other names hide which is which and swapped names invert both.",
+          severity="info"
+        )
+      }
+    }
+  }
+}
