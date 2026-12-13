@@ -10,7 +10,8 @@
     "biome-quality/noEmptyNamedBlocks",
     "biome-quality/noUndefinedAssignment",
     "biome-quality/noCodeAfterDone",
-    "biome-quality/paramNames"
+    "biome-quality/paramNames",
+    "biome-quality/noDuplicateLogicalOperands"
   ],
   "formatter": {
     "enabled": true,

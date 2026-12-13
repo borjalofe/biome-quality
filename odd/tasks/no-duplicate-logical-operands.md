@@ -197,10 +197,10 @@ pull request body carries `Closes #15` with the default branch as base.
 
 | ID | Spec | Route | Commit | Status |
 | --- | --- | --- | --- | --- |
-| T1 | S4, S5, S6, S7.1 | inline: fixtures byte-exact, fixture config, RED test, probe transcript | see Log | pending |
-| T2 | S2, S3, S7.2 | inline: rule plus manifest entry plus package `biome.json` | see Log | pending |
-| T3 | S11, S9 | inline: docs page, README row, corpus measurement | see Log | pending |
-| T4 | S8, S13 | inline: acceptance battery, commit, push, PR, issue comment | see Log | pending |
+| T1 | S4, S5, S6, S7.1 | inline: fixtures byte-exact, fixture config, RED test, probe transcript | `563ee08` | done |
+| T2 | S2, S3, S7.2, S11 page | inline: rule plus manifest entry plus package `biome.json` plus the rule page | see Log | pending |
+| T3 | S11 README row, S9 | inline: README row, corpus measurement | see Log | pending |
+| T4 | S8, S13 | inline: acceptance battery, push, PR, issue comment | see Log | pending |
 
 ## Log
 
@@ -210,3 +210,16 @@ L2 (evidence, T1 start): the issue's acceptance S8 states `# pass 58` with "54 a
 count is stale: `main` at `0d6a604` runs 62 tests, not 54, because v1.0.0 closed with ten rules whose suites exceed the
 number the issue author predicted. The requirement is "the suite that v1.0.0 ends at plus the assertions this file
 adds", so the number moves to 62 + the file's own count. Recorded on the issue as a comment, not by editing the body.
+
+L3 (deviation, T2): the issue puts the rule page in unit 3, but `test/manifest.test.js` asserts that every manifest entry
+names an existing documentation page, so unit 2 alone leaves `npm test` red. The page moved into unit 2 and the README
+row and the corpus stay in unit 3. Recorded on the issue as a comment.
+
+L4 (T1 evidence): RED observed before the rule existed: `node --test
+test/rules/no-duplicate-logical-operands.test.js` gave `# tests 4`, `# pass 0`, `# fail 4`, and the fixture config gave
+exit 1 with `Biome manifest does not export rule noDuplicateLogicalOperands.` The built-in probe found no report on the
+five spans under the recommended preset, and none under `complexity/useSimplifiedLogicExpression` enabled as an error.
+
+L5 (T2 evidence): the rule as written reports the seven scoped shapes and none of the eight excluded ones in a scratch
+probe, and the fixture pair lands 5 diagnostics on lines 3, 8, 16, 21 and 28. `npm test` at the unit boundary: 66 tests,
+66 pass, 0 fail. `npx biome inspect plugins` lists `noDuplicateLogicalOperands (listed directly)`.

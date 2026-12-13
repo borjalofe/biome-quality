@@ -1,0 +1,38 @@
+language js
+
+// `noDuplicateLogicalOperands` reports a `||` or `&&` expression whose two
+// operands are the same adjacent operand: an identifier, or a member access
+// built from identifiers, `this` and literal property names.
+//
+// The condition is dead on one side. When the left operand is falsy the right
+// side never runs; when it is truthy the right side repeats the value the left
+// side just produced. Any branch the author believed the second test
+// distinguished does not exist, and a getter or proxy trap on the repeated
+// access runs twice.
+//
+// One pattern per operator, with the same metavariable on both sides: the
+// dialect unifies a repeated metavariable, so `a || b` and `a || b || a` stay
+// silent while `a || a` reports. The pair inside a longer chain is an inner
+// expression of its own, so `cache.hit || cache.hit || load(key)` reports the
+// `cache.hit || cache.hit` node and the span covers the pair, not the chain.
+//
+// The operand constraint is a full-match regex over the operand's text. It is
+// what keeps the rule to the shapes the issue scopes in: a call expression
+// (`f() || f()`), a computed member (`o[key] || o[key]`), an optional chain
+// (`o?.a || o?.a`), a parenthesised operand (`(a) || (a)`) and a literal all
+// carry a character the regex does not admit, so none of them report. A
+// `??` chain is a different operator and is not matched at all.
+//
+// `register_diagnostic` takes a literal message, so the text names the defect
+// in general terms and cannot repeat the operand it was found on.
+
+or {
+  `$operand || $operand` as $pair where {
+    $operand <: r"^(?:[A-Za-z_$][A-Za-z0-9_$]*|this)(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*$",
+    register_diagnostic(span = $pair, message = "This logical operator repeats the same operand on both sides, so the second read cannot change the outcome: a falsy left side skips it, and a truthy left side already decided. Remove the duplicate, or test the condition that differs.", severity = "warn")
+  },
+  `$operand && $operand` as $pair where {
+    $operand <: r"^(?:[A-Za-z_$][A-Za-z0-9_$]*|this)(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*$",
+    register_diagnostic(span = $pair, message = "This logical operator repeats the same operand on both sides, so the second read cannot change the outcome: a falsy left side skips it, and a truthy left side already decided. Remove the duplicate, or test the condition that differs.", severity = "warn")
+  }
+}
