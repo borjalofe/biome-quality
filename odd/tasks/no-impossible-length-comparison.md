@@ -140,3 +140,19 @@ L7. Confirmed silent on the shapes S2 excludes: `items.length > 0`, `items.lengt
 `0 >= items.length`, `-1 > map.size`, `1 === items.length`, `items.length == -1`, `items.length < 0n` and the
 parenthesised operand `(items.length) < 0`. Reported beyond the fixture, as S10 allows: `"x".length < 0` (a string
 receiver is treated like any other) and `items?.length < 0` (an optional member still ends in `.length`).
+
+L8. Slice boundaries, recorded because the review-slice guidance is about 400 authored lines: work unit 1 is 413 lines
+(`7492202`, of which 286 are the new feature document and the probe evidence and 132 are fixtures and the test), and
+work unit 2 is 265 lines (`beb706e`, the rule plus its documentation page plus the two registration edits). Work unit 3
+carries the measurement and the README row. The three units stay separate commits because the issue's commit plan names
+them, and the first two carry the rule's behaviour and its tests together.
+
+L9. False-positive measurement (S8), on the corpus pinned in `evidence/corpus.md`: declared five repositories 127 files
+and 37,513 lines, 0 hits; sixteen supplementary repositories 1,695 files and 338,867 lines, 0 hits; this package at
+`beb706e` 54 files and 1,711 lines, 5 hits, all of them the positive fixture's own five lines. Both thresholds hold on
+real code (0 hits per file, 0.00 per 1,000 lines), so severity stays `warn`. The ten-row hand-classification table has no
+corpus rows to hold; the three classes S8 named were probed on a 32-line hand-written file and all three report.
+
+L10. Acceptance on the final tree: `npm test` 70 passed and 0 failed, the rule suite 4 of 4, `test/manifest.test.js` 2 of
+2, `npm run lint:fixture` 24 files and 0 failures, `biome inspect plugins` listing 11 rules plus the new one as
+`noImpossibleLengthComparison (listed directly)`.

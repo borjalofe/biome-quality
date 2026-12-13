@@ -53,6 +53,7 @@ npx biome inspect plugins
 | `noCodeAfterDone` | `sonarjs/no-code-after-done` | `warn` | A statement after a `done()` call inside a callback that declares `done`, which can never run. |
 | `paramNames` | `promise/param-names` | `info` | A `new Promise` executor whose first two parameters are not `resolve` and `reject`, in that order. |
 | `noDuplicateLogicalOperands` | `unicorn/no-duplicate-logical-operands` | `warn` | A logical expression whose adjacent operands are the same identifier or member access. |
+| `noImpossibleLengthComparison` | `unicorn/no-impossible-length-comparison` | `warn` | A comparison against `.length` or `.size` that is always true or always false. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`,
