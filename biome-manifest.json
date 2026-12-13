@@ -25,6 +25,9 @@
       },
       {
         "noUndefinedAssignment": "./rules/no-undefined-assignment.grit"
+      },
+      {
+        "noCodeAfterDone": "./rules/no-code-after-done.grit"
       }
     ]
   }

@@ -1,0 +1,51 @@
+language js
+
+// `noCodeAfterDone` reports the statement that follows a `done()` call inside a
+// callback that declares `done`, because the runner has already recorded the result
+// and torn the test down: whatever follows can never run, and a passing test then
+// gives false assurance instead of a failure.
+//
+// No built-in reports those statements. The measured forms are in
+// `evidence/no-code-after-done/measurement.md`.
+//
+// The dialect decides the shape, and `evidence/no-code-after-done/probe.md` holds the
+// matrix:
+//
+// - `after` matches every node that begins right after the anchor ends, not only the
+//   statement, so the tail-semicolon regex is what keeps one statement from yielding
+//   five diagnostics. The same regex is why a following statement that does not end
+//   in a semicolon (an `if`, a loop, a block) is a known false negative.
+// - A bare metavariable in argument position is a wildcard over the whole argument
+//   list, so the single `done($arg);` anchor covers `done()`, `done(undefined)` and
+//   `done(null, "extra")` alike; a second `done();` branch would report twice.
+// - The callback boundary needs two `within` clauses: the `function` form, and the
+//   arrow form spelled with a bare-parameter metavariable, which also covers the
+//   parenthesised and the `async` arrows. The `or` stops at the first match, so a
+//   callback that satisfies both clauses still reports once.
+//
+// Known false positives and negatives:
+//
+// - A method shorthand that declares `done` is out of reach: no spelling of
+//   `$name($params) { $body }` matches a method.
+// - The parameter check is `contains`, so a destructured `({ done })` or a defaulted
+//   `(done = noop)` parameter satisfies it. Both are rare in a callback position.
+// - `done` shadowed inside the callback body by a local binding, and a project helper
+//   that happens to be named `done`, still report: a pattern cannot resolve the
+//   reference.
+or {
+  // The callback is a function declaration or expression, `function (...) { ... }`.
+  `$after` as $after where {
+    $after <: after (`done($arg);` as $call),
+    $after <: r"[\s\S]*;\s*$",
+    $after <: within (`function $name($params) { $body }` where { $params <: contains `done` }),
+    register_diagnostic(span = $after, message = "The `done()` call above ends the test, so this statement never runs: the runner has already recorded the result and torn the callback down. Move it before the call.", severity = "warn")
+  },
+  // The callback is an arrow function. A bare `$params` also binds the parenthesised
+  // and the `async` arrow parameter lists.
+  `$after` as $after where {
+    $after <: after (`done($arg);` as $call),
+    $after <: r"[\s\S]*;\s*$",
+    $after <: within (`$params => { $body }` where { $params <: contains `done` }),
+    register_diagnostic(span = $after, message = "The `done()` call above ends the test, so this statement never runs: the runner has already recorded the result and torn the callback down. Move it before the call.", severity = "warn")
+  }
+}

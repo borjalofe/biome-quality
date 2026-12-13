@@ -8,7 +8,8 @@
     "biome-quality/noAbsoluteImportPath",
     "biome-quality/noWebpackLoaderSyntax",
     "biome-quality/noEmptyNamedBlocks",
-    "biome-quality/noUndefinedAssignment"
+    "biome-quality/noUndefinedAssignment",
+    "biome-quality/noCodeAfterDone"
   ],
   "formatter": {
     "enabled": true,
