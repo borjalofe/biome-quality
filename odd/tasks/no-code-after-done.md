@@ -137,14 +137,45 @@ and the sequence form measured separately, plus the variant that matches nothing
 
 | ID | Spec | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S5, S6, S7 unit 1, S11 probe | inline: probe matrix, fixtures, failing test, probe evidence | pending |
-| T2 | S2, S3, S4, S7 unit 2, S8 | inline: rule + manifest entry, focused test green | pending |
-| T3 | S9, S11 fp | inline: docs page, README row, corpus and budget | pending |
+| T1 | S5, S6, S7 unit 1, S11 probe | inline: probe matrix, fixtures, failing test, probe evidence | `c0c9443`, 374 lines |
+| T2 | S2, S3, S4, S7 unit 2, S8 | inline: rule + manifest entry + docs page + measurement, focused test green | `92b286a`, 264 lines |
+| T3 | S9, S11 fp | inline: README row, corpus and budget | pending |
 | T4 | S8, S11 | inline: full acceptance run, PR with Closes #12 | pending |
 
-Slice boundary: the three commits of S7 plus a fourth only if the corpus finds a defect worth its own commit.
+Slice boundary: the issue prescribes three commits, and the acceptance run is a fourth step without a commit. The
+cumulative slice passed 400 authored lines at `92b286a`, so the boundary is recorded here and the pull request carries
+the whole issue as one delivery, as its commit plan asks.
 
 ## Log
 
 L1. "#48 está mergeada, continúa con #12" - the pull request for issue #11 merged as `bd368c6`, so #12 starts from that
 commit on a new branch, as one issue = one branch = one pull request.
+
+L2. Probe result, recorded before any rule file existed: the sequence form is not expressible in this dialect (`until`
+matched nothing, and a statement sequence written with or without braces matched nothing), but the adjacency form
+reproduces every row of the Cases table, so no row moved to `## Out of scope`. The probe is in
+`evidence/no-code-after-done/probe.md`.
+
+L3. Deviations taken while implementing, each posted to the issue at close:
+1. Evidence lives in `evidence/no-code-after-done/` as `probe.md`, `measurement.md` and `fp-corpus.md`, following the
+   per-rule directory the previous issue introduced, instead of the flat `evidence/no-code-after-done-probe.txt` and
+   `evidence/no-code-after-done-fp.md` of S11.
+2. The documentation page commits with the rule rather than with the third unit, because `test/manifest.test.js`
+   requires every manifest entry to name an existing page.
+3. The message names the call, not its line: `register_diagnostic` takes a literal message, so a line number cannot be
+   interpolated. Reproduced in the probe.
+4. The acceptance run asserts the reporter's own words: the JSON reporter prints `warning` for a plugin `warn`, and it
+   has no `location.span` field, so the test asserts `severity` and `location.start.line`.
+5. The false-positive budget produced one natural hit, a true positive in `jasmine-node`, so the ten hand-classified
+   hits pair the four natural candidates with ten constructed shapes that imitate the declared class, all measured.
+6. The rule needed no fix after the corpus, which is the outcome the previous issue did not have.
+
+L4. Built-in measurement, per ADR 0002: the default preset reports nothing on the two target statements, and with every
+group enabled the only same-line hits are `noUndeclaredVariables` on the fixture's undeclared test globals,
+`noMagicNumbers` on a literal inside line 12 and `noDoneCallback` on the callback parameter itself. Recorded in
+`evidence/no-code-after-done/measurement.md`.
+
+L5. Corpus: 1 hit over 1,720 files and 366,286 lines, and it is a true positive. The finding worth the record is that
+947 `done(...);` statement lines exist in those clones and only 4 are followed by anything; three of those four are the
+`done`-named local binding the parameter check filters, which makes that check load-bearing rather than defensive.
+Recorded in `evidence/no-code-after-done/fp-corpus.md`.
