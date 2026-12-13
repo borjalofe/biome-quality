@@ -37,6 +37,9 @@
       },
       {
         "noImpossibleLengthComparison": "./rules/no-impossible-length-comparison.grit"
+      },
+      {
+        "noObjectAsDefaultParameter": "./rules/no-object-as-default-parameter.grit"
       }
     ]
   }

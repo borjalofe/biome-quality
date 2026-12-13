@@ -124,3 +124,48 @@ not ok 4 - every reported diagnostic carries severity warn
 
 The four acceptance exit codes, the `biome inspect plugins` line and the `--error-on-warnings` spans are measured once
 the rule exists; they are appended to this file in the GREEN unit and repeated in the acceptance battery.
+
+## GREEN run
+
+The rule now exists at `rules/no-object-as-default-parameter.grit`, with the manifest entry
+`{"noObjectAsDefaultParameter": "./rules/no-object-as-default-parameter.grit"}` and the matching
+`biome-quality/noObjectAsDefaultParameter` plugin line in the package `biome.json`.
+
+```
+$ node --test test/rules/no-object-as-default-parameter.test.js
+ok 1 - the positive fixture reports exactly 5 diagnostics
+ok 2 - the 5 diagnostics land on lines 2, 8, 15, 21 and 26
+ok 3 - the negative fixture reports 0 diagnostics
+ok 4 - every reported diagnostic carries severity warn
+# tests 4
+# pass 4
+# fail 0
+
+$ npm test
+# tests 74
+# pass 74
+# fail 0
+
+$ npm run lint:fixture
+fixture gate: 26 files checked, 0 failures
+
+$ node node_modules/@biomejs/biome/bin/biome inspect plugins
+  - noObjectAsDefaultParameter (listed directly)
+```
+
+## Acceptance runs (JSON reporter for spans, human reporter for exit codes)
+
+```
+$ node node_modules/@biomejs/biome/bin/biome lint --reporter=json test/fixtures/no-object-as-default-parameter/positive.js
+exit 0, 5 diagnostics, all severity "warning", category "plugin":
+  2:37-39   8:33-35   15:17-19   21:37-39   26:49-51
+```
+
+The four exit codes, from `biome lint` with the package `biome.json` in effect:
+
+| Command | Exit | Diagnostics |
+| --- | --- | --- |
+| `biome lint --error-on-warnings .../positive.js` | 1 | 5, `Found 5 warnings.` |
+| `biome lint .../positive.js` | 0 | 5 |
+| `biome lint --error-on-warnings .../negative.js` | 0 | 0 |
+| `biome lint .../negative.js` | 0 | 0 |
