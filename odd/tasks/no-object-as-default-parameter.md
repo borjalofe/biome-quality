@@ -161,7 +161,7 @@ L9. Deviations to record on issue #17, none of which changes a requirement:
   false negative, documented in the rule page.
 - S8's README row carries one extra clause, "which is created again on every call", to match the other rows' shape.
 
-L10. Slice boundary. The branch holds 4 commits and roughly 900 authored changed lines against `main`, past the
+L10. Slice boundary. The branch holds 4 commits and 871 authored changed lines against `main`, past the
 ~400-line review slice. The delivery shape is the one PR S10 asks for: the issue is a single rule and the four commits
 are its RED unit, its rule unit, one precision fix and its documentation, so splitting them across PRs would split one
 rule's history. The size is recorded here for the reviewer instead.
