@@ -123,3 +123,45 @@ L5. Budget preview on one corpus repository (johnny-five, 512 files, 84,424 line
 (`enqueue(options = {})`, `constructor(options = {})`, two arrow defaults) and 2 false positives in one example file
 (`Object.freeze(Joint.DEFAULTS = {...})` and `Skeleton.DEFAULTS = {...}` inside a call), `0.07` hits per 1,000 lines,
 at most 2 hits per file. Both thresholds in S7 hold. The final measurement is T3.
+
+L6. Shape tightened after the corpus measurement, `1ed1588`. Two shapes that are not parameter lists satisfied the
+text reading of L3 and were removed rather than documented:
+
+- a call whose first argument holds an `=` inside a string, `fetch("/x?page=1", { a: 1 })`: string literals now match
+  whole in all three quote forms, `\x22`, `\x27` and `\x60`, because an unescaped quote closes the GritQL string and the
+  plugin stops compiling;
+- a parenthesized assignment, `(this.cache = {})`, `b || (b = [])`: a dot is now allowed only as part of a rest
+  element, so a member assignment cannot pass while `({ label = "x", ...rest } = {}) ` still does.
+
+The two tightenings leave every S5 span and count unchanged: positive.js 5 hits at `2:37-39`, `8:33-35`, `15:17-19`,
+`21:37-39`, `26:49-51`, negative.js 0, the edge fixture 6, the extra shapes 4, the arrow-callback probe 1. Both fixes and
+their cost are recorded in `probe.md` and in the rule's "Known false positives": a typed default whose type name holds a
+dot, `(options: Foo.Bar = {})`, is no longer reported.
+
+L7. S7 measured, `evidence/no-object-as-default-parameter/fp-corpus.md`. Final shape, 1,822 files and 376,380 lines
+across twenty-one repositories, 263 hits at 0.70 per 1,000 lines. Declared five: 127 files, 37,513 lines, 10 hits, 0.27
+per 1,000 lines, at most 4 hits in one file. Budget trip: `DOMPurify/src/purify.ts` at 4 hits against the limit of 3, all
+four real parameter defaults of the read-only class the issue predicted (`_parseConfig(cfg = {})`,
+`_sanitize(dirty, cfg = {})`, `sanitize(dirty, cfg = {})`, `setConfig(cfg = {})` in a single-file library). Every one of
+the ten declared-corpus hits was hand-classified and every one is that class; the declared corpus produced no true
+positive. Supplementary sixteen repositories: 253 hits at 0.75 per 1,000 lines, every per-file maximum above 3 in a
+vendored bundle or a single-file library.
+
+L8. S7's two sentences conflict on this corpus: the per-file trip says drop to `info`, and S6 requires
+`--error-on-warnings` on the positive fixture to exit 1, which `info` makes unreachable. The conflict was raised with the
+issue owner before the rule was closed and the decision is theirs: keep `warn`, record the trip and the classification
+here and on issue #17 rather than lowering the severity silently.
+
+L9. Deviations to record on issue #17, none of which changes a requirement:
+
+- S6 quotes `# pass 66` for `npm test`; the suite holds 74 tests at this commit, observed `# pass 74`, `# fail 0`.
+- S7's third expected false-positive class, a `Readonly<Options>` TypeScript default, has no distinct code path: it is
+  reported like any other typed default and classified in the corpus under the read-only class.
+- S2's destructured fallback reports the `{}` fallback and never the pattern, so `function f({ a } = { a: 1 })` is a
+  false negative, documented in the rule page.
+- S8's README row carries one extra clause, "which is created again on every call", to match the other rows' shape.
+
+L10. Slice boundary. The branch holds 4 commits and roughly 900 authored changed lines against `main`, past the
+~400-line review slice. The delivery shape is the one PR S10 asks for: the issue is a single rule and the four commits
+are its RED unit, its rule unit, one precision fix and its documentation, so splitting them across PRs would split one
+rule's history. The size is recorded here for the reviewer instead.
