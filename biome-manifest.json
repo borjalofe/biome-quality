@@ -31,6 +31,9 @@
       },
       {
         "paramNames": "./rules/param-names.grit"
+      },
+      {
+        "noDuplicateLogicalOperands": "./rules/no-duplicate-logical-operands.grit"
       }
     ]
   }
