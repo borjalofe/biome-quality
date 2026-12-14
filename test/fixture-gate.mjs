@@ -107,6 +107,24 @@ function stageRule(workDir, slug, key, ruleFile) {
   return configPath;
 }
 
+// The extensions the harness lints. A fixture pair is `positive.<ext>` and
+// `negative.<ext>` in the same extension; `.js` wins when a directory carries
+// more than one, so a directory that keeps a `.ts` companion next to its
+// JavaScript pair is still gated once.
+const FIXTURE_EXTENSIONS = [".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx"];
+
+/** The extension a fixture directory pairs its `positive` and `negative` files
+ * in, or `null` when the directory carries no pair. */
+function fixtureExtension(slug) {
+  const present = new Set(readdirSync(path.join(FIXTURES_DIR, slug)));
+  for (const extension of FIXTURE_EXTENSIONS) {
+    if (present.has(`positive${extension}`) && present.has(`negative${extension}`)) {
+      return extension;
+    }
+  }
+  return null;
+}
+
 function checkFixture({ slug, name, expectedExit, configPath, workDir }) {
   const source = path.join(FIXTURES_DIR, slug, name);
   const staged = path.join(workDir, name);
@@ -145,9 +163,16 @@ function main() {
       mkdirSync(workDir, { recursive: true });
       const configPath = stageRule(workDir, slug, entry.key, entry.file);
 
+      const extension = fixtureExtension(slug);
+      if (extension === null) {
+        throw new Error(
+          `fixture test/fixtures/${slug} has no positive/negative pair in one of ${FIXTURE_EXTENSIONS.join(", ")}`,
+        );
+      }
+
       for (const { name, expectedExit } of [
-        { name: "positive.js", expectedExit: 1 },
-        { name: "negative.js", expectedExit: 0 },
+        { name: `positive${extension}`, expectedExit: 1 },
+        { name: `negative${extension}`, expectedExit: 0 },
       ]) {
         checked += 1;
         if (!checkFixture({ slug, name, expectedExit, configPath, workDir })) {
