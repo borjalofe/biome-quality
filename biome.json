@@ -16,7 +16,8 @@
     "biome-quality/noObjectAsDefaultParameter",
     "biome-quality/preferThenCatch",
     "biome-quality/noArrayFillWithReferenceType",
-    "biome-quality/noUrlInSearchParams"
+    "biome-quality/noUrlInSearchParams",
+		"biome-quality/noNonExistentOperator"
   ],
   "formatter": {
     "enabled": true,

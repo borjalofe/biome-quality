@@ -49,6 +49,9 @@
       },
       {
         "noUrlInSearchParams": "./rules/no-url-in-search-params.grit"
+      },
+      {
+        "noNonExistentOperator": "./rules/no-non-existent-operator.grit"
       }
     ]
   }

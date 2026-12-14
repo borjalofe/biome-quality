@@ -1,0 +1,46 @@
+language js
+
+// `noNonExistentOperator` reports an assignment whose right-hand side is a unary
+// expression, which is the node `=+`, `=-` and `=!` produce: no such operator exists,
+// so the parser reads an assignment of `+1`, `-y` or `!flag` and the value the author
+// meant to accumulate is replaced. `total =+ 1` sets `total` to `1` on every pass,
+// `count =- y` assigns a negation instead of subtracting, and `ready =! flag` assigns
+// a negated flag instead of comparing it. Nothing throws and no type checker objects.
+//
+// The ruling fact is the one the false-positive budget measured: a syntax tree records
+// no whitespace, so `total =+ 1` and `total = +1` are the same node, but the text of
+// the statement does record it. The pattern therefore matches the statement and tests
+// its own text, the technique `no-undefined-assignment` established for the shapes a
+// snippet cannot reach: a bare `$target = $rhs` snippet matches no statement in this
+// dialect, while `$target.member = $rhs` does.
+//
+// The whitespace is what buys the severity. `=` and the unary operator have to be
+// adjacent, so the ubiquitous deliberate `sign = -value;` and `enabled = !flag;` that
+// share the same syntax tree stay silent. Measured in
+// `evidence/no-non-existent-operator/fp-corpus.md`.
+//
+// Each alternative requires, in order: an optional `this` receiver, an identifier or a
+// member chain as the target, the operator, and an operand. The ampersand keeps the
+// match to one node per statement and keeps a multi-line statement out.
+//
+// Known false negatives: an assignment written with a space between `=` and the
+// operator (`total = +1`), a minified boolean constant (`enabled=!0`, `enabled=!1`), an
+// assignment nested in a declarator or a `return` (`const z = x =- y;`), a call operand
+// (`x =- foo();`), a computed target (`arr[0] =+ 1;`), a unary operator below the top of
+// the right-hand side (`x = +value * 2;`), and any form that spans lines.
+or {
+  // `=+` and `=-`, over every operand form the issue names: a number, a string, a
+  // `true`/`false`/`null` keyword, or an identifier and member chain.
+  `$statement` as $statement where {
+    $statement <: r"^[ \t]*(?:this[ \t]*\.[ \t]*)?[A-Za-z_$][A-Za-z0-9_$]*(?:[ \t]*\.[ \t]*[A-Za-z_$][A-Za-z0-9_$]*)*[ \t]*=[+\-][ \t]*(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\d[\d_]*(?:\.[\d_]*)?(?:[eE][+-]?\d+)?|\"[^\"\n]*\"|'[^'\n]*'|`[^`\n]*`|true|false|null|[A-Za-z_$][A-Za-z0-9_$]*(?:[ \t]*\.[ \t]*[A-Za-z_$][A-Za-z0-9_$]*)*)[ \t]*;[ \t]*$",
+    register_diagnostic(span = $statement, message = "`=+`, `=-` and `=!` are not operators: this parses as an assignment of a unary expression, so the value it was meant to accumulate is replaced. Use `+=` or `-=` for accumulation, or `==` and `!=` for a comparison.", severity = "info")
+  },
+  // `=!`, with a bare `0` or `1` left out. `!0` is `true` and `!1` is `false` in every
+  // minifier's output, so `enabled=!0` and `this.$=!1` are the class that would decide
+  // the budget on its own: 137 of the corpus's hits came from one minified vendor file
+  // in that shape. Every other operand form is reported, including `x =! 42`.
+  `$statement` as $statement where {
+    $statement <: r"^[ \t]*(?:this[ \t]*\.[ \t]*)?[A-Za-z_$][A-Za-z0-9_$]*(?:[ \t]*\.[ \t]*[A-Za-z_$][A-Za-z0-9_$]*)*[ \t]*=![ \t]*(?:\"[^\"\n]*\"|'[^'\n]*'|`[^`\n]*`|true|false|null|[A-Za-z_$][A-Za-z0-9_$]*(?:[ \t]*\.[ \t]*[A-Za-z_$][A-Za-z0-9_$]*)*|0[xX][0-9a-fA-F_]+|0[bB][01_]+|\d[\d_]*\.\d[\d_]*|\d[\d_]*[eE][+-]?\d+|[2-9]|[1-9]\d[\d_]*)[ \t]*;[ \t]*$",
+    register_diagnostic(span = $statement, message = "`=+`, `=-` and `=!` are not operators: this parses as an assignment of a unary expression, so the value it was meant to accumulate is replaced. Use `+=` or `-=` for accumulation, or `==` and `!=` for a comparison.", severity = "info")
+  }
+}
