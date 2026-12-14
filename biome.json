@@ -20,7 +20,8 @@
     "biome-quality/noNonExistentOperator",
     "biome-quality/noLiteralCall",
     "biome-quality/noSameArgumentAssert",
-    "biome-quality/noNewStatics"
+    "biome-quality/noNewStatics",
+    "biome-quality/validParams"
   ],
   "formatter": {
     "enabled": true,
