@@ -84,3 +84,19 @@ because the rule file does not exist.
 
 L5. Built-in probe, on copies in a clean directory with `root: true` and `preset: none`: `Checked 2 files in 5ms. No
 fixes applied.` exit 0 over the 56 fixture lines, so nothing built in covers the form.
+
+L6. GREEN, T2: focused test 4 pass 0 fail, `npm test` 86 pass 0 fail, `node --test test/manifest.test.js` 2 pass 0
+fail, `npm run lint:fixture` 32 files 0 failures, `biome inspect plugins` 16 plugin rules with `noUrlInSearchParams
+(listed directly)`, positive plain lint exit 0 with 5 infos, positive `--error-on-warnings` exit 0 with the same 5,
+negative with the flag exit 0. Spans: `(3,10-3,60) (8,10-8,61) (13,18-13,76) (19,10-19,67) (25,12-25,67)`.
+
+L7. Corpus, T3: zero hits over 1,822 files and 376,380 lines, and 5 in the package's own source, all on the positive
+fixture. The two false positives the issue predicts stay silent because the regex anchors at the opening quote; a
+substitution template that starts with a scheme does report, against the issue's out-of-scope list; a multi-line
+template does not, because `.` stops at a newline. Severity stays `info` per S3.
+
+L8. Deviations, for the issue comment: the suite total is 86 rather than the quoted 78, because 82 tests existed on
+`main` after #57; `biome inspect plugins` reports 16 plugin rules rather than the quoted 18, because v1.0.0 closed with
+11 rules rather than 12; the manifest entry lands with the rule and its page in T2 rather than in T1, since
+`test/manifest.test.js` fails on an entry with no page; the corpus yields no hit at all, so the ten classified hits come
+from a measured shape file instead; and the two predicted false positives do not occur.

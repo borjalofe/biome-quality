@@ -83,7 +83,12 @@ and asserts that the positive fixture then exits 1, so the diagnostic list is pr
 
 - A URL held in a binding or a parameter, `const link = "https://x/"; new URLSearchParams(link)`. A syntax pattern cannot
   resolve the value, so this is the main declared false negative.
-- A URL built by concatenation or by a template literal with a substitution, ``new URLSearchParams(`${base}/?a=1`)``.
+- A URL built by concatenation, `new URLSearchParams(base + "/?a=1")`.
+- A template literal whose text does not start with the scheme, ``new URLSearchParams(`${base}/?a=1`)``, for the same
+  reason. A template literal that does start with one, ``new URLSearchParams(`https://x/${id}`)``, is reported: the text
+  is still a URL handed to the query parser, so the defect is the same and so is the rewrite.
+- A template literal that spans lines and only starts with a scheme on its first line, because the pattern's `.` stops at
+  a newline.
 - `new URLSearchParams(new URL(text))`, which stringifies the URL and carries the same defect but passes a different
   argument node.
 - A scheme-relative string such as `"//example.com/?a=1"`, which has no scheme token to test.
@@ -93,11 +98,16 @@ and asserts that the positive fixture then exits 1, so the diagnostic list is pr
 
 ## Known false positives
 
+None measured. The test anchors at the opening quote, so a scheme that appears after a `=` at the start of the text does
+not match, and the two shapes a prefix search would report stay silent:
+
 - A legitimate query string whose value is itself a URL,
-  `new URLSearchParams("next=https://example.com/?a=1")`. The call is correct and the prefix test sees a scheme.
+  `new URLSearchParams("next=https://example.com/?a=1")`, which is a correct call.
 - A scheme-looking text inside a query value, `new URLSearchParams("redirect=ws://host/x")`, for the same reason.
-- A string constant that holds a URL because a caller later appends query text to it. Debatable rather than false: the
-  author meant to parse a URL, so the report points at the shape that will break when the text is used as a query.
+
+One shape is debatable rather than false: a string literal that holds a URL because a caller later appends query text to
+it. At the call site the text is a URL handed to the query parser, so it carries the defect, and the report points at the
+line that will break when the text is read as a query string.
 
 ## How to enable it
 
