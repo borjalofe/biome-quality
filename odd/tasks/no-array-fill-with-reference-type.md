@@ -77,3 +77,25 @@ back with `nl -ba`: positive 31 lines with diagnostics expected on 3, 10, 16, 23
 L5. Deviation from the commit plan's unit 1: the manifest entry lands with the rule and its page in T2 rather than in
 T1. `test/manifest.test.js` fails on an entry with no page, and the page cannot exist before the rule it documents, so
 splitting them would leave two red commits instead of one. Same choice as the two rules before this one.
+
+L6. GREEN, T2: focused test 4 pass 0 fail, `npm test` 82 pass 0 fail, `node --test test/manifest.test.js` 2 pass 0
+fail, `npm run lint:fixture` 30 files 0 failures, `biome inspect plugins` 15 plugin rules with
+`noArrayFillWithReferenceType (listed directly)`, positive plain lint exit 0 with 5 warnings and `--error-on-warnings`
+exit 1, negative with the flag exit 0. Spans read from the JSON reporter: `3:16-3:41`, `10:3-10:17`, `16:3-16:24`,
+`23:5-23:21`, `30:10-30:41`.
+
+L7. Dialect, measured before the rule was written: the three literal shapes work as snippets, and one metavariable per
+shape covers a list of any length, `[$item]` matching `[0, 0]` and `new $ctor($arg)` matching `new Foo(a, b)`. The
+variadic spellings `[$...items]` and `new $ctor($...args)` match nothing, and so do text regexes on the argument node. A
+call argument count is not absorbed, so the call is repeated per arity to honour S2.
+
+L8. Corpus, T3: one hit over 1,822 files and 376,380 lines, `johnny-five/lib/led/ledcontrol.js:470`,
+`Array(this.rows).fill([])`, a true positive on an LED matrix buffer. Zero hits in the declared five. The three
+false-positive classes the issue names do not occur in this corpus, so the ten classified hits the issue asks for cannot
+be produced from it; the budget file says so and classifies the reachable shapes instead. Severity stays `warn` per S6,
+since neither threshold trips.
+
+L9. Deviations, for the issue comment: the suite total is 82 rather than the quoted 74, because 78 tests existed on
+`main` after #56; `biome inspect plugins` reports 15 plugin rules rather than the quoted 17, because v1.0.0 closed with
+11 rules rather than 12; the manifest entry lands with the rule and its page in T2 instead of T1, recorded in L5; and
+the corpus yields one classified hit rather than ten.
