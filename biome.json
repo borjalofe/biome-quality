@@ -19,7 +19,8 @@
     "biome-quality/noUrlInSearchParams",
     "biome-quality/noNonExistentOperator",
     "biome-quality/noLiteralCall",
-    "biome-quality/noSameArgumentAssert"
+    "biome-quality/noSameArgumentAssert",
+    "biome-quality/noNewStatics"
   ],
   "formatter": {
     "enabled": true,

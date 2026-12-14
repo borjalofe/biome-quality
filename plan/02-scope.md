@@ -64,7 +64,7 @@ fifteen need no member-name knowledge, no call-arity semantics and no judgment.
 | `noLiteralCall` | sonarjs/no-literal-call | `(5)()`, `"s"()` | `warn` (runtime TypeError) |
 | `noSameArgumentAssert` | sonarjs/no-same-argument-assert | `assert.equal(x, x)` | `warn` (asserts nothing) |
 | `noCommaOrLogicalOrCase` | sonarjs/comma-or-logical-or-case | `case a, b:` and `case a \|\| b:` | `warn` (only one value is matched) |
-| `noNewStatics` | promise/no-new-statics | `new Promise.resolve()` | `warn` |
+| `noNewStatics` | promise/no-new-statics | `new Promise.resolve()` | `info` (the corpus finds a majority of hits on a receiver bound to another promise library) |
 | `validParams` | promise/valid-params | wrong arity for `then`, `catch`, `finally`, executor | `info` |
 | `noNonNullAssertedNullishCoalescing` | @typescript-eslint/no-non-null-asserted-nullish-coalescing | `a! ?? b` | `warn` (the assertion defeats the operator) |
 | `requireChildProcessTimeout` | n/require-child-process-timeout | `spawn` or `exec` with no timeout and no signal | `info` |
@@ -82,8 +82,12 @@ groups). The concept is now `not-expressible` in `plan/parity-table.tsv` under
 **Correction, issue #25.** `noCommaOrLogicalOrCase` left v1.1.0 with no rule file. The concept is decidable from
 the file, but the pattern language cannot name the position: a `case` label is reachable only through a switch pattern
 that spells out every clause and every consequent, `$$$` has no meaning in either position, and the `case` node kinds
-fail the plugin load (ADR 0004). The concept is now `not-expressible` in `plan/parity-table.tsv`. v1.1.0 ships
-thirteen rules: nine `warn` and four `info`.
+fail the plugin load (ADR 0004). The concept is now `not-expressible` in `plan/parity-table.tsv`.
+
+**Correction, issue #26.** `noNewStatics` ships at `info` instead of the declared `warn`. The corpus measures 78 hits in
+503,154 lines with 71 of them on a receiver bound to another promise library (`require('bluebird')`, a project-local
+module named `Promise`), which trips both declared limits: 23 hits in `silexlabs/unifile` `test/index.js` and 5.03 hits
+per 1,000 lines in `fahad19/firenze`. v1.1.0 ships thirteen rules: eight `warn` and five `info`.
 
 Two candidates were considered and refused from Band A: `unicorn/no-incorrect-template-string-interpolation` needs a
 model of how an escaping mistake renders, and `unicorn/consistent-assert` needs a configurable convention.

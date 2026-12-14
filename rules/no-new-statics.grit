@@ -1,0 +1,17 @@
+language js
+
+// `new` applied to a `Promise` static reads as a constructor call, but every
+// static is an ordinary function, so the engine throws `TypeError: Promise.resolve
+// is not a constructor` before any promise exists. One branch covers the seven
+// statics of the target release: the property name is the only thing that
+// differs, and a regex over that node selects the family. The receiver is the
+// `Promise` identifier, so a static on another class or on a subclass stays
+// silent (S4-S7).
+`new Promise.$static($args)` as $new where {
+  $static <: r"^(?:resolve|reject|all|allSettled|race|any|withResolvers)$",
+  register_diagnostic(
+    span = $new,
+    message = "This `new` expression calls a Promise static, which is not a constructor and throws a TypeError. Call the static without `new`.",
+    severity = "info"
+  ),
+}
