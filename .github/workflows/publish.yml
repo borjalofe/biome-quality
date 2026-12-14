@@ -1,0 +1,36 @@
+name: publish
+
+# Publishing access is npm trusted publishing (OIDC): this repository and this workflow
+# file name are registered on npmjs as the trusted publisher for the package, so the
+# short-lived credential comes from the job's id-token permission and no secret exists
+# in this repository. No NPM_TOKEN, no NODE_AUTH_TOKEN, nothing to rotate.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; the npm bundled with Node 22 is
+      # 10.9.x, which cannot exchange the id token for a publish credential.
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint:fixture
+      - name: Check the release tag names the package version
+        run: node scripts/check-release-version.mjs "$GITHUB_REF_NAME"
+      - run: npm publish --provenance --access public

@@ -104,6 +104,16 @@ npm run lint:fixture
 The suite needs Node 22, the version CI pins. The tests use the pinned Biome binary through
 `test/helpers/lint.mjs`; no global `biome` install is needed.
 
+## Releasing
+
+Merge the version bump, tag the merge commit `v<version>`, and create the GitHub release. Publishing the release runs
+`.github/workflows/publish.yml`, which re-runs `npm ci`, `npm test` and `npm run lint:fixture`, refuses the tag when
+`scripts/check-release-version.mjs` finds a version other than the one in `package.json`, and then publishes with
+`npm publish --provenance --access public`. The workflow authenticates through npm trusted publishing (OIDC), so the
+repository stores no npm token; the trusted publisher is registered on npmjs as this repository plus the workflow file
+name `publish.yml`. Verify a publish with `npm view biome-quality@<version> dist.attestations`, which must name that
+workflow and the tagged commit.
+
 ## Pre-commit hook
 
 `.githooks/pre-commit` runs `npm test` and nothing else. Git does not use it until each clone opts in:
@@ -123,6 +133,8 @@ git config core.hooksPath .githooks
 | `docs/adr/0002-built-in-coverage-wins.md` | Why a rule that duplicates a built-in does not ship |
 | `docs/adr/0003-a-rule-that-compares-two-subtrees-does-not-ship.md` | Why a concept the dialect cannot express is not a rule |
 | `docs/adr/0004-a-rule-that-must-anchor-on-a-case-label-does-not-ship.md` | Why a position the dialect cannot name is not a rule |
+| `docs/adr/0005-releases-are-published-by-ci-with-provenance.md` | Why the registry follows the release object |
+| `scripts/check-release-version.mjs` | The release tag guard the publish workflow runs |
 | `test/rules/`               | Behaviour tests per rule                                    |
 | `test/fixtures/`            | Positive and negative fixtures per rule                     |
 | `test/manifest.test.js`     | Manifest schema and filesystem agreement                    |
