@@ -61,6 +61,7 @@ npx biome inspect plugins
 | `noNonExistentOperator` | `sonarjs/non-existent-operator` | `info` | An assignment whose right side is a unary expression (`=+`, `=-`, `=!`), so the value is replaced instead of accumulated. |
 | `noLiteralCall` | `sonarjs/no-literal-call` | `warn` | A call whose callee is a literal, which throws a `TypeError` at runtime. |
 | `noSameArgumentAssert` | `sonarjs/no-same-argument-assert` | `warn` | A `node:assert` equality assertion given the same expression twice, which can never fail. |
+| `noNewStatics` | `promise/no-new-statics` | `info` | `new` applied to a `Promise` static, which throws because the static is not a constructor. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.
