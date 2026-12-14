@@ -63,3 +63,7 @@ Target: thirteen rules in the wave after #22 and #25 left it; this is the eleven
   The rule file, the test's severity assertion, the docs page, the README row, the evidence and the three plan files carry
   `info`; the drop is posted as a comment on the issue. `info` exits 0 with and without `--error-on-warnings`, so the
   acceptance rows that expected exit 1 are the two rows the deviation comment names.
+- L12. Slice boundary: the four work units total 552 authored changed lines, past the ~400-line slice, and the delivery
+  shape is one pull request with five reviewable commits: the RED fixtures and test, the rule with its page, the README
+  and probe, the corpus with the severity decision, and this boundary note. The oversized part is documentation and
+  evidence, not the pattern: `rules/no-new-statics.grit` is 15 lines and one branch.
