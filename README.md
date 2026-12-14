@@ -63,6 +63,7 @@ npx biome inspect plugins
 | `noSameArgumentAssert` | `sonarjs/no-same-argument-assert` | `warn` | A `node:assert` equality assertion given the same expression twice, which can never fail. |
 | `noNewStatics` | `promise/no-new-statics` | `info` | `new` applied to a `Promise` static, which throws because the static is not a constructor. |
 | `validParams` | `promise/valid-params` | `info` | A wrong argument count for `then`, `catch`, `finally`, `Promise.resolve` or a `Promise` executor. |
+| `noNonNullAssertedNullishCoalescing` | `@typescript-eslint/no-non-null-asserted-nullish-coalescing` | `info` | A non-null assertion as the left operand of `??`, which removes the only case the operator handles. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.

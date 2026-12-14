@@ -21,7 +21,8 @@
     "biome-quality/noLiteralCall",
     "biome-quality/noSameArgumentAssert",
     "biome-quality/noNewStatics",
-    "biome-quality/validParams"
+    "biome-quality/validParams",
+    "biome-quality/noNonNullAssertedNullishCoalescing"
   ],
   "formatter": {
     "enabled": true,
