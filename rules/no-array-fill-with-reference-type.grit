@@ -1,0 +1,30 @@
+// `fill` evaluates its argument once and writes that one value into every
+// requested slot, so a reference literal leaves one object behind every slot:
+// `new Array(3).fill([])` is three references to the same array, and a mutation
+// through one slot is visible through all of them.
+//
+// The three literal shapes are an array literal, an object literal and a `new`
+// expression. A snippet for each is the only form that matches a literal of any
+// length: the dialect binds the whole element or property list to the single
+// metavariable, so `[$item]` also matches `[0, 0]`, and `new $ctor($arg)` also
+// matches `new Foo(a, b)`. A `[$...items]` spelling matches nothing at all.
+//
+// The optional `start` and `end` arguments change how many slots are written,
+// never the aliasing, so the call is repeated per arity to keep all three
+// reported. A one-argument snippet does not match a two-argument call.
+language js;
+
+or {
+  `$recv.fill($a)` as $call where {
+    $a <: or { `[$item]`, `{ $prop }`, `new $ctor($arg)` },
+    register_diagnostic(span = $call, message = "A fill value written as a literal reference leaves one object behind every slot, so a mutation through one slot changes all of them.", severity = "warn")
+  },
+  `$recv.fill($a, $start)` as $call where {
+    $a <: or { `[$item]`, `{ $prop }`, `new $ctor($arg)` },
+    register_diagnostic(span = $call, message = "A fill value written as a literal reference leaves one object behind every slot, so a mutation through one slot changes all of them.", severity = "warn")
+  },
+  `$recv.fill($a, $start, $end)` as $call where {
+    $a <: or { `[$item]`, `{ $prop }`, `new $ctor($arg)` },
+    register_diagnostic(span = $call, message = "A fill value written as a literal reference leaves one object behind every slot, so a mutation through one slot changes all of them.", severity = "warn")
+  }
+}
