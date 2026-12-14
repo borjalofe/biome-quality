@@ -1,0 +1,43 @@
+language js
+
+// `noNonNullAssertedNullishCoalescing` reports a TypeScript non-null assertion
+// that is the left operand of a nullish coalescing expression.
+//
+// The two halves contradict each other. `left!` states that the value is never
+// `null` and never `undefined`; `??` exists to handle exactly those two values,
+// so the assertion removes the only case the operator covers, and `!` is erased
+// before the code runs, which means the right operand is still evaluated at run
+// time while the type checker and every reader treat it as dead. At least one
+// of the two is wrong in every hit, which is the argument for `warn`.
+//
+// One branch is enough, and the shape took no probing beyond the span:
+// `` `$x! ?? $y` `` as a whole matches the same five nodes as the shipped form
+// and reports the whole coalescing expression, `input! ?? "untitled"`. The
+// nested form below binds the assertion instead, so the span is `input!` and
+// nothing else, which is what the issue asks for. Both are recorded in
+// `evidence/no-non-null-asserted-nullish-coalescing/probe.md`.
+//
+// The nested constraint is also what keeps the two negative forms silent, and it
+// does so structurally rather than by an exclusion list:
+//
+// - `input!.label ?? fallback` binds `$asserted` to the member read, whose node
+//   is a member expression, not an assertion, so `$asserted <: \`$inner!\``
+//   fails.
+// - `(input ?? fallback)!` has the assertion above the coalescing, so no
+//   assertion is the left operand of anything.
+// - `input ?? fallback`, `input?.trim() ?? fallback` and `input!.trim()` carry
+//   no assertion on a coalescing operand at all.
+//
+// `$asserted` matches an identifier, a member expression or a call result alike,
+// so the assertion may sit on any of them; the rule reads syntax and does no
+// type resolution, and the AST available to a plugin has no types, so whether
+// the asserted value really is non-nullish is beyond what this can decide.
+//
+// `language js` parses TypeScript, so the assertion node is reachable from a
+// snippet even though the fixture set is `.ts`. The rule is a lint rule and not
+// a compiler: whether a checked build accepts a given assertion depends on the
+// installed TypeScript version, which is a limit the rule page states.
+`$asserted ?? $right` where {
+  $asserted <: `$inner!`,
+  register_diagnostic(span = $asserted, message = "A non-null assertion on the left operand of ?? denies the only case the operator handles: the assertion is false or the fallback is dead. Drop the !, or narrow the type if the value cannot be nullish.", severity = "warn")
+}
