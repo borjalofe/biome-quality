@@ -24,3 +24,8 @@ export function formatted() {
   const label = (5).toString();
   return label;
 }
+
+// A numeric literal in member position is a method call on a primitive.
+export function fixedAmount(value) {
+  return 0.5.toFixed(2) + value;
+}

@@ -50,10 +50,13 @@ Not reported, and each is pinned by `test/fixtures/no-literal-call/negative.js`:
 | computed member callee | `return registry[key]();` | a table lookup |
 | call result as callee | `return handler();` | a higher-order call |
 | immediately invoked arrow | `return ((value) => value + 1)(seed);` | a function, not a literal |
-| literal in member position | `const label = (5).toString();` | a method call on a primitive, which is correct |
+| literal in member position | `const label = (5).toString();`, `return 0.5.toFixed(2);` | a method call on a primitive, which is correct |
 
 The member case is why the callee text matters: `(5).toString()` reads `(5).toString` as a node, so it matches no
-literal family and needs no guard of its own.
+literal family and needs no guard of its own. The unparenthesized spelling is the trap: `0.5.toFixed(2)` reads
+`0.5.toFixed`, and a numeric pattern that admits letters after a dot reads that as a number. The pattern in
+`rules/no-literal-call.grit` separates the digits from the suffix for exactly this reason, and a corpus measurement
+found the bug before release (`evidence/no-literal-call/fp-corpus.md`).
 
 ## Severity and exit codes
 

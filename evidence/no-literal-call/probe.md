@@ -69,7 +69,8 @@ sets `root: true`, `plugins: ["./q.grit"]` and `preset: none`.
 | `"s"(argument)` | `"s"` | yes, no parentheses to keep |
 | `("s")(argument)` | `("s")` | yes, same family, parenthesized spelling |
 | `((5))(seed)` | `((5))` | yes, so the wrapper is `\(*` and not one required pair |
-| `(1_000)(seed)`, `(0xFF)(seed)`, `(5n)(seed)`, `(.5)(seed)` | the literal | yes, one leading-digit class plus a leading-dot alternative |
+| `(1_000)(seed)`, `(0xFF)(seed)`, `(5n)(seed)`, `(.5)(seed)`, `(1e3)(seed)` | the literal | yes, a numeric pattern that states the digits, the exponent and the suffix separately |
+| `0.00008.toFixed(3)`, `0.9.toFixed(0)`, `5..toString()` | `0.00008.toFixed`, `5..toString` | no, and a permissive class that admits letters after a dot wrongly says yes |
 | `` (`a${name}b`)(name) `` | the template | yes |
 | a template spanning two lines | the template | yes, one diagnostic at its first line, span to the closing line |
 | `(5).toString()` | `(5).toString` | no, a member callee reads as the whole member expression |
@@ -78,6 +79,11 @@ sets `root: true`, `plugins: ["./q.grit"]` and `preset: none`.
 | `Reflect.apply(5, null, [])` | `Reflect.apply` | no |
 | `((value) => value + 1)(seed)` | the arrow | no |
 | `handler()`, `registry[key]()` | the identifier, the member | no |
+
+The fifth row is a measured defect, not a shape: the first revision of the numeric pattern was
+`[0-9][0-9A-Za-z_.]*`, which reads `0.00008.toFixed` as a number. A corpus measurement over 376,380 lines found four
+hits of that class in one bundled file and none were true positives, so the pattern was rewritten to state the digits,
+the exponent and the bigint suffix separately. `evidence/no-literal-call/fp-corpus.md` carries the four hits.
 
 Two consequences are in the rule as written. Every family needs both spellings, because a parenthesized callee keeps
 its parentheses. And the member case needs no guard of its own, because there is no shape in which a member callee's

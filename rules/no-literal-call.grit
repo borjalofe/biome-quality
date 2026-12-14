@@ -27,9 +27,12 @@ language js
 // rule: it is a syntax error the parser reports first.
 `$callee($args)` as $call where {
   $callee <: or {
-    // A numeric literal, separators, exponents, hex and bigint included, plus
-    // the leading-dot spelling `(.5)(seed)`.
-    r"^(?:\(*(?:[0-9][0-9A-Za-z_.]*|\.[0-9]+)\)*)$",
+    // A numeric literal: decimal with separators, exponent, hex, octal, binary
+    // and the bigint suffix, plus the leading-dot spelling `(.5)(seed)`. The
+    // two spellings of the digits are kept separate from the suffix so that a
+    // member chain is not read as a number: `0.9.toFixed(0)` must not match,
+    // and a permissive class that admits letters after a dot reads it as one.
+    r"^(?:\(*(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9][0-9_]*)(?:[eE][+-]?[0-9]+)?)n?\)*)$",
     // A string literal in either quote style.
     r"^(?:\(*(?:\"[^\"]*\"|'[^']*')\)*)$",
     // A boolean literal.
