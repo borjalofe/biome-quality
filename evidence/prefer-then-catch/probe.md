@@ -126,3 +126,27 @@ fixture gate: 28 files checked, 0 failures
 
 The fixture gate promotes the rule to `error` in a temporary copy, so the positive fixture is proven to exit 1 there
 while the shipped severity stays `info`.
+
+## The empty slot, in either position
+
+The first version of the rule guarded only the second argument, which is what S3 names. The corpus measurement found the
+other half: `pr.then(null, () => { ... })` is `.catch(handler)` spelled as a `then`, there is no first handler that could
+throw, and 18 of the 60 hits across the measured trees were that shape. Both slots are guarded now.
+
+Probed with `guard.js`, five one-line functions, against the shipped rule file:
+
+```js
+export function nullFirst(p, h) { return p.then(null, h); }
+export function undefFirst(p, h) { return p.then(undefined, h); }
+export function nullSecond(p, h) { return p.then(h, null); }
+export function bothNull(p) { return p.then(null, null); }
+export function bothHandlers(p, a, b) { return p.then(a, b); }
+```
+
+```console
+$ biome lint --reporter=json --config-path=/tmp/b18/probe/cfg2.json guard.js
+[(5, 48)]
+```
+
+One diagnostic, on the last line: a `null` or `undefined` in either slot keeps the call silent, including both, and two
+handlers still report.

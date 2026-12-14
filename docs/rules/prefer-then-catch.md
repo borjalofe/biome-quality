@@ -21,8 +21,10 @@ and only the opening line is reported.
 
 Not reported: a single-argument `then`, `load(id).then(onLoaded)`; the recommended `.then(handle).catch(handleError)`
 chain; `.catch` and `.finally` calls; a two-argument call whose second argument is `null` or `undefined`,
-`.then(onLoaded, null)`, which states that no handler is attached; a `then` detached into a variable,
-`const settle = promise.then; settle(a, b)`; and a computed member, `promise["then"](a, b)`.
+`.then(onLoaded, null)`, which states that no handler is attached; a call whose first argument is `null` or
+`undefined`, `.then(null, onFailed)`, which is `.catch(onFailed)` spelled as a `then` and leaves no first handler that
+could throw; a `then` detached into a variable, `const settle = promise.then; settle(a, b)`; and a computed member,
+`promise["then"](a, b)`.
 
 ## Why the second argument does not cover a throw inside the first
 
@@ -95,6 +97,12 @@ positive fixture then exits 1, so the diagnostic list is proven without shipping
   libraries implement `then` that way; the pair is then a correct use of that API and the rule cannot know.
 - A second argument produced by a factory, `then(a, makeHandler(b))`. This one is debatable rather than false: the intent
   matches `.catch` and only the spelling differs, so a reader who wants the chain form will still want the report.
+- The inside of a promise implementation, where the call is the mechanism rather than a use of it: a polyfill writing
+  `this.then(null, onRejected)` to implement `catch`, or `x.then(fulfil, reject)` as part of its resolution procedure.
+  The pair is required there and no first handler exists to throw.
+- A test that settles a case with the same function on both sides, `promise.then(done, done)`. Debatable like the
+  factory form: it does leave a throw inside `done` uncovered, and `.then(done).catch(done)` is the shape that covers
+  it.
 
 ## How to enable it
 

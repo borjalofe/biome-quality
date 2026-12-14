@@ -16,11 +16,19 @@ language js
 // member name cannot be a metavariable: `$recv.$method($a, $b)` would report
 // every two-argument method call in the file.
 //
-// The second argument has to be a handler. `then(onLoaded, null)` and
-// `then(onLoaded, undefined)` state that no error handler is attached, so the
-// `not or` branch keeps the two literals out; a call that passes a handler
-// produced by a factory still reports, because the intent is the same and only
-// the spelling differs.
+// Both arguments have to be handlers. `then(onLoaded, null)` and
+// `then(onLoaded, undefined)` state that no error handler is attached, and
+// `then(null, onFailed)` is `.catch(onFailed)` spelled as a then: there is no
+// first handler that could throw, so no rejection is left uncovered. The
+// `not or` guard on each argument keeps the two literals out. A call that
+// passes a handler produced by a factory still reports, because the intent is
+// the same and only the spelling differs.
+//
+// The first slot is guarded for the same reason as the second, and the corpus
+// measurement is what found it: `pr.then(null, () => { ... })` accounted for
+// 18 of the 60 hits across the measured trees, including the nine in
+// ractive's `tests/browser/await.js` and the `this.then(null, onRejected)` a
+// promise polyfill uses to implement `catch`.
 //
 // The span is the call expression, receiver included, because the dialect has no
 // node for a member call without its receiver. The reported line is where the
@@ -36,6 +44,7 @@ language js
 // syntax level, and a GritQL plugin receives no type checker. At `info` the rule
 // never fails a build on its own, with or without `--error-on-warnings`.
 `$recv.then($a, $b)` as $call where {
+  $a <: not or { `null`, `undefined` },
   $b <: not or { `null`, `undefined` },
   register_diagnostic(span = $call, message = "This then call passes an error handler as its second argument, which covers a rejection of the receiver but not a rejection thrown inside the first handler: that rejection lands on the promise this call returns, and nothing is attached to it. Chain .catch() on the returned promise instead, which covers both.", severity = "info")
 }
