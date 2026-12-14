@@ -68,3 +68,53 @@ the fixtures carry the `.ts` extension per S4.
 The JSON reporter prints its severity enum: a plugin `warn` arrives as `"severity": "warning"`, and a plugin `info` as
 `"severity": "info"`. The fourth assertion in the test therefore expects `warning`; that is the reporter's spelling of
 the `warn` severity S6 names, not a different severity.
+
+## GREEN
+
+```text
+node --test test/rules/no-non-null-asserted-nullish-coalescing.test.js   exit 0   # tests 4  # pass 4  # fail 0
+node --test test/manifest.test.js                                       exit 1   # tests 2  # pass 1  # fail 1
+  error: 'noNonNullAssertedNullishCoalescing: missing documentation page docs/rules/no-non-null-asserted-nullish-coalescing.md'
+```
+
+The page ships in the same commit as the rule, per the manifest test. After it:
+
+```text
+node --test test/rules/no-non-null-asserted-nullish-coalescing.test.js   exit 0   # pass 4
+node --test test/manifest.test.js                                       exit 0   # pass 2
+```
+
+## Exit codes
+
+Both modes, with the fixture-local config that enables only this plugin key.
+
+| Command | Exit code | Diagnostics |
+| --- | --- | --- |
+| `biome lint --reporter=json positive.ts` | 0 | 5, on lines 3, 7, 11, 15 and 22, severity `warning` |
+| `biome lint --error-on-warnings positive.ts` | 1 | the same 5 |
+| `biome lint --error-on-warnings negative.ts` | 0 | 0 |
+| `biome lint .` from the package root | 0 | none |
+
+The positive fixture exits 1 under `--error-on-warnings` and 0 without it, which is the `warn` row of the severity
+matrix and the dev/prod cut the issue asks for.
+
+## Plugin inventory
+
+```text
+biome inspect plugins
+  i The configuration enables 22 plugin rules.
+  - noNonNullAssertedNullishCoalescing (listed directly)
+```
+
+## Fixture gate
+
+The gate hardcoded `positive.js` and `negative.js`, so a rule whose fixtures must be `.ts` could not be gated. It now
+reads the pair's extension from the directory, preferring `.js` when a directory carries both, and the change is its own
+commit. Differential check against the previous gate: the 42 existing lines are identical and the only additions are the
+two TypeScript fixtures.
+
+```text
+no-non-null-asserted-nullish-coalescing/positive.ts: expected exit 1, observed exit 1 (5 diagnostics): ok
+no-non-null-asserted-nullish-coalescing/negative.ts: expected exit 0, observed exit 0 (0 diagnostics): ok
+fixture gate: 44 files checked, 0 failures
+```
