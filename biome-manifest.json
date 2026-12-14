@@ -52,6 +52,9 @@
       },
       {
         "noNonExistentOperator": "./rules/no-non-existent-operator.grit"
+      },
+      {
+        "noLiteralCall": "./rules/no-literal-call.grit"
       }
     ]
   }

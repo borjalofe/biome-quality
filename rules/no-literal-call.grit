@@ -1,0 +1,50 @@
+language js
+
+// Calling a literal is always a mistake: `(5)(seed)`, `"s"(argument)`,
+// `(true)(argument)`, `(null)(argument)` and `` `t`(name) `` all throw
+// `TypeError: ... is not a function` the moment the statement runs, and nothing
+// in the file says the expression is wrong. The usual cause is a callee name
+// that lost a character to a literal, or a template string left where a handler
+// belonged. Biome 2.6.10 ships no rule for the form (parity row `gap`, `none`),
+// and no built-in rule reports on the fixture with `preset: "none"`.
+//
+// The shape rests on three measured dialect limits, recorded with their probes
+// in `evidence/no-literal-call/probe.md`:
+//
+// - `$callee($args)` binds the callee node, and a regex constraint reads that
+//   node's own source text in full. A parenthesized callee keeps its
+//   parentheses: `(5)(seed)` yields the text `(5)` while `"s"(argument)` yields
+//   `"s"`, so every family needs both spellings.
+// - Parentheses nest, so the wrapper is `\(*` and not one required pair: the
+//   callee of `((5))(seed)` reads `((5))`. A node's text is always balanced, so
+//   the two loosened sides cannot admit a form the parser rejects.
+// - The callee node of a member call is the whole member expression, so
+//   `(5).toString()` reads `(5).toString` and matches no family here, which is
+//   what keeps a method call on a primitive silent without a guard.
+//
+// The span is the call expression, because that is the unit that throws and the
+// line a reader has to fix. A bare numeric callee, `5()`, never reaches this
+// rule: it is a syntax error the parser reports first.
+`$callee($args)` as $call where {
+  $callee <: or {
+    // A numeric literal: decimal with separators, exponent, hex, octal, binary
+    // and the bigint suffix, plus the leading-dot spelling `(.5)(seed)`. The
+    // two spellings of the digits are kept separate from the suffix so that a
+    // member chain is not read as a number: `0.9.toFixed(0)` must not match,
+    // and a permissive class that admits letters after a dot reads it as one.
+    r"^(?:\(*(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9][0-9_]*)(?:[eE][+-]?[0-9]+)?)n?\)*)$",
+    // A string literal in either quote style.
+    r"^(?:\(*(?:\"[^\"]*\"|'[^']*')\)*)$",
+    // A boolean literal.
+    r"^(?:\(*(?:true|false)\)*)$",
+    // A null literal.
+    r"^(?:\(*null\)*)$",
+    // A template literal, with substitutions and across lines.
+    r"^(?:\(*`[^`]*`\)*)$",
+  },
+  register_diagnostic(
+    span = $call,
+    message = "A literal is not callable. This call throws a TypeError when it runs, so check whether a callee name lost a character to a literal.",
+    severity = "warn",
+  ),
+}
