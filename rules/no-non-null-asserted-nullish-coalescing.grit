@@ -8,7 +8,15 @@ language js
 // so the assertion removes the only case the operator covers, and `!` is erased
 // before the code runs, which means the right operand is still evaluated at run
 // time while the type checker and every reader treat it as dead. At least one
-// of the two is wrong in every hit, which is the argument for `warn`.
+// of the two is wrong in every hit, which was the argument for `warn`.
+//
+// It ships at `info` anyway, because the measurement made the choice for it: the
+// corpus puts 4 hits in one file, `carbon-design-system/carbon-components-angular`
+// `src/modal/alert-modal.component.ts`, four `inject(..., { optional: true })! ?? default`
+// class fields. All 21 hits are true positives, and the budget in
+// `plan/02-scope.md` names the per-file count and not the false-positive rate as
+// the trigger, so `warn` was above budget. `evidence/no-non-null-asserted-nullish-coalescing/fp-corpus.md`
+// holds the numbers, and the decision is a comment on issue #28.
 //
 // One branch is enough, and the shape took no probing beyond the span:
 // `` `$x! ?? $y` `` as a whole matches the same five nodes as the shipped form
@@ -39,5 +47,5 @@ language js
 // installed TypeScript version, which is a limit the rule page states.
 `$asserted ?? $right` where {
   $asserted <: `$inner!`,
-  register_diagnostic(span = $asserted, message = "A non-null assertion on the left operand of ?? denies the only case the operator handles: the assertion is false or the fallback is dead. Drop the !, or narrow the type if the value cannot be nullish.", severity = "warn")
+  register_diagnostic(span = $asserted, message = "A non-null assertion on the left operand of ?? denies the only case the operator handles: the assertion is false or the fallback is dead. Drop the !, or narrow the type if the value cannot be nullish.", severity = "info")
 }

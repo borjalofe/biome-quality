@@ -27,8 +27,8 @@ exactly those two values. Written together, the assertion deletes the only case 
   report still count as live, and the next refactor has to guess which half was intended.
 
 `!` is erased before the code runs, so the fallback still evaluates at run time. That is what makes the shape so easy to
-miss: the code runs, the types check, and only one of the two halves is real. Because the contradiction holds in every
-hit, the rule ships `warn` rather than `info`.
+miss: the code runs, the types check, and only one of the two halves is real. The severity section below records why a
+rule with that argument still ships at `info`.
 
 ## Reported shapes next to accepted shapes
 
@@ -71,22 +71,27 @@ assertion depends on the installed TypeScript version, so this page records lint
 
 ## Severity and exit codes
 
-Severity is `warn`. The contradiction between the assertion and the operator is a defect in every hit, so the rule is
-above the `info` floor this package uses for shapes whose correctness argument does not always hold.
+Severity is `info`, below the `warn` the issue proposed. The corpus measurement decided it: 21 hits across 24,745 files
+and 4,870,569 lines, all of them true positives of the pattern, but one file carries 4 of them
+(`carbon-design-system/carbon-components-angular`, `src/modal/alert-modal.component.ts`, four
+`inject(..., { optional: true })! ?? default` class fields). The budget in `plan/02-scope.md` sets 3 hits per file as
+the ceiling and names that count, not the false-positive rate, as the trigger, so `warn` was above budget and the rule
+ships at `info`. The measurement is in `evidence/no-non-null-asserted-nullish-coalescing/fp-corpus.md`.
 
 | Command | Exit code |
 | --- | --- |
 | `biome lint <file>` | 0, with the diagnostics printed |
-| `biome lint --error-on-warnings <file>` | 1, with 5 diagnostics on lines 3, 7, 11, 15 and 22 |
+| `biome lint --error-on-warnings <file>` | 0, with the same 5 diagnostics |
 
-`warn` is the only shipped severity that fails `--error-on-warnings` while exiting 0 on its own, so the exit code is the
-dev/prod cut and not a default failure. Parentheses around the assertion do not hide it: `(input!) ?? fallback` reports
-the same span, because the parenthesised expression and the assertion inside it are the same node for this pattern.
+`info` never changes an exit code, so the rule reports without gating a build. The fixture gate still covers it: the gate
+stages every rule with `severity = "info"` promoted to `warn`, so the positive fixture is checked for exit 1 there.
+Parentheses around the assertion do not hide it: `(input!) ?? fallback` reports the same span, because the
+parenthesised expression and the assertion inside it are the same node for this pattern.
 
 ## Known false positives
 
-The rule reads syntax and does no type resolution. These are the classes to expect, and each of them still counts as a
-hit, which is what the false-positive budget measures:
+No false positive was observed: all 21 corpus hits carry the contradiction the rule reports. The classes to watch are
+the ones below, each of which would still be reported:
 
 - **A leftover assertion after a narrowed signature.** The parameter was `T | null` and is now `T`, the `!` stayed, and
   the `??` documents behaviour for an untyped boundary such as a JSON payload or a config file. The shape is right and

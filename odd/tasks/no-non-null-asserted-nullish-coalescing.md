@@ -20,7 +20,9 @@ issue wins.
   type syntax."
 - S5. "Severity `warn`, with the correctness argument: the two halves contradict each other, so at least one of them is
   wrong in every hit." The issue keeps the path to `info` open: "the rule still ships `info` if the false-positive budget
-  in work unit 4 is exceeded."
+  in work unit 4 is exceeded." Resolution: the budget is exceeded on the per-file ceiling, so the rule ships `info`
+  (L6); `info` never changes an exit code, so S7's `--error-on-warnings` exit 1 applies to the promoted copy the fixture
+  gate stages, not to the shipped severity.
 - S6. Acceptance: "`node --test test/rules/no-non-null-asserted-nullish-coalescing.test.js` exits 0 with `# pass 4`" —
   5 diagnostics, the lines 3, 7, 11, 15 and 22, 0 on the negative fixture, severity `warn` on every one.
 - S7. "`npx biome lint --error-on-warnings test/fixtures/no-non-null-asserted-nullish-coalescing/positive.ts` exits 1 with
@@ -87,3 +89,25 @@ issue wins.
 - L5. The JSON reporter prints the severity enum, where a plugin `warn` arrives as `warning` and a plugin `info` as
   `info`. The fourth assertion therefore expects `warning`, which is the reporter's spelling of the `warn` severity S6
   names; recorded here so the difference between the issue wording and the assertion is not read as a severity change.
+
+- L6. Budget decision. Base corpus, the five pins in `evidence/corpus.md`: 127 files, 37,513 lines, 0 hits, including the
+  mandatory TypeScript ESM slot `ofetch`. A supplement of ten TypeScript repositories found with the quoted phrase
+  `"! ??"` adds 24,533 files, 4,830,257 lines and 16 hits; the package's own 84 files and 2,799 lines carry 5 hits, all
+  five in the rule's own positive fixture. All 16 corpus hits are true positives, so no false-positive class the issue
+  named appeared, but `carbon-design-system/carbon-components-angular` `src/modal/alert-modal.component.ts` carries 4
+  hits and the per-file ceiling is 3. The rate ceiling is not approached (0.004 per 1,000 lines, 0.019 excluding the two
+  parse-heavy repositories). Per `plan/02-scope.md` the per-file count is the trigger, so the S7 path applies and the
+  rule ships at `info` instead of `warn`. The severity was changed in the rule file, the test, the rule page, the README
+  row and `probe.md`, and the decision is posted as a comment on issue #28, never as a body rewrite.
+- L7. Deviation, fixture gate: `test/fixture-gate.mjs` hardcoded `positive.js` and `negative.js`, so a rule whose
+  fixtures S4 forces to be `.ts` could not be gated at all. It now reads the pair's extension from the directory,
+  preferring `.js` when a directory carries both so the existing directory with a `.ts` companion is still gated once,
+  and it throws when a directory carries no pair. The change is its own commit, ahead of the rule commit; differential
+  check against the previous gate: the 42 existing verdict lines are byte-identical and the two new TypeScript lines are
+  the only additions, 44 files checked, 0 failures. Deviation, evidence file names: the issue names
+  `evidence/no-non-null-asserted-nullish-coalescing-builtin.txt`; the package layout uses
+  `evidence/<slug>/builtin-coverage.md` and `evidence/<slug>/probe.md`, and those are the files written.
+- L8. Commits: `d433576` (T1, fixtures, test, manifest entry, probe and built-in coverage), `9956ae2` (T1b, the
+  fixture-gate extension), `ab9a4dc` (T2, rule, page, root config), `f3a829f` (T3, README row and probe transcript), and
+  the two commits that follow for L6 and the corpus. The slice runs past the ~400 authored changed lines, so the
+  feature is delivered as one pull request and the PR body states the boundary.

@@ -32,10 +32,10 @@ for: `input! ?? "untitled"` instead of `input!`. V2 reports the assertion.
 
 The shape file holds, beside the reported `input! ?? "x"`:
 
-- `input ?? "x"` (no assertion) — silent;
-- `input?.trim() ?? "x"` (optional chain) — silent;
-- `input!.trim()` (assertion with no coalescing) — silent;
-- `(input ?? "x")!.toUpperCase()` (assertion on the coalesced result) — silent;
+- `input ?? "x"` (no assertion): silent;
+- `input?.trim() ?? "x"` (optional chain): silent;
+- `input!.trim()` (assertion with no coalescing): silent;
+- `(input ?? "x")!.toUpperCase()` (assertion on the coalesced result): silent;
 - `input!.label ?? "x"` (assertion inside the left operand) — silent.
 
 The last one is the interesting negative: the outer pattern is `$asserted ?? $right` and the left operand there is the
@@ -66,8 +66,9 @@ the fixtures carry the `.ts` extension per S4.
 ## Severity spelled by the reporter
 
 The JSON reporter prints its severity enum: a plugin `warn` arrives as `"severity": "warning"`, and a plugin `info` as
-`"severity": "info"`. The fourth assertion in the test therefore expects `warning`; that is the reporter's spelling of
-the `warn` severity S6 names, not a different severity.
+`"severity": "info"`. While the rule was at `warn` the fourth assertion expected `warning`; after the severity move it
+expects `info`, which is the same spelling as the shipped severity. The fixture gate promotes the staged copy to `warn`
+and that staged run reports `"warning"` over the same five lines.
 
 ## GREEN
 
@@ -90,13 +91,15 @@ Both modes, with the fixture-local config that enables only this plugin key.
 
 | Command | Exit code | Diagnostics |
 | --- | --- | --- |
-| `biome lint --reporter=json positive.ts` | 0 | 5, on lines 3, 7, 11, 15 and 22, severity `warning` |
-| `biome lint --error-on-warnings positive.ts` | 1 | the same 5 |
+| `biome lint --reporter=json positive.ts` | 0 | 5, on lines 3, 7, 11, 15 and 22 |
+| `biome lint --error-on-warnings positive.ts` | 0 | the same 5, severity `info` |
 | `biome lint --error-on-warnings negative.ts` | 0 | 0 |
 | `biome lint .` from the package root | 0 | none |
 
-The positive fixture exits 1 under `--error-on-warnings` and 0 without it, which is the `warn` row of the severity
-matrix and the dev/prod cut the issue asks for.
+The rule was written at `warn`, where the positive fixture exits 1 under `--error-on-warnings`. After the corpus
+measurement in `fp-corpus.md` put 4 hits in one file, the severity moved to `info` per the budget in
+`plan/02-scope.md`, and the flag now exits 0 too. The fixture gate is unaffected: it stages each rule with
+`severity = "info"` promoted to `warn`, so the positive fixture is still checked for exit 1 there.
 
 ## Plugin inventory
 
