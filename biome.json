@@ -18,7 +18,8 @@
     "biome-quality/noArrayFillWithReferenceType",
     "biome-quality/noUrlInSearchParams",
     "biome-quality/noNonExistentOperator",
-    "biome-quality/noLiteralCall"
+    "biome-quality/noLiteralCall",
+    "biome-quality/noSameArgumentAssert"
   ],
   "formatter": {
     "enabled": true,

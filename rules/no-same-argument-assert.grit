@@ -1,0 +1,57 @@
+language js
+
+// `assert.strictEqual(actual, actual)` compares a value with itself: the
+// comparison holds for every value the expression can produce, and a deep
+// comparison between one expression and the same expression is equally vacuous.
+// The assertion can never fail, so it proves nothing about the code under test
+// while reading exactly like a real check. A test suite loses its guard over
+// the behavior a reviewer believed was asserted, and the loss stays invisible
+// until the bug it should have caught reaches production. Biome 2.6.10 ships no
+// rule for the form (parity row `gap`, `none`), and no built-in rule reports on
+// the fixture with `preset: "none"`.
+//
+// The shape rests on four measured dialect limits, recorded with their probes
+// in `evidence/no-same-argument-assert/probe.md`:
+//
+// - Two top-level patterns in one plugin fail the load with `Failed to compile
+//   the Grit plugin`, so the two arities are two branches of one `or`.
+// - `assert.$method($operand, $operand)` binds the method name, which a
+//   full-match regex then selects, and the repeated metavariable unifies the
+//   two argument positions by source text. `assert.equal(record.id, record.id)`
+//   matches, `assert.equal(record.id, record.value)` does not.
+// - The metavariable unifies text, not values: `assert.equal((a), a)` stays
+//   silent because the parentheses make the two texts differ. That direction is
+//   a false negative, and it is documented rather than widened.
+// - A bare metavariable in the message position binds any expression, so
+//   `assert.equal(a, a, b)` matched until the message position was constrained
+//   to a string or template node. That form is out of scope by design: an
+//   assertion of equality against itself is the defect, not a call with a third
+//   value.
+//
+// The span is the whole call expression, because that is the line a reader has
+// to fix. The receiver stays the literal name `assert`: a different receiver
+// (`strict.equal(a, a)` from `node:assert/strict`), a destructured form and any
+// other assertion library are out of scope, and a matcher chain such as
+// `expect(total).toBe(total + 1)` never matches this shape at all.
+or {
+  `assert.$method($operand, $operand)` as $call where {
+    $method <: r"^(?:equal|strictEqual|deepEqual|deepStrictEqual|strictDeepEqual)$",
+    register_diagnostic(
+      span = $call,
+      message = "This assertion compares an expression with itself, so it can never fail and proves nothing about the code under test.",
+      severity = "warn",
+    ),
+  },
+  // The three-argument form adds a message, which changes nothing about the
+  // comparison. The message has to be a string or a template: a third value in
+  // that position is a different defect and stays out of scope.
+  `assert.$method($operand, $operand, $message)` as $withMessage where {
+    $method <: r"^(?:equal|strictEqual|deepEqual|deepStrictEqual|strictDeepEqual)$",
+    $message <: or { r"^\".*\"$", r"^'.*'$", r"^`.*`$" },
+    register_diagnostic(
+      span = $withMessage,
+      message = "This assertion compares an expression with itself, so it can never fail and proves nothing about the code under test.",
+      severity = "warn",
+    ),
+  },
+}
