@@ -1,0 +1,69 @@
+language js
+
+// `validParams` reports a promise entry point called with an argument count the
+// specification does not consume. The promise still settles, because the extra
+// argument is ignored, so nothing at the call site shows the loss: a cleanup
+// function passed to `catch` as a second handler is a function nobody calls, and
+// a second value passed to `Promise.resolve` is a value nobody reads.
+//
+// The shape is one root `or` with a `where` per branch, because the five entry
+// points need three different arg counts and two different spans.
+//
+// - `Promise.resolve($a, $b)`: the call itself is the pattern, so the argument
+//   count is literal and a call with one argument, or with three, cannot match.
+//   The same reasoning carries the four call-site branches: the snippet fixes the
+//   arity, so the pattern needs no counting.
+// - `$recv.then()`, `$recv.catch($a, $b)`, `$recv.finally($a, $b)`: the member
+//   name is spelled literally, so only those three names match. `$recv` is not
+//   constrained to a promise, which is the limit of this rule: a `Map` with a
+//   two-argument `catch(key, value)` method is correct code and identical at the
+//   syntax level. `then` with one or two handlers matches none of the three
+//   branches, which is what keeps the legal forms silent.
+// - `new Promise($fn)` with the executor read by a regex: an anonymous function
+//   expression is not reachable from a snippet in this dialect. Probed and
+//   recorded in `evidence/valid-params/probe.md`: `function ($a, $b, $c) $body`,
+//   `function ($$$params) $body`, `{ $$$body }` and `($a, $b, $c) => $body` all
+//   match nothing on a file that contains every one of them, while
+//   `` `new Promise($args)` `` matches. The anchor is therefore the construct and
+//   the constraint is a regex over the executor node.
+//
+// That regex is a full match over the node text, not a search: `[\s\S]*` matches
+// the executor, `function` and `^function` alone do not, and
+// `[\s\S]*function[\s\S]*` does. Each alternative therefore starts at the first
+// character and swallows the rest of the node, body included. The parameter
+// lists are read by requiring two commas between the parentheses, which counts
+// a third, fourth or fifth parameter; a default value that itself contains a
+// comma inside a nested call, `(a = f(1, 2), b, c)`, reads as one more parameter
+// and stays silent, which is a false negative rather than a false positive.
+//
+// Both spellings are covered, `function (resolve, reject, extra) {}` and
+// `(resolve, reject, extra) => ...`, because the defect is the declaration and
+// not the syntax. An executor that declares one parameter or two, in either
+// spelling, matches neither alternative: the constructor supplies two arguments
+// and declaring fewer is legal.
+//
+// Severity is `info`, and it is the floor of this package: the promise settles
+// correctly, so no correctness argument holds for every hit, and `.then()` with
+// no arguments is a deliberate way to adopt a thenable. The rule never fails a
+// build, with or without `--error-on-warnings`.
+or {
+  `Promise.resolve($a, $b)` as $call where {
+    register_diagnostic(span = $call, message = "Promise.resolve consumes one argument; the second is ignored, so the value it carries is never read. Pass a single value, or chain a call on the returned promise.", severity = "info")
+  },
+  `$recv.then()` as $call where {
+    register_diagnostic(span = $call, message = "A then call with no handlers installs none, so work that was meant to happen when the receiver settles never runs. Pass the handler, or drop the call when the intent is only to adopt the thenable.", severity = "info")
+  },
+  `$recv.catch($a, $b)` as $call where {
+    register_diagnostic(span = $call, message = "A catch call consumes one handler; the second argument is ignored and never invoked. Chain a second catch on the returned promise, which covers a rejection thrown by the first handler.", severity = "info")
+  },
+  `$recv.finally($a, $b)` as $call where {
+    register_diagnostic(span = $call, message = "A finally call consumes one handler; the second argument is ignored and never invoked. Put both steps in the single handler, which runs on fulfilment and on rejection.", severity = "info")
+  },
+  `new Promise($fn)` as $new where {
+    $fn <: or {
+      r"^(?:async\s+)?function\s*\*?\s*[^(]*\([^)]*,[^)]*,[^)]*\)[\s\S]*$",
+      r"^(?:async\s*)?\([^)]*,[^)]*,[^)]*\)\s*=>[\s\S]*$",
+    },
+    register_diagnostic(span = $fn, message = "The Promise constructor calls its executor with two arguments, so a parameter declared past the second is always undefined. Declare the parameters the executor receives.", severity = "info")
+  },
+}
