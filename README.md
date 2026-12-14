@@ -56,6 +56,7 @@ npx biome inspect plugins
 | `noImpossibleLengthComparison` | `unicorn/no-impossible-length-comparison` | `warn` | A comparison against `.length` or `.size` that is always true or always false. |
 | `noObjectAsDefaultParameter` | `unicorn/no-object-as-default-parameter` | `warn` | An object or array literal used as a parameter default, which is created again on every call. |
 | `preferThenCatch` | `unicorn/prefer-then-catch` | `info` | A two-argument `.then(onOk, onErr)` call, where a thrown handler leaves the chain uncovered. |
+| `noArrayFillWithReferenceType` | `unicorn/no-array-fill-with-reference-type` | `warn` | A `fill` call whose argument is a literal reference value, so every slot aliases one object. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.

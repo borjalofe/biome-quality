@@ -43,6 +43,9 @@
       },
       {
         "preferThenCatch": "./rules/prefer-then-catch.grit"
+      },
+      {
+        "noArrayFillWithReferenceType": "./rules/no-array-fill-with-reference-type.grit"
       }
     ]
   }

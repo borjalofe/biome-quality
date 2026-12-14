@@ -14,7 +14,8 @@
     "biome-quality/noDuplicateLogicalOperands",
     "biome-quality/noImpossibleLengthComparison",
     "biome-quality/noObjectAsDefaultParameter",
-    "biome-quality/preferThenCatch"
+    "biome-quality/preferThenCatch",
+    "biome-quality/noArrayFillWithReferenceType"
   ],
   "formatter": {
     "enabled": true,
