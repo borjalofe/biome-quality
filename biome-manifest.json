@@ -58,6 +58,9 @@
       },
       {
         "noSameArgumentAssert": "./rules/no-same-argument-assert.grit"
+      },
+      {
+        "noNewStatics": "./rules/no-new-statics.grit"
       }
     ]
   }
