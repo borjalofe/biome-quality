@@ -1,0 +1,42 @@
+language js
+
+// `noUrlInSearchParams` reports `new URLSearchParams(<url>)`, where the query
+// parser reads the URL as a query string and the scheme and path become part of
+// a parameter name.
+//
+// `URLSearchParams` splits its argument at the first `=`, percent-encodes what it
+// does not recognise, and never looks for a scheme. Handed
+// `"https://example.com/?page=2"` it produces one pair whose name is
+// `https://example.com/?page` and whose value is `2`, so `get("page")` returns
+// `null`: the call succeeds, the object is non-empty, and the failure only shows
+// at the later read. `new URL(text).searchParams` is the call that parses a URL.
+//
+// The shape is one snippet over the constructor call with its argument as a
+// metavariable, and the argument then tested against a regex. The rule needs no
+// arity repetition because the constructor takes one argument.
+//
+// The regex is a full match against the node's text, which is why it starts with
+// the quote and closes with `.*`: `r"[A-Za-z][A-Za-z0-9+.-]*://.*"` matches
+// nothing on this dialect even though the value starts with a scheme, while the
+// quote-prefixed spelling matches. Both quote characters are listed, so a
+// template literal with no substitution is covered by the same pattern as a
+// string literal, and the scheme itself stays open: `[A-Za-z][A-Za-z0-9+.-]*`
+// covers http, https, ws, wss, ftp, file and anything else shaped like a scheme.
+//
+// A scheme-relative string such as `"//example.com/?a=1"` has no scheme token, so
+// it cannot match, and neither can a query string with no `://` in it. A binding
+// or a parameter that holds the URL is invisible to a syntax pattern, which is
+// this rule's main declared false negative.
+//
+// `register_diagnostic` takes a literal message, so the text names the defect in
+// general terms and the span carries the call it was found on. The span is the
+// `new` expression, so the reported line is where it starts, and a chained read
+// such as `.get("q")` is not underlined.
+//
+// Severity `info`: the call does what its specification says and the result is
+// local to one expression, so the rule reports a wrong read a reviewer can see
+// from the literal and never fails a build on its own.
+`new URLSearchParams($a)` as $params where {
+  $a <: r"(?:\x22|\x60)[A-Za-z][A-Za-z0-9+.-]*://.*",
+  register_diagnostic(span = $params, message = "This URLSearchParams call parses a full URL as a query string: the scheme and path become part of a parameter name, so a later get() for the parameter you meant returns null. Use new URL(text).searchParams to read the URL's own parameters.", severity = "info")
+}

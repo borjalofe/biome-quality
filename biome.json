@@ -15,7 +15,8 @@
     "biome-quality/noImpossibleLengthComparison",
     "biome-quality/noObjectAsDefaultParameter",
     "biome-quality/preferThenCatch",
-    "biome-quality/noArrayFillWithReferenceType"
+    "biome-quality/noArrayFillWithReferenceType",
+    "biome-quality/noUrlInSearchParams"
   ],
   "formatter": {
     "enabled": true,
