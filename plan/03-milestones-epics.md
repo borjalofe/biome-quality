@@ -56,6 +56,10 @@ Correction, issue #25: `noCommaOrLogicalOrCase` also left the wave. The label of
 snippet language cannot name, because a switch matches only when every clause and consequent is spelled out (ADR
 0004), so the concept is `not-expressible` as well.
 
+Correction, issue #26: `noNewStatics` ships at `info`, not `warn`. Its corpus reports 78 hits in 503,154 lines, 71 of them
+on a receiver bound to another promise library, so the per-file limit (23) and the per-1,000-line limit (5.03) are both
+tripped. The wave is thirteen rules: eight `warn`, five `info`.
+
 No child issues yet. The epic carries the named pools from `plan/gap-inventory.tsv`: unicorn array and collection rules
 (`no-array-reverse`, `no-array-splice`, `prefer-array-flat`, `no-array-concat-in-loop`, `prefer-array-from-async`,
 `prefer-array-from-range`), unicorn DOM rules (`prefer-dom-node-append`, `prefer-dom-node-remove`,

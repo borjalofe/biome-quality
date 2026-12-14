@@ -39,7 +39,7 @@ Four stay at `info`: `preferThenCatch`, `noUrlInSearchParams`, `validParams`, `r
 - [ ] T21 `noLiteralCall` (sonarjs/no-literal-call) - warn
 - [ ] T22 `noSameArgumentAssert` (sonarjs/no-same-argument-assert) - warn
 - [ ] T23 `noCommaOrLogicalOrCase` (sonarjs/comma-or-logical-or-case) - not shipped, see the second correction below
-- [ ] T24 `noNewStatics` (promise/no-new-statics) - warn
+- [ ] T24 `noNewStatics` (promise/no-new-statics) - info (declared `warn`, dropped by the corpus)
 - [ ] T25 `validParams` (promise/valid-params) - info
 - [ ] T26 `noNonNullAssertedNullishCoalescing` (@typescript-eslint/no-non-null-asserted-nullish-coalescing) - warn
 - [ ] T27 `requireChildProcessTimeout` (n/require-child-process-timeout) - info
@@ -57,7 +57,11 @@ T23 `noCommaOrLogicalOrCase` ships no rule. The label of a `case` clause is deci
 cannot name that position: a switch pattern matches only when every clause and every consequent is spelled out, `$$$`
 has no meaning in a clause list or a case body, and `switch_case()`, `case_clause()` and `js_case_clause()` fail the
 plugin load (ADR 0004). The body keeps the original specification; the concept is `not-expressible` in
-`plan/parity-table.tsv`. The wave ships thirteen rules.
+`plan/parity-table.tsv`.
+
+T24 `noNewStatics` ships at `info`. The form is expressible and the rule works, but the corpus reports 71 of its 78 hits
+on a receiver bound to another promise library, tripping both declared limits, so the severity dropped from the declared
+`warn` by the S7 path of the issue. The wave ships thirteen rules: eight `warn` and five `info`.
 
 ## Candidates refused from this wave
 

@@ -47,3 +47,19 @@ Target: thirteen rules in the wave after #22 and #25 left it; this is the eleven
 - L7. Deviation from the issue's acceptance: it expects `biome inspect plugins` to report 24 rules, and it expects
   `npm test` to print 102 tests. The suite figure holds (98 plus 4 new), the plugin figure does not: this package ships
   19 rules today, so the count becomes 20. Recorded in the PR body and the issue comment.
+- L8. Corpus round one, base 21 repositories: 1,822 files, 376,380 lines, 0 hits. A zero-hit corpus proves nothing, so a
+  second part was built from GitHub code search. A token query for `new Promise.resolve(` returns 2,486,272 items and
+  twelve files picked from it under `path:src` carry zero exact occurrences, so the counts are noise. The
+  quoted-phrase query returns 702 items whose files do carry the form.
+- L9. Supplement one, ten repositories cloned from the token search: 489 files, 46,217 lines, 0 hits. Supplement two,
+  eight repositories cloned from the quoted-phrase search: 933 files, 80,557 lines, 78 hits, worst file 23 hits. Total
+  39 repositories, 3,244 files, 503,154 lines, 78 hits, 0.155 per 1,000 lines.
+- L10. Classification of the 78 hits: 7 true positives, 71 false positives. The split follows the import. Every
+  repository above two hits binds another promise library to the name `Promise` (`const Promise = require('bluebird')`
+  in `Gottwik/Enduro`, `Gottwik/enduro2` and `silexlabs/unifile`; `import Promise from './Promise'` in
+  `fahad19/firenze`), and those four repositories hold both tripped limits: 23 hits in `test/index.js` and 5.03 hits per
+  1,000 lines.
+- L11. Requirement change, S7 of the issue: the budget is exceeded, so the shipped severity drops from `warn` to `info`.
+  The rule file, the test's severity assertion, the docs page, the README row, the evidence and the three plan files carry
+  `info`; the drop is posted as a comment on the issue. `info` exits 0 with and without `--error-on-warnings`, so the
+  acceptance rows that expected exit 1 are the two rows the deviation comment names.
