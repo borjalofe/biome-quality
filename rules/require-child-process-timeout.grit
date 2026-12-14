@@ -1,0 +1,44 @@
+// A child process started through `spawn`, `exec` or `execFile` without a `timeout`
+// or an abort `signal` runs until it exits on its own. A hung command, a shell
+// pipeline blocked on the network or a prompt waiting for input then holds the
+// parent, its worker slot and its file descriptors for as long as the child lives,
+// and the call site looks correct while it happens.
+//
+// Severity is `info`: the detected call is correct JavaScript and the child usually
+// finishes. The missing bound is paid at the operational layer, under conditions the
+// file cannot see, so a project that supervises its own workers must be able to run
+// this rule without failing its build.
+//
+// Shape: the dialect has no variadic call pattern and no object pattern that accepts
+// an empty or unknown property list, so the rule cannot branch on whether the options
+// argument is an object literal. It enumerates the three callee names with their
+// arities and reports when the call carries neither `timeout` nor `signal`. The span is
+// the whole call.
+//
+// Consequence, accepted and documented: `spawn(cmd, args, options)` is reported even
+// when the variable carries a timeout, `exec(cmd, cb)` is reported even when `cb` is a
+// wrapper that bounds the child, and a local function or parameter that happens to be
+// named `exec` or `spawn` is reported too. The synchronous family (`spawnSync`,
+// `execSync`, `execFileSync`), `fork`, and any callee reached through a member
+// expression, a namespace import or an alias are not matched.
+language js
+
+or {
+  `spawn($a)`,
+  `spawn($a, $b)`,
+  `spawn($a, $b, $c)`,
+  `exec($a)`,
+  `exec($a, $b)`,
+  `exec($a, $b, $c)`,
+  `execFile($a, $b)`,
+  `execFile($a, $b, $c)`,
+  `execFile($a, $b, $c, $d)`,
+} as $call where {
+  $call <: not contains `timeout`,
+  $call <: not contains `signal`,
+  register_diagnostic(
+    span = $call,
+    message = "This child process has no timeout and no abort signal, so a hung command holds the parent until the child exits on its own. Add a timeout or a signal, or leave the call unbounded on purpose.",
+    severity = "info",
+  ),
+}
