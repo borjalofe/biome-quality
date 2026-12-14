@@ -99,3 +99,7 @@ L9. Deviations, for the issue comment: the suite total is 82 rather than the quo
 `main` after #56; `biome inspect plugins` reports 15 plugin rules rather than the quoted 17, because v1.0.0 closed with
 11 rules rather than 12; the manifest entry lands with the rule and its page in T2 instead of T1, recorded in L5; and
 the corpus yields one classified hit rather than ten.
+
+L10. Slice: 638 authored changed lines in three commits, past the ~400-line review slice. The boundary is recorded here
+rather than by splitting one rule across pull requests, since the RED test, the rule, the page and the budget are one
+story a reviewer reads top to bottom. Delivery shape: one pull request.
