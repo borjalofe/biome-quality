@@ -10,7 +10,7 @@ const SLUG = "no-non-existent-operator";
 // accumulation. The fixture pins the three spellings plus a member target and a
 // member operand, and keeps compound assignment, a binary right side, an
 // increment, a declarator and a plain literal assignment silent.
-// Severity is `warn`: plain lint exits 0, `--error-on-warnings` exits 1.
+// Severity is `info`, decided by the false-positive budget: no invocation fails.
 const EXPECTED_LINES = [3, 9, 15, 22, 29];
 
 test("the positive fixture reports exactly 5 diagnostics", () => {
@@ -21,8 +21,8 @@ test("the positive fixture reports exactly 5 diagnostics", () => {
     5,
     `expected 5 diagnostics, got ${diagnostics.length}:\n${JSON.stringify(diagnostics, null, 2)}`,
   );
-  // A `warn` diagnostic does not fail a plain lint run.
-  assert.equal(status, 0, "biome lint without --error-on-warnings must exit 0 on warn");
+  // An `info` diagnostic fails no lint run, with or without `--error-on-warnings`.
+  assert.equal(status, 0, "biome lint must exit 0 on info");
 });
 
 test("the 5 diagnostics land on lines 3, 9, 15, 22 and 29", () => {
@@ -47,7 +47,7 @@ test("every diagnostic carries severity warn", () => {
   assert.ok(diagnostics.length > 0, "no diagnostics to check");
   for (const diagnostic of diagnostics) {
     // The JSON reporter prints the severity enum, so a plugin `warn` arrives as
-    // `warning`; the human reporter prints `warn`.
-    assert.equal(diagnostic.severity, "warning", `unexpected severity at line ${diagnostic.line}`);
+    // `warning` while `info` arrives as `info`.
+    assert.equal(diagnostic.severity, "info", `unexpected severity at line ${diagnostic.line}`);
   }
 });
