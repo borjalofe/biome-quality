@@ -100,3 +100,7 @@ L8. Deviations, for the issue comment: the suite total is 86 rather than the quo
 11 rules rather than 12; the manifest entry lands with the rule and its page in T2 rather than in T1, since
 `test/manifest.test.js` fails on an entry with no page; the corpus yields no hit at all, so the ten classified hits come
 from a measured shape file instead; and the two predicted false positives do not occur.
+
+L9. Slice: 672 authored changed lines in three commits, past the ~400-line review slice, recorded here instead of by
+splitting one rule across pull requests, since the RED test, the rule, the page and the budget are one story. Delivery
+shape: one pull request.
