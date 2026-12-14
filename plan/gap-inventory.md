@@ -1,4 +1,4 @@
-# Gap inventory: 290 concepts Biome 2.6.10 does not cover
+# Gap inventory: 289 concepts Biome 2.6.10 does not cover
 
 Candidate pool for later releases. Every entry is a `gap` verdict in `parity-table.tsv`:
 syntax-only expressible and not covered by a Biome lint rule or assist action.
@@ -171,12 +171,11 @@ syntax-only expressible and not covered by a Biome lint rule or assist action.
 - `unicorn/text-encoding-identifier-case` — Enforce consistent case for text encoding identifiers. [none]
 - `unicorn/try-complexity` — Limit the complexity of `try` blocks. [none]
 
-## sonarjs (64)
+## sonarjs (63)
 
 - `sonarjs/arrow-function-convention` — Braces and parentheses should be used consistently with arrow functions [closest: useConsistentArrowReturn]
 - `sonarjs/bool-param-default` — Optional boolean parameters should have default value [none]
 - `sonarjs/chai-determinate-assertion` — Chai assertions should have only one reason to succeed [none]
-- `sonarjs/comma-or-logical-or-case` — Comma and logical OR operators should not be used in switch cases [closest: noCommaOperator]
 - `sonarjs/composite-assertions` — Composite assertions should be split [none]
 - `sonarjs/content-security-policy` — Content security policy fetch directives should not be disabled [none]
 - `sonarjs/cookie-no-httponly` — Cookies should have the "HttpOnly" flag [none]

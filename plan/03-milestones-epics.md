@@ -48,9 +48,13 @@ Epic: `[EPIC] v1.1.0 second wave: fifteen literal-shape defects`
 
 Children: T13-T27, one issue per rule, listed in `plan/issues/epic-v1.1.0.md` and in `plan/02-scope.md` under Band A. The pool that used to live here (unicorn array and DOM, `n/prefer-global/*`, `promise/*`) moved to v1.2.0, where admission requires a corpus measurement.
 
-Correction, issue #22: this milestone ships fourteen rules. `noUselessIncrement` left the wave because Biome 2.6.10's
+Correction, issue #22: this milestone ships thirteen rules. `noUselessIncrement` left the wave because Biome 2.6.10's
 GritQL cannot compare the two sides of an assignment (ADR 0003), so the concept is `not-expressible` rather than
 delivered. See `plan/02-scope.md` for the corrected count.
+
+Correction, issue #25: `noCommaOrLogicalOrCase` also left the wave. The label of a `case` clause is a position the
+snippet language cannot name, because a switch matches only when every clause and consequent is spelled out (ADR
+0004), so the concept is `not-expressible` as well.
 
 No child issues yet. The epic carries the named pools from `plan/gap-inventory.tsv`: unicorn array and collection rules
 (`no-array-reverse`, `no-array-splice`, `prefer-array-flat`, `no-array-concat-in-loop`, `prefer-array-from-async`,

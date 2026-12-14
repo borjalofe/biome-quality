@@ -571,7 +571,7 @@ sonarjs/class-name	Class names should comply with a naming convention	native-oth
 sonarjs/class-prototype	Class methods should be used instead of "prototype" assignments	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
 sonarjs/code-eval	Dynamic code execution should not use user-controlled data	out-of-reach	dataflow		problem
 sonarjs/cognitive-complexity	Cognitive Complexity of functions should not be too high	native-other-name	complexity.noExcessiveCognitiveComplexity		suggestion
-sonarjs/comma-or-logical-or-case	Comma and logical OR operators should not be used in switch cases	gap	none (closest: noCommaOperator)		problem
+sonarjs/comma-or-logical-or-case	Comma and logical OR operators should not be used in switch cases	not-expressible	the case label cannot be named: no wildcard for a clause list or a case body, no case node kind, and `$a, $b` matches no comma expression (evidence/no-comma-or-logical-or-case/probe.md)		problem
 sonarjs/comment-regex	Track comments matching a regular expression	out-of-reach	comments		suggestion
 sonarjs/composite-assertions	Composite assertions should be split	gap	none		suggestion
 sonarjs/concise-regex	Regular expression quantifiers and character classes should be used concisely	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		suggestion
