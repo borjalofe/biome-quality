@@ -171,3 +171,16 @@ manifest test 2 pass 0 fail, `biome inspect plugins` lists `noObjectAsDefaultPar
 `npm run lint:fixture` 26 files 0 failures, and the four lint runs of S6 at exit 1 / 0 / 0 / 0 with 5 warnings on lines
 2, 8, 15, 21 and 26. Pull request #55 opened with `Closes #17` against `main`, both CI jobs green. The deviations of L9
 and L8 are posted as a comment on issue #17. The merge stays with the issue owner.
+
+L12. Final review of the diff found two documentation defects, both fixed inside this pull request:
+
+- `README.md` enumerated the rule pages and the list had stopped at `param-names.md`, missing rules 11, 12 and 13. It now
+  points at `docs/rules/<ruleSlug>.md` with one example, since `test/manifest.test.js` already enforces a page per entry,
+  so the list cannot go stale again. Commit `33293ce`.
+- The rule page claimed a default after a string default in the same list stays silent,
+  `function f(a = "x", b = {})`. The claim was true of the first shape and false after string literals started matching
+  whole: the pattern now reports the `{}` at `1:25`. The claim was removed. Commit `874ee8c`.
+
+Both are documentation only; `rules/no-object-as-default-parameter.grit` did not change after the acceptance battery of
+L11. Final head `33293ce`, both CI jobs green, `npm test` 74 pass 0 fail and the fixture gate 26 files 0 failures
+re-observed locally on that commit.
