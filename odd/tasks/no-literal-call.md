@@ -65,3 +65,24 @@ literal family, and a repeated-paren wrapper (`((5))`) needs the `\(*` form rath
 
 L4. Probe finding: numeric separators (`(1_000)`) and bigint (`(5n)`) match a leading-digit class that carries
 `_`, `.` and letters; a leading-dot literal (`(.5)`) needs its own alternative.
+
+L5. Slice boundary crossed: commit 3 closed at 518 authored changed lines across three commits, past the ~400-line
+review slice. The crossing is the docs unit, and the delivery shape stays one pull request because the rule, its page,
+the README row and the two evidence records are one reviewable change about one rule; splitting them would separate a
+manifest entry from its page, which this repository requires in the same tree.
+
+L6. Deviation, to be posted as an issue comment: `docs/rules/no-literal-call.md` moved from work unit 3 into work unit 2.
+`test/manifest.test.js` fails while a manifest entry has no page, so keeping the page in the documentation unit would
+make the rule commit red on the full suite.
+
+L7. Corpus finding, pre-release: round one of the false-positive measurement reported 4 hits, all in
+`taskjs/spec/client/.index.bundle.js:13660`, and all four were the same false-positive class, a numeric method call
+(`0.00008.toFixed(3)`, `0.9.toFixed(0)`, `1.255.toFixed(2)`, `1000000000000000128.0.toFixed(0)`). The numeric pattern
+read the member chain as a number because its class admitted letters after a dot. Fixed by stating the digits, the
+exponent and the bigint suffix separately; round two reports 0 hits over 1,822 files and 376,380 lines.
+
+L8. Deviation, to be posted as an issue comment: `test/fixtures/no-literal-call/negative.js` grew from 26 to 31 lines.
+The added case is the unparenthesized spelling of the member-position class the issue already declares out of scope
+(`return 0.5.toFixed(2) + value;`), because the parenthesized case the issue pins was safe only by accident and the
+corpus proved the other spelling was not. The positive fixture is unchanged at 24 lines, and the four assertions are
+unchanged.
