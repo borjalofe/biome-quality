@@ -54,13 +54,11 @@ npx biome inspect plugins
 | `paramNames` | `promise/param-names` | `info` | A `new Promise` executor whose first two parameters are not `resolve` and `reject`, in that order. |
 | `noDuplicateLogicalOperands` | `unicorn/no-duplicate-logical-operands` | `warn` | A logical expression whose adjacent operands are the same identifier or member access. |
 | `noImpossibleLengthComparison` | `unicorn/no-impossible-length-comparison` | `warn` | A comparison against `.length` or `.size` that is always true or always false. |
+| `noObjectAsDefaultParameter` | `unicorn/no-object-as-default-parameter` | `warn` | An object or array literal used as a parameter default, which is created again on every call. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
-`docs/rules/<ruleSlug>.md`: `docs/rules/no-equals-in-for-termination.md`,
-`docs/rules/prefer-promise-shorthand.md`, `docs/rules/no-useless-promise-resolve-reject.md`,
-`docs/rules/no-duplicate-module-imports.md`, `docs/rules/no-absolute-import-path.md`,
-`docs/rules/no-webpack-loader-syntax.md`, `docs/rules/no-empty-named-blocks.md`,
-`docs/rules/no-undefined-assignment.md`, `docs/rules/no-code-after-done.md` and `docs/rules/param-names.md`.
+`docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.
+The page is required: `test/manifest.test.js` fails when a listed rule has no page.
 
 ## Severity and exit codes
 

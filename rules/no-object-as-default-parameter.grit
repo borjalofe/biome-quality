@@ -1,0 +1,75 @@
+language js
+
+// `noObjectAsDefaultParameter` reports a parameter whose default value is an
+// object or array literal, `function configure(options = {}) {}`.
+//
+// A parameter default is evaluated on every call, so the literal is created
+// again each time the argument is omitted. Code that writes into it,
+// `options.retries = 3`, loses the write when the call returns while the
+// assignment reads like persisted state, and a caller who passes
+// `{ timeout: 5 }` replaces the defaults instead of overriding one key. The
+// signature cannot say which of the two the body was written against.
+//
+// The shape is found from the formal parameter list, because this dialect has
+// no way to match a parameter default directly: a function snippet such as
+// `function $n($p = $lit) { $b }` resolves no match, and a method snippet
+// matches only when the method name is a literal, so a single parameter
+// pattern cannot cover declarations, methods and arrows. A bare `$params`
+// metavariable constrained by a full-match regex over its own text binds every
+// formal parameter list in the file: declarations, function expressions, class
+// methods, object methods and arrow parameters alike.
+//
+// Two branches, because the span has to sit on the literal:
+//
+//   `{}` and `[]`                  an empty default, and the fallback of a
+//                                  destructured pattern, `({ a = 1 } = {})`
+//   `{ ... }`                      an object literal with entries,
+//                                  `options = { retries: 1 }`
+//
+// The empty branch runs first, so a destructured parameter reports the `{}`
+// fallback rather than the pattern on its left, which carries the same braces.
+// `or` stops at the first matching branch, so a single parameter list reports
+// once.
+//
+// The regexes keep the assignment from being read out of a shape that is not a
+// default. `=>` is excluded on both sides of the separator, so an arrow
+// callback passed to a call, `foo(x => { const o = {}; })`, never reports.
+// Parentheses are excluded from the parameter list text, so a default built by
+// a call, `options = Object.create(null)` or `options = merge({})`, never
+// reports, and neither does a call argument that contains a call. Braces are
+// excluded from the text before the first literal in the object branch, so a
+// destructuring pattern, `({ a, b } = { a: 1 })`, is not read as the literal.
+//
+// `register_diagnostic` takes a literal message, so the text names the defect
+// in general terms and cannot repeat the parameter it was found on.
+//
+// String literals are matched whole and never opened, so an `=` inside one
+// cannot stand in for the assignment: a call whose first argument holds one,
+// `fetch("/x?page=1", { a: 1 })`, is a call argument, and the quoted text
+// consumes its own `=` before the separator is reached. All three quote forms
+// take the same shape, `\x22` for a double quote, `\x27` for a single one and
+// `\x60` for a backtick, because only the escape keeps the pattern readable in
+// a GritQL string.
+//
+// A dot is allowed only as part of a rest element, `...rest`. A parameter name
+// never holds one, while a parenthesized assignment does, `(this.cache = {})`,
+// so the restriction keeps an assignment expression from reading as a
+// parameter list; the destructuring rest form still matches.
+
+or {
+  // An empty object or array literal default, including the fallback of a
+  // destructured pattern.
+  `$params` where {
+    $params <: r"^\((?:[^()=\x22\x27\x60.]|\x22[^\x22]*\x22|\x27[^\x27]*\x27|\x60[^\x60]*\x60|\x2e\x2e\x2e|=[^=>])*=[^=<>()]*\)$",
+    $params <: contains $literal,
+    $literal <: or { r"^\{\}$", r"^\[\]$" },
+    register_diagnostic(span = $literal, message = "This parameter default is an object or array literal, so it is created again on every call: a write into it is discarded when the call returns, and a caller who passes a value replaces the whole default instead of overriding one key. Move the defaults to a module-level constant and merge the argument into it, or keep the default out of the signature.", severity = "warn")
+  },
+  // An object literal default with entries, `options = { retries: 1 }`.
+  `$params` where {
+    $params <: r"^\((?:[^(){}=\x22\x27\x60.]|\x22[^\x22]*\x22|\x27[^\x27]*\x27|\x60[^\x60]*\x60|\x2e\x2e\x2e|=[^=>])*=[^=<>{}()]*\{[\s\S]*\)$",
+    $params <: contains $literal,
+    $literal <: r"^\{[\s\S]*\}$",
+    register_diagnostic(span = $literal, message = "This parameter default is an object or array literal, so it is created again on every call: a write into it is discarded when the call returns, and a caller who passes a value replaces the whole default instead of overriding one key. Move the defaults to a module-level constant and merge the argument into it, or keep the default out of the signature.", severity = "warn")
+  }
+}
