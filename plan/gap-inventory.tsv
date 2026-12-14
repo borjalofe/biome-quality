@@ -185,7 +185,6 @@ sonarjs/no-incomplete-assertions	Assertions should be complete	gap	none
 sonarjs/cookie-no-httponly	Cookies should have the "HttpOnly" flag	gap	none
 sonarjs/inverted-assertion-arguments	Assertion arguments should be passed in the correct order	gap	none
 sonarjs/arrow-function-convention	Braces and parentheses should be used consistently with arrow functions	gap	none (closest: useConsistentArrowReturn)
-sonarjs/comma-or-logical-or-case	Comma and logical OR operators should not be used in switch cases	gap	none (closest: noCommaOperator)
 sonarjs/no-os-command-from-path	OS commands should not rely on PATH resolution	gap	none
 sonarjs/no-empty-collection	Empty collections should not be accessed or iterated	gap	none
 sonarjs/weak-ssl	Weak SSL/TLS protocols should not be used	gap	none

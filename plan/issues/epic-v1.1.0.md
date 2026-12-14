@@ -38,7 +38,7 @@ Four stay at `info`: `preferThenCatch`, `noUrlInSearchParams`, `validParams`, `r
 - [ ] T20 `noUselessIncrement` (sonarjs/no-useless-increment) - not shipped, see the correction below
 - [ ] T21 `noLiteralCall` (sonarjs/no-literal-call) - warn
 - [ ] T22 `noSameArgumentAssert` (sonarjs/no-same-argument-assert) - warn
-- [ ] T23 `noCommaOrLogicalOrCase` (sonarjs/comma-or-logical-or-case) - warn
+- [ ] T23 `noCommaOrLogicalOrCase` (sonarjs/comma-or-logical-or-case) - not shipped, see the second correction below
 - [ ] T24 `noNewStatics` (promise/no-new-statics) - warn
 - [ ] T25 `validParams` (promise/valid-params) - info
 - [ ] T26 `noNonNullAssertedNullishCoalescing` (@typescript-eslint/no-non-null-asserted-nullish-coalescing) - warn
@@ -49,8 +49,15 @@ Four stay at `info`: `preferThenCatch`, `noUrlInSearchParams`, `validParams`, `r
 T20 `noUselessIncrement` ships no rule. The detection needs the assigned target and the postfix operand to be the same
 text, and Biome 2.6.10's GritQL has no primitive for that (no backreferences, no capturing groups, assignment and
 postfix snippets match nothing). The body keeps the original specification; the issue carries the probe and the
-closing measurement, and the concept is `not-expressible` in `plan/parity-table.tsv` under ADR 0003. The wave ships
-fourteen rules.
+closing measurement, and the concept is `not-expressible` in `plan/parity-table.tsv` under ADR 0003.
+
+## Correction, issue #25
+
+T23 `noCommaOrLogicalOrCase` ships no rule. The label of a `case` clause is decidable from the file, but the dialect
+cannot name that position: a switch pattern matches only when every clause and every consequent is spelled out, `$$$`
+has no meaning in a clause list or a case body, and `switch_case()`, `case_clause()` and `js_case_clause()` fail the
+plugin load (ADR 0004). The body keeps the original specification; the concept is `not-expressible` in
+`plan/parity-table.tsv`. The wave ships thirteen rules.
 
 ## Candidates refused from this wave
 

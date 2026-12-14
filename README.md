@@ -118,6 +118,7 @@ git config core.hooksPath .githooks
 | `docs/adr/0001-distribution.md` | Why the package ships as a manifest-backed plugin package |
 | `docs/adr/0002-built-in-coverage-wins.md` | Why a rule that duplicates a built-in does not ship |
 | `docs/adr/0003-a-rule-that-compares-two-subtrees-does-not-ship.md` | Why a concept the dialect cannot express is not a rule |
+| `docs/adr/0004-a-rule-that-must-anchor-on-a-case-label-does-not-ship.md` | Why a position the dialect cannot name is not a rule |
 | `test/rules/`               | Behaviour tests per rule                                    |
 | `test/fixtures/`            | Positive and negative fixtures per rule                     |
 | `test/manifest.test.js`     | Manifest schema and filesystem agreement                    |
