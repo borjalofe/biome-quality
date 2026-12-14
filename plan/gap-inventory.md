@@ -1,4 +1,4 @@
-# Gap inventory: 291 concepts Biome 2.6.10 does not cover
+# Gap inventory: 290 concepts Biome 2.6.10 does not cover
 
 Candidate pool for later releases. Every entry is a `gap` verdict in `parity-table.tsv`:
 syntax-only expressible and not covered by a Biome lint rule or assist action.
@@ -171,7 +171,7 @@ syntax-only expressible and not covered by a Biome lint rule or assist action.
 - `unicorn/text-encoding-identifier-case` — Enforce consistent case for text encoding identifiers. [none]
 - `unicorn/try-complexity` — Limit the complexity of `try` blocks. [none]
 
-## sonarjs (65)
+## sonarjs (64)
 
 - `sonarjs/arrow-function-convention` — Braces and parentheses should be used consistently with arrow functions [closest: useConsistentArrowReturn]
 - `sonarjs/bool-param-default` — Optional boolean parameters should have default value [none]
@@ -216,7 +216,6 @@ syntax-only expressible and not covered by a Biome lint rule or assist action.
 - `sonarjs/no-same-argument-assert` — Assertions should not be given twice the same argument [none]
 - `sonarjs/no-trivial-assertions` — Assertions should not be trivially true [none]
 - `sonarjs/no-undefined-assignment` — undefined should not be assigned [closest: noUselessUndefinedInitialization]
-- `sonarjs/no-useless-increment` — Values should not be uselessly incremented [closest: noMisrefactoredShorthandAssign]
 - `sonarjs/no-vue-class-component` — Vue components should not use the deprecated "vue-class-component" or "vue-property-decorator" libraries [none]
 - `sonarjs/no-weak-cipher` — Cipher algorithms should be robust [none]
 - `sonarjs/no-weak-keys` — Cryptographic keys should be robust [none]

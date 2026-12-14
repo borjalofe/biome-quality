@@ -72,6 +72,14 @@ fifteen need no member-name knowledge, no call-arity semantics and no judgment.
 Eleven `warn`, four `info`, zero `error`. The false-positive budget stays a work unit inside each issue: a rule that
 exceeds it is excluded or held at `info`, and the deviation goes to the issue as a comment.
 
+**Correction, issue #22.** `noUselessIncrement` left v1.1.0 with no rule file. Deciding `i = i++` needs the same text on
+both sides of the assignment, and Biome 2.6.10's GritQL cannot state that: an assignment snippet with a metavariable
+target matches nothing, the postfix update expression is unreachable from a snippet or a node pattern, and the only
+remaining anchor, a full-match regex over the statement text, cannot repeat a capture (no backreferences, no capturing
+groups). The concept is now `not-expressible` in `plan/parity-table.tsv` under
+[ADR 0003](../docs/adr/0003-a-rule-that-compares-two-subtrees-does-not-ship.md). v1.1.0 ships fourteen rules: ten
+`warn` and four `info`.
+
 Two candidates were considered and refused from Band A: `unicorn/no-incorrect-template-string-interpolation` needs a
 model of how an escaping mistake renders, and `unicorn/consistent-assert` needs a configurable convention.
 
@@ -89,7 +97,7 @@ model of how an escaping mistake renders, and `unicorn/consistent-assert` needs 
 | Security posture rules | about 30 candidates | The sibling `biome-security` package owns that scope: `sonarjs/no-os-command-from-path`, cookie flags, CSP, HSTS, clear-text protocols, weak ciphers |
 | `promise/no-multiple-resolved` | 1 | Needs counting resolutions inside a function body; GritQL has no counting primitive |
 
-Remaining gap pool for later releases: 291 concepts in `plan/gap-inventory.md`.
+Remaining gap pool for later releases: 290 concepts in `plan/gap-inventory.md`.
 
 ## False-positive budget
 

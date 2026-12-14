@@ -753,7 +753,7 @@ sonarjs/no-unused-function-argument	Unused function parameters should be removed
 sonarjs/no-unused-vars	Unused local variables and functions should be removed	native-other-name	noUnusedVariables		suggestion
 sonarjs/no-use-of-empty-return-value	The return value of void functions should not be used	out-of-reach	types		problem
 sonarjs/no-useless-catch	"catch" clauses should do more than rethrow	native-other-name	noUselessCatch		suggestion
-sonarjs/no-useless-increment	Values should not be uselessly incremented	gap	none (closest: noMisrefactoredShorthandAssign)		problem
+sonarjs/no-useless-increment	Values should not be uselessly incremented	not-expressible	the test needs the same text on both sides of the assignment; no backreferences, no capturing groups and no reachable assignment or postfix node (evidence/no-useless-increment/probe.md)		problem
 sonarjs/no-useless-intersection	Type intersections should use meaningful types	excluded	layout/formatting by ESLint rule type and Biome formatter coverage		problem
 sonarjs/no-useless-react-setstate	React state setter function should not be called with its matching state variable	out-of-reach	dataflow		problem
 sonarjs/no-variable-usage-before-declaration	Variables declared with "var" should be declared before they are used	native-other-name	noInvalidUseBeforeDeclaration		suggestion
