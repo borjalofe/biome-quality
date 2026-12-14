@@ -124,3 +124,13 @@ L4. Method family: the issue lists `strictDeepEqual`, which the fixture pins byt
 L5. Acceptance arithmetic: the issue predicts `# pass 94` and 22 plugin rules. Pre-issue the suite is 94 tests and the
 plugin count is 18, so the 94 is the count the criterion was written against; after this issue the same criteria read
 98 tests and 19 plugins, and those are the numbers checked.
+
+L6. Slice boundary: 608 authored lines in three commits when the documentation landed, past the ~400-line review
+slice. Delivery stays one pull request: a manifest entry, its rule, its page and its two evidence records are one
+change about one rule, and splitting them would separate the manifest entry from its page.
+
+L7. Corpus before release: the declared 21 repositories carry 1,822 files and 376,380 lines with 0 hits, so a
+code-search supplement added four repositories from GitHub search on the reported text: 257 files, 35,752 lines, 4
+hits, all true positives, no false positive. The three `kotoba.js` hits are `assert.deepEqual(data, data)` where the
+block's expected value is `result`, which is the copy-paste defect the rule exists for. Totals: 26 repositories,
+2,079 files, 412,132 lines, 4 hits, 0.0097 per 1,000, maximum 3 in one file. Severity stays `warn`.
