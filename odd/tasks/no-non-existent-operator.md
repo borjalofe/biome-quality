@@ -57,8 +57,8 @@ head, and the grammar that accepts `x =+ 1` as valid syntax."
 
 ## Tasks
 
-T1. Fixtures and the failing rule test. Commit `b1f7a1a`. S4, S6, S12.
-T2. Rule, manifest and package entries, page, probe. Commit `c9d2e04`. S1, S2, S3, S5, S8.
+T1. Fixtures and the failing rule test. Commit `4874044`. S4, S6, S12.
+T2. Rule, manifest and package entries, page, probe. Commit `3d337dc`. S1, S2, S3, S5, S8.
 T3. Corpus, README row, budget decision. Commit pending. S7, S8.
 T4. Slice record, acceptance battery, pull request, issue comment, memory. S6, S10, S11.
 
@@ -104,3 +104,22 @@ after #58; `biome inspect plugins` reports 17 plugin rules rather than the quote
 rather than 12; the manifest entry lands with the rule and its page in T2 rather than in T1, since
 `test/manifest.test.js` fails on an entry with no page; the whitespace class is narrowed in the rule, so the budget is
 not carrying it.
+
+L10. T2 commit `3d337dc`: rule, manifest entry, package plugin entry, page and probe evidence, 648 authored changed
+lines across two commits.
+
+L11. Corpus deviation, which is the requirement change: 231 hits with the first rule, 30 after the two narrowings, over
+1,822 files and 376,380 lines (0.08 per 1,000 lines). The residue crosses the per-file threshold: 18 hits in
+`cannon.js/libs/Three.js`, all `this.x=-this.x;`, 9 more in `transparency/examples/`, `ractive/sandbox/` and
+`cash/src/lib/sugar.js`. Every hit sits in a vendored minified third-party bundle; none in first-party source. Per S7 the
+rule therefore ships at `info`, and S3's `warn` is the requirement that changed. Test assertion, page, README row and
+probe evidence follow the shipped level: positive plain exit 0 with 5 infos, positive with `--error-on-warnings` exit 0,
+negative with the flag exit 0, fixture gate 34 files 0 failures.
+
+L12. The narrowing that took 201 of the 231 hits is the minifier's boolean constant: `enabled=!0` and `this.$=!1` are
+`=!` with a numeric operand, and a bare `0` or `1` after `!` is now a named false negative. Every other operand still
+reports, including `x =! 42`. The whitespace narrowing, in contrast, cost nothing in the corpus because the shipped
+pattern already required adjacency.
+
+L13. T3: `evidence/no-non-existent-operator/fp-corpus.md` (config pin, twenty-row corpus table, ten classified hits,
+the named-shape table, own source, decision), README row, and this log.
