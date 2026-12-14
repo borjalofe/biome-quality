@@ -123,3 +123,11 @@ pattern already required adjacency.
 
 L13. T3: `evidence/no-non-existent-operator/fp-corpus.md` (config pin, twenty-row corpus table, ten classified hits,
 the named-shape table, own source, decision), README row, and this log.
+
+L14. Slice: 791 authored changed lines in three commits, past the ~400-line guide. Recorded rather than split, because
+the rule, its page, its probe evidence and its budget are one reviewable unit and the last two commits are the
+consequence of the first. Delivery shape: one pull request on `issue/21-no-non-existent-operator`, `Closes #21`, base
+`main`. Acceptance on `d0961ef`, all observed: focused 4 pass 0 fail, manifest 2 pass 0 fail, `npm test` 90 pass 0 fail,
+fixture gate 34 files 0 failures, positive with `--error-on-warnings` exit 0 with 5 infos, negative with the flag exit 0,
+`biome inspect plugins` 17 plugin rules with the rule listed directly, spans `(3,3-14) (9,3-14) (15,3-17) (22,5-20)
+(29,3-23)`, `--profile-rules` one match by the plugin alone.
