@@ -35,14 +35,20 @@ test("the publish workflow is triggered by a published release and by nothing el
 
 test("the publish job holds an id token, publishes with provenance and stores no token", () => {
   const workflow = readWorkflow();
+  // The file explains in comments which credentials it deliberately does not use, so the
+  // negative assertions read the steps only, never the prose around them.
+  const steps = workflow
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("#"))
+    .join("\n");
 
   assert.match(workflow, /^\s+id-token: write$/m);
   assert.match(workflow, /^\s+contents: read$/m);
   assert.match(workflow, /^\s+- run: npm publish --provenance --access public$/m);
-  assert.doesNotMatch(workflow, /secrets\./, "trusted publishing needs no repository secret");
-  assert.doesNotMatch(workflow, /NPM_TOKEN/, "trusted publishing needs no npm token");
-  assert.doesNotMatch(workflow, /NODE_AUTH_TOKEN/, "trusted publishing needs no node auth token");
-  assert.match(workflow, /registry-url: https:\/\/registry\.npmjs\.org/);
+  assert.doesNotMatch(steps, /secrets\./, "trusted publishing needs no repository secret");
+  assert.doesNotMatch(steps, /NPM_TOKEN/, "trusted publishing needs no npm token");
+  assert.doesNotMatch(steps, /NODE_AUTH_TOKEN/, "trusted publishing needs no node auth token");
+  assert.match(steps, /registry-url: https:\/\/registry\.npmjs\.org/);
 });
 
 test("the publish workflow runs the same checks as ci before publishing", () => {
