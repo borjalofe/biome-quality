@@ -27,7 +27,7 @@ runs until it exits on its own, holding the parent and its file descriptors. Spe
 - S7. Negative cases, no diagnostic: line 5 `exec(command, { timeout: 5000 }, ...)`; line 9
   `execFile(file, args, { timeout: 2000 }, ...)`; line 13 `spawn(binary, args, { signal: controller.signal })`; line 17
   `exec(command, { timeout: 1000 })`; line 21 `spawnSync(binary, ["-v"])`.
-- S8. Acceptance: "`node --test test/rules/require-child-process-timeout.test.js` exits 0 with `# pass 4`" — 4
+- S8. Acceptance: "`node --test test/rules/require-child-process-timeout.test.js` exits 0 with `# pass 4`": 4
   diagnostics, the lines 5, 9, 13 and 19, 0 on the negative fixture, severity `info` on every one.
 - S9. "`npx biome lint --reporter=json test/fixtures/require-child-process-timeout/positive.js` exits 0 with exactly 4
   diagnostics whose `location.span` lines are 5, 9, 13 and 19", and "`npx biome lint --error-on-warnings` on the positive
@@ -59,20 +59,27 @@ runs until it exits on its own, holding the parent and its file descriptors. Spe
 
 ## Tasks
 
-- T1. `test(require-child-process-timeout): fixtures and failing rule test` — the two `.js` fixtures, the fixture-local
+- T1. `test(require-child-process-timeout): fixtures and failing rule test`: the two `.js` fixtures, the fixture-local
   `biome.json`, the four assertions, the manifest entry, this document, the probe transcript and the built-in coverage.
-  Route: parent, inline.
-- T2. `feat(rules): requireChildProcessTimeout` — `rules/require-child-process-timeout.grit`, the root `biome.json`
+  Route: parent, inline. Commit `2b50236`.
+- T2. `feat(rules): requireChildProcessTimeout`: `rules/require-child-process-timeout.grit`, the root `biome.json`
   plugin key and `docs/rules/require-child-process-timeout.md`, which lands with the rule because
   `test/manifest.test.js` refuses an entry without a page. Route: parent, inline.
-- T3. `docs(require-child-process-timeout): README row and evidence` — the README row and the `biome inspect plugins`
-  transcript. Route: parent, inline.
-- T4. `test(require-child-process-timeout): record the false-positive budget` —
+- T3. `docs(require-child-process-timeout): README row and evidence`: the README row and the `biome inspect plugins`
+  transcript. Route: parent, inline. Commit `600df84`.
+- T4. `test(require-child-process-timeout): record the false-positive budget`:
   `evidence/require-child-process-timeout/fp-corpus.md`. Route: parent, inline.
+
+## Slice boundary
+
+The rule page is the largest file of the change, so T1 to T3 crossed the ~400 authored-line slice. Recorded here rather
+than split: the rule page must land with the rule, because `test/manifest.test.js` refuses a manifest entry without a
+page, and the README row belongs with the rule it documents. The delivery shape is one pull request whose body states the
+slice.
 
 ## Log
 
-- L1. "mergeada, continúa" — the author's instruction after PR #66 merged, which authorizes the next child of epic #14,
+- L1. "mergeada, continúa": the author's instruction after PR #66 merged, which authorizes the next child of epic #14,
   this one being issue #29, the last child of the epic. The issue body is the specification and its text is quoted above.
 - L2. Probe: the dialect has no variadic call pattern (`$$$args` in a call snippet matches nothing), no empty or
   variadic object pattern (`{ $$$ }` and `{}` match no object literal), and object patterns with `$$$rest` do not exist.
@@ -88,3 +95,16 @@ runs until it exits on its own, holding the parent and its file descriptors. Spe
   moves to `## Out of scope`.
 - L5. Deviation, evidence file names: S13 names `evidence/require-child-process-timeout-builtin.txt`; the package layout
   uses `evidence/<slug>/builtin-coverage.md` and `evidence/<slug>/probe.md`, and those are the files written.
+- L6. Budget, measured over the counted set of `evidence/corpus-lines.py`: the five pins report 126 files, 29,067 lines
+  and 4 hits at 0.14 per 1,000 lines with at most 1 in a file; the package adds 87 files, 2,894 lines and 4 hits, all of
+  them the reported calls of the rule's own positive fixture. Total 213 files, 31,961 lines, 8 hits, 0.25 per 1,000
+  lines. The thirteen supplementary repositories already on disk add 1,669 files, 318,237 lines and 2 hits, both genuine
+  unbounded children (`cash/src/windows.js:76`, `madge/lib/graph.js:30`), 0.006 per 1,000 lines, at most 1 in a file. Both
+  budgets hold and the severity stays `info`, which is the declared severity and the floor, so there is no decision to
+  escalate. Linting the generated `taskjs/spec/client/.index.bundle.js` outside the counted set adds 8 false positives
+  from a bundled `core-js` helper whose parameter is named `exec`; that is the name-collision class S12 names, recorded in
+  the evidence and in the rule page.
+- L7. Verification on the complete branch: focused file 4 pass 0 fail; `npm test` 114 pass 0 fail; `node
+  test/fixture-gate.mjs` 46 files checked, 0 failures; `biome lint .` exit 0; `biome inspect plugins` 23 plugin rules with
+  `requireChildProcessTimeout` listed directly; `biome-manifest.json` validates against the manifest schema with
+  `ajv/dist/2020` and holds 23 rules.
