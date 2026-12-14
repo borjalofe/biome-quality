@@ -55,6 +55,9 @@
       },
       {
         "noLiteralCall": "./rules/no-literal-call.grit"
+      },
+      {
+        "noSameArgumentAssert": "./rules/no-same-argument-assert.grit"
       }
     ]
   }
