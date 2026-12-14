@@ -46,6 +46,9 @@
       },
       {
         "noArrayFillWithReferenceType": "./rules/no-array-fill-with-reference-type.grit"
+      },
+      {
+        "noUrlInSearchParams": "./rules/no-url-in-search-params.grit"
       }
     ]
   }
