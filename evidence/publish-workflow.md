@@ -58,7 +58,7 @@ npm trusted publishing needs npm 11.5.1 or later, so `.github/workflows/publish.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Suite | `npm test` | `# tests 118 # pass 118 # fail 0` (4 new tests for the workflow and the guard) |
+| Suite | `npm test` | `# tests 119 # pass 119 # fail 0` (5 new tests for the workflow, the guard and the documentation record) |
 | Fixture gate | `npm run lint:fixture` | `fixture gate: 46 files checked, 0 failures` |
 | Repository lint | `npx biome lint .` | exit 0, 307 files, 39 warnings, 77 infos |
 

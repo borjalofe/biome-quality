@@ -8,6 +8,13 @@ import { repoRoot } from "./helpers/lint.mjs";
 
 const workflowPath = path.join(repoRoot, ".github", "workflows", "publish.yml");
 const guardPath = path.join(repoRoot, "scripts", "check-release-version.mjs");
+const readmePath = path.join(repoRoot, "README.md");
+const adrPath = path.join(
+  repoRoot,
+  "docs",
+  "adr",
+  "0005-releases-are-published-by-ci-with-provenance.md",
+);
 const packageVersion = JSON.parse(readFileSync(path.join(repoRoot, "package.json"), "utf8")).version;
 
 const readWorkflow = () => readFileSync(workflowPath, "utf8");
@@ -88,4 +95,20 @@ test("the release tag must name the package.json version", () => {
   const empty = runGuard("");
   assert.equal(empty.status, 1);
   assert.equal(empty.stderr, "release tag is empty; refusing to publish\n");
+});
+
+test("the release flow is documented in the README and decided in ADR 0005", () => {
+  const readme = readFileSync(readmePath, "utf8");
+  const releasing = readme.split(/^## Releasing$/m)[1];
+  assert.ok(releasing, "README.md has no ## Releasing section");
+  const paragraph = releasing.split(/^## /m)[0];
+  assert.match(paragraph, /publish\.yml/);
+  assert.match(paragraph, /npm publish --provenance --access public/);
+  assert.match(paragraph, /trusted publishing/);
+  assert.match(paragraph, /dist\.attestations/);
+
+  assert.ok(existsSync(adrPath), "ADR 0005 does not exist");
+  const adr = readFileSync(adrPath, "utf8");
+  assert.match(adr, /^## Decision$/m);
+  assert.match(adr, /^## Alternatives rejected$/m);
 });
