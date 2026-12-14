@@ -59,6 +59,7 @@ npx biome inspect plugins
 | `noArrayFillWithReferenceType` | `unicorn/no-array-fill-with-reference-type` | `warn` | A `fill` call whose argument is a literal reference value, so every slot aliases one object. |
 | `noUrlInSearchParams` | `unicorn/no-url-in-search-params` | `info` | A full URL passed to `URLSearchParams`, where the query parser reads the URL prefix as a parameter name. |
 | `noNonExistentOperator` | `sonarjs/non-existent-operator` | `info` | An assignment whose right side is a unary expression (`=+`, `=-`, `=!`), so the value is replaced instead of accumulated. |
+| `noLiteralCall` | `sonarjs/no-literal-call` | `warn` | A call whose callee is a literal, which throws a `TypeError` at runtime. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.
