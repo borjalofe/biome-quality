@@ -55,6 +55,7 @@ npx biome inspect plugins
 | `noDuplicateLogicalOperands` | `unicorn/no-duplicate-logical-operands` | `warn` | A logical expression whose adjacent operands are the same identifier or member access. |
 | `noImpossibleLengthComparison` | `unicorn/no-impossible-length-comparison` | `warn` | A comparison against `.length` or `.size` that is always true or always false. |
 | `noObjectAsDefaultParameter` | `unicorn/no-object-as-default-parameter` | `warn` | An object or array literal used as a parameter default, which is created again on every call. |
+| `preferThenCatch` | `unicorn/prefer-then-catch` | `info` | A two-argument `.then(onOk, onErr)` call, where a thrown handler leaves the chain uncovered. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.

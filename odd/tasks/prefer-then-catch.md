@@ -86,3 +86,35 @@ underlines `fetchRecord(id).then(onLoaded, onFailed)` rather than only `.then(on
 node for a member call without its receiver. S2 says the span is "the `then` call" and the line is the line where it
 starts, which this satisfies; the choice is written into the rule page so a reader is not surprised by an underlined
 receiver.
+
+L6. Slice: T2 ended at 497 authored changed lines in two commits, past the ~400-line review slice. The boundary is
+recorded here rather than by splitting one rule across pull requests, since the RED test, the rule, the manifest entry
+and the page are one story a reviewer reads top to bottom.
+
+L7. Greened before the measurement: focused test 4 pass 0 fail, `npm test` 78 pass 0 fail, `test/manifest.test.js` 2 pass
+0 fail, `biome inspect plugins` reports "The configuration enables 14 plugin rules" and lists
+`preferThenCatch (listed directly)`, `npm run lint:fixture` 28 files 0 failures, positive plain lint exit 0 with 4 infos
+at `3:10`, `8:10`, `16:10` and `21:10`, `--error-on-warnings` exit 0 on both fixtures.
+
+L8. Corpus, first run with both fixtures green and only the second slot guarded: 60 hits over 1,822 files and 376,380
+lines. The declared five gave one hit (`supertest/test/supertest.js:96`), so the ten classified hits in S7 draw nine
+from the supplementary trees, as the previous rule in this milestone also had to.
+
+L9. The measurement found a defect the spec did not name. Eighteen of the 60 hits had a `null` first argument,
+`pr.then(null, handler)`, which is `.catch(handler)` spelled as a `then`: no first handler exists, so no rejection is
+left uncovered. The rule now guards both slots, `$a` and `$b`, with the same `not or` of `null` and `undefined`. Hits
+fell 60 to 42; ractive lost 13 (nine in `tests/browser/await.js`), jail lost both its jQuery hits and the taskjs bundle
+lost three, which also emptied the only two per-file breaches outside a polyfill. The shape is probed in
+`evidence/prefer-then-catch/probe.md` under "The empty slot, in either position", and the tightening is described in the
+rule comment and in the page's "not reported" list. This is a deviation from S3, which names only the second argument;
+it is recorded on the issue rather than by editing the issue body.
+
+L10. Decision on S7: the rule ships at `info`, its floor, and stays in the manifest. Declared corpus 1 hit at 0.03 per
+1,000 lines with a maximum of 1 per file; whole corpus 42 hits at 0.11. The per-file threshold trips in three files, all
+of them a promise polyfill or a vendored bundle, which is the false-positive class S8 named before the run. Recorded in
+`evidence/prefer-then-catch/fp-corpus.md` with the ten classified hits.
+
+L11. Deviations from the issue body, all reported as issue comments: the suite total is 78 rather than the quoted 70,
+because 74 tests existed on `main` after #55; the diagnostic span covers the receiver as well as the `.then(...)` call,
+because the dialect has no node for a member call without its receiver; the page ships in the rule commit, because
+`test/manifest.test.js` fails without it, while the README row lands with the budget as the commit plan says.
