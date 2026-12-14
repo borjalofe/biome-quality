@@ -64,6 +64,9 @@
       },
       {
         "validParams": "./rules/valid-params.grit"
+      },
+      {
+        "noNonNullAssertedNullishCoalescing": "./rules/no-non-null-asserted-nullish-coalescing.grit"
       }
     ]
   }
