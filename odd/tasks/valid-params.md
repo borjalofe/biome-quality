@@ -78,3 +78,7 @@ issue wins.
   `evidence/valid-params/builtin-coverage.md` instead of `evidence/valid-params-probe.txt`,
   `evidence/valid-params-builtin.txt` and `evidence/valid-params-profile.txt`, and the `biome inspect plugins` output
   goes into `probe.md`. Same content, same sections, the layout every other rule in the package uses.
+- L7. Slice boundary: three work units total 585 authored changed lines, past the ~400-line slice, and the delivery shape
+  is one pull request with five commits: the RED fixtures and test, the rule with its page, the README with the probe and
+  the built-in coverage, the corpus with its decision, and the boundary notes. The oversized part is documentation and
+  evidence again: `rules/valid-params.grit` is 88 lines, most of them the comment that records the three probe rounds.
