@@ -60,6 +60,7 @@ npx biome inspect plugins
 | `noUrlInSearchParams` | `unicorn/no-url-in-search-params` | `info` | A full URL passed to `URLSearchParams`, where the query parser reads the URL prefix as a parameter name. |
 | `noNonExistentOperator` | `sonarjs/non-existent-operator` | `info` | An assignment whose right side is a unary expression (`=+`, `=-`, `=!`), so the value is replaced instead of accumulated. |
 | `noLiteralCall` | `sonarjs/no-literal-call` | `warn` | A call whose callee is a literal, which throws a `TypeError` at runtime. |
+| `noSameArgumentAssert` | `sonarjs/no-same-argument-assert` | `warn` | A `node:assert` equality assertion given the same expression twice, which can never fail. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.
