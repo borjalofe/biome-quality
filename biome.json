@@ -22,7 +22,8 @@
     "biome-quality/noSameArgumentAssert",
     "biome-quality/noNewStatics",
     "biome-quality/validParams",
-    "biome-quality/noNonNullAssertedNullishCoalescing"
+    "biome-quality/noNonNullAssertedNullishCoalescing",
+    "biome-quality/requireChildProcessTimeout"
   ],
   "formatter": {
     "enabled": true,

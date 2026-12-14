@@ -67,6 +67,9 @@
       },
       {
         "noNonNullAssertedNullishCoalescing": "./rules/no-non-null-asserted-nullish-coalescing.grit"
+      },
+      {
+        "requireChildProcessTimeout": "./rules/require-child-process-timeout.grit"
       }
     ]
   }

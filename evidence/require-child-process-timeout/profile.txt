@@ -1,0 +1,31 @@
+configuration ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i The configuration enables 23 plugin rules.
+  
+  biome-quality
+  
+  - noAbsoluteImportPath (listed directly)
+  - noArrayFillWithReferenceType (listed directly)
+  - noCodeAfterDone (listed directly)
+  - noDuplicateLogicalOperands (listed directly)
+  - noDuplicateModuleImports (listed directly)
+  - noEmptyNamedBlocks (listed directly)
+  - noEqualsInForTermination (listed directly)
+  - noImpossibleLengthComparison (listed directly)
+  - noLiteralCall (listed directly)
+  - noNewStatics (listed directly)
+  - noNonExistentOperator (listed directly)
+  - noNonNullAssertedNullishCoalescing (listed directly)
+  - noObjectAsDefaultParameter (listed directly)
+  - noSameArgumentAssert (listed directly)
+  - noUndefinedAssignment (listed directly)
+  - noUrlInSearchParams (listed directly)
+  - noUselessPromiseResolveReject (listed directly)
+  - noWebpackLoaderSyntax (listed directly)
+  - paramNames (listed directly)
+  - preferPromiseShorthand (listed directly)
+  - preferThenCatch (listed directly)
+  - requireChildProcessTimeout (listed directly)
+  - validParams (listed directly)
+  
+
