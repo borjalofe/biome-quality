@@ -35,7 +35,7 @@ Four stay at `info`: `preferThenCatch`, `noUrlInSearchParams`, `validParams`, `r
 - [ ] T17 `noArrayFillWithReferenceType` (unicorn/no-array-fill-with-reference-type) - warn
 - [ ] T18 `noUrlInSearchParams` (unicorn/no-url-in-search-params) - info
 - [ ] T19 `noNonExistentOperator` (sonarjs/non-existent-operator) - warn
-- [ ] T20 `noUselessIncrement` (sonarjs/no-useless-increment) - warn
+- [ ] T20 `noUselessIncrement` (sonarjs/no-useless-increment) - not shipped, see the correction below
 - [ ] T21 `noLiteralCall` (sonarjs/no-literal-call) - warn
 - [ ] T22 `noSameArgumentAssert` (sonarjs/no-same-argument-assert) - warn
 - [ ] T23 `noCommaOrLogicalOrCase` (sonarjs/comma-or-logical-or-case) - warn
@@ -43,6 +43,14 @@ Four stay at `info`: `preferThenCatch`, `noUrlInSearchParams`, `validParams`, `r
 - [ ] T25 `validParams` (promise/valid-params) - info
 - [ ] T26 `noNonNullAssertedNullishCoalescing` (@typescript-eslint/no-non-null-asserted-nullish-coalescing) - warn
 - [ ] T27 `requireChildProcessTimeout` (n/require-child-process-timeout) - info
+
+## Correction, issue #22
+
+T20 `noUselessIncrement` ships no rule. The detection needs the assigned target and the postfix operand to be the same
+text, and Biome 2.6.10's GritQL has no primitive for that (no backreferences, no capturing groups, assignment and
+postfix snippets match nothing). The body keeps the original specification; the issue carries the probe and the
+closing measurement, and the concept is `not-expressible` in `plan/parity-table.tsv` under ADR 0003. The wave ships
+fourteen rules.
 
 ## Candidates refused from this wave
 

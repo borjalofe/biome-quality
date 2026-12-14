@@ -175,7 +175,6 @@ sonarjs/future-reserved-words	Future reserved words should not be used as identi
 sonarjs/misplaced-loop-counter	"for" loop increment clauses should modify the loops' counters	gap	none (closest: useValidForDirection)
 sonarjs/no-hardcoded-passwords	Credentials should not be hard-coded	gap	none (closest: noSecrets)
 sonarjs/insecure-cookie	Cookies should have the "secure" flag	gap	none
-sonarjs/no-useless-increment	Values should not be uselessly incremented	gap	none (closest: noMisrefactoredShorthandAssign)
 sonarjs/no-undefined-assignment	"undefined" should not be assigned	gap	none (closest: noUselessUndefinedInitialization)
 sonarjs/pseudo-random	Pseudorandom number generators (PRNGs) should not be used in security contexts	gap	none
 sonarjs/updated-loop-counter	Loop counters should not be assigned within the loop body	gap	none
@@ -232,7 +231,6 @@ sonarjs/vitest-mock-at-module-scope	vi.mock should be declared at module scope	g
 @typescript-eslint/consistent-generic-constructors	Enforce specifying generic type arguments on type annotation or constructor name of a constructor call	gap	none
 @typescript-eslint/consistent-type-assertions	Enforce consistent usage of type assertions	gap	none
 @typescript-eslint/init-declarations	Require or disallow initialization in variable declarations	gap	none
-@typescript-eslint/no-import-type-side-effects	Enforce the use of top-level import type qualifier when an import only has specifiers with inline type qualifiers	gap	none (closest: useImportType)
 @typescript-eslint/no-non-null-asserted-nullish-coalescing	Disallow non-null assertions in the left operand of a nullish coalescing operator	gap	none (closest: noNonNullAssertedOptionalChain)
 import-x/group-exports	Prefer named exports to be grouped together in a single export declaration.	gap	none
 import-x/no-relative-parent-imports	Forbid importing modules from parent directories.	gap	none
@@ -254,7 +252,6 @@ n/callback-return	require `return` statements after callbacks	gap	none
 n/exports-style	enforce either `module.exports` or `exports`	gap	none (closest: noCommonJs)
 n/handle-callback-err	require error handling in callbacks	gap	none
 n/no-callback-literal	enforce Node.js-style error-first callback pattern is followed	gap	none
-n/no-exports-assign	disallow the assignment to `exports`	gap	none
 n/no-mixed-requires	disallow `require` calls to be mixed with regular variable declarations	gap	none
 n/prefer-global/buffer	enforce either `Buffer` or `require("buffer").Buffer`	gap	none
 n/prefer-global/console	enforce either `console` or `require("console")`	gap	none

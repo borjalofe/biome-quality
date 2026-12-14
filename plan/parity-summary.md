@@ -9,7 +9,8 @@ installed from npm, measured against the Biome 2.6.10 rule inventory and its own
 | --- | --- | --- |
 | `native` | 13 | 1.1% |
 | `native-other-name` | 338 | 27.5% |
-| `gap` | 293 | 23.8% |
+| `gap` | 290 | 23.6% |
+| `not-expressible` | 1 | 0.1% |
 | `out-of-reach` | 241 | 19.6% |
 | `excluded` | 346 | 28.1% |
 | **total** | **1231** | 100% |
@@ -21,6 +22,7 @@ Native coverage (a Biome lint rule covers the concept): **351 of 1,231 = 28.5%**
 - `native`: Biome has the same rule under the same id.
 - `native-other-name`: Biome has the concept under a different id; the evidence column names it.
 - `gap`: no Biome lint rule and no assist action covers it, and a syntax-only GritQL pattern can express it.
+- `not-expressible`: no Biome lint rule covers it and no GritQL pattern can express it either, because deciding the concept needs two syntactic positions to hold the same text (ADR 0003).
 - `out-of-reach`: needs types, module resolution, filesystem, file path, comments, ordering, regex AST or dataflow; a GritQL plugin does not receive it.
 - `excluded`: out of scope by policy or by measurement (formatter owns it, upstream-deprecated, dead plugin family, layout rule).
 
@@ -29,12 +31,16 @@ Native coverage (a Biome lint rule covers the concept): **351 of 1,231 = 28.5%**
 | Family | Gaps |
 | --- | --- |
 | unicorn | 165 |
-| sonarjs | 65 |
-| n | 20 |
+| sonarjs | 64 |
+| n | 19 |
 | import-x | 16 |
 | promise | 15 |
-| @typescript-eslint | 6 |
+| @typescript-eslint | 5 |
 | regexp | 6 |
-| **total** | **293** |
+| **total** | **290** |
 
 Full list: `gap-inventory.tsv`.
+
+Counts are recomputed from `parity-table.tsv` on every change. Before the `not-expressible` verdict existed this
+summary printed 293 `gap` rows while the table held 291, and the inventory carried two entries whose verdict had
+already moved to `covered`; `plan/gap-inventory.tsv` now matches the table exactly (290 rows).
