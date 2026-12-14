@@ -40,6 +40,9 @@
       },
       {
         "noObjectAsDefaultParameter": "./rules/no-object-as-default-parameter.grit"
+      },
+      {
+        "preferThenCatch": "./rules/prefer-then-catch.grit"
       }
     ]
   }

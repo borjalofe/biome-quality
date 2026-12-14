@@ -13,7 +13,8 @@
     "biome-quality/paramNames",
     "biome-quality/noDuplicateLogicalOperands",
     "biome-quality/noImpossibleLengthComparison",
-    "biome-quality/noObjectAsDefaultParameter"
+    "biome-quality/noObjectAsDefaultParameter",
+    "biome-quality/preferThenCatch"
   ],
   "formatter": {
     "enabled": true,

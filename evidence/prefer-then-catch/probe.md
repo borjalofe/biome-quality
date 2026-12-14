@@ -83,3 +83,46 @@ not ok 1 - the positive fixture reports exactly 4 diagnostics
 
 The fixture declares `"plugins": ["biome-quality/preferThenCatch"]` and the manifest has no such entry yet, so no
 plugin rule reports and every assertion fails on the empty diagnostic list.
+
+## GREEN
+
+With `rules/prefer-then-catch.grit` and its manifest entry in place, the package `biome.json` loads 14 plugin rules and
+`biome inspect plugins` lists `preferThenCatch (listed directly)`.
+
+```console
+$ biome lint test/fixtures/prefer-then-catch/positive.js
+test/fixtures/prefer-then-catch/positive.js:3:10 plugin ...
+test/fixtures/prefer-then-catch/positive.js:8:10 plugin ...
+test/fixtures/prefer-then-catch/positive.js:16:10 plugin ...
+test/fixtures/prefer-then-catch/positive.js:21:10 plugin ...
+Found 4 infos.
+exit=0
+
+$ biome lint --error-on-warnings test/fixtures/prefer-then-catch/positive.js
+Found 4 infos.
+exit=0
+
+$ biome lint --error-on-warnings test/fixtures/prefer-then-catch/negative.js
+Checked 1 file in 5ms. No fixes applied.
+exit=0
+```
+
+The four spans are `3:10` to `3:49`, `8:10` to `11:3`, `16:10` to `16:58` and `21:10` to `21:52`: the call expression
+including its receiver, as predicted above. The inline-handler case underlines four lines and reports the first.
+
+```console
+$ npm test
+# pass 78
+# fail 0
+
+$ node --test test/manifest.test.js
+# pass 2
+# fail 0
+
+$ npm run lint:fixture
+prefer-then-catch/negative.js: expected exit 0, observed exit 0 (0 diagnostics): ok
+fixture gate: 28 files checked, 0 failures
+```
+
+The fixture gate promotes the rule to `error` in a temporary copy, so the positive fixture is proven to exit 1 there
+while the shipped severity stays `info`.

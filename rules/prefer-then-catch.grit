@@ -1,0 +1,41 @@
+language js
+
+// `preferThenCatch` reports a two-argument `.then(onLoaded, onFailed)` call.
+//
+// Both arguments are attached to the same pending promise: the first runs when
+// it fulfils and the second when it rejects. Neither runs inside the other, so a
+// rejection produced by the first handler is not a rejection of that promise: it
+// rejects the promise `then` returns, and only a handler attached to that one
+// sees it. `load(id).then(onLoaded, onFailed)` therefore covers a failed `load`
+// and nothing else, while `.then(onLoaded).catch(onFailed)` covers both,
+// because `catch` sits on the promise `then` returned.
+//
+// The shape is one snippet over the whole call expression, with the member name
+// spelled literally so only `then` matches, and both arguments left as
+// metavariables so a call with one argument, or with three, cannot match. The
+// member name cannot be a metavariable: `$recv.$method($a, $b)` would report
+// every two-argument method call in the file.
+//
+// The second argument has to be a handler. `then(onLoaded, null)` and
+// `then(onLoaded, undefined)` state that no error handler is attached, so the
+// `not or` branch keeps the two literals out; a call that passes a handler
+// produced by a factory still reports, because the intent is the same and only
+// the spelling differs.
+//
+// The span is the call expression, receiver included, because the dialect has no
+// node for a member call without its receiver. The reported line is where the
+// call starts, which for an inline pair is the line of the opening parenthesis
+// and not of the closing one.
+//
+// `register_diagnostic` takes a literal message, so the text names the defect in
+// general terms and the span carries the call it was found on.
+//
+// The receiver's type is the limit of this rule and the reason it ships at
+// `info`: a task queue, an event source or a state machine with its own
+// two-argument `then(handlerA, handlerB)` is correct code and identical at the
+// syntax level, and a GritQL plugin receives no type checker. At `info` the rule
+// never fails a build on its own, with or without `--error-on-warnings`.
+`$recv.then($a, $b)` as $call where {
+  $b <: not or { `null`, `undefined` },
+  register_diagnostic(span = $call, message = "This then call passes an error handler as its second argument, which covers a rejection of the receiver but not a rejection thrown inside the first handler: that rejection lands on the promise this call returns, and nothing is attached to it. Chain .catch() on the returned promise instead, which covers both.", severity = "info")
+}
