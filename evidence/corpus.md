@@ -5,6 +5,11 @@ and `plan/02-scope.md`. The commit shas below are the pins: the numbers in
 `evidence/no-equals-in-for-termination/fp-corpus.md` are attributable to exactly these trees, and a later
 change in any of them invalidates the measurement.
 
+Every later rule measurement reuses these five pins unchanged, and any repository it adds beyond them is recorded with
+its own pinned sha in that rule's `evidence/<slug>/fp-corpus.md`, so a supplement never moves these numbers. Issue #28
+(`noNonNullAssertedNullishCoalescing`) is the first rule that needed a supplement, because these five trees yield no
+hit for it.
+
 Thresholds, from the issue: above 3 hits per file or above 5 hits per 1,000 lines means the rule is excluded
 or kept at `info`; it never ships at `warn`.
 
