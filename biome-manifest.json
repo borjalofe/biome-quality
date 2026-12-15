@@ -73,6 +73,9 @@
       },
       {
         "preferNumberCoercion": "./rules/prefer-number-coercion.grit"
+      },
+      {
+        "noArrayReverse": "./rules/no-array-reverse.grit"
       }
     ]
   }

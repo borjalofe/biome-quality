@@ -1,0 +1,32 @@
+language js;
+
+// `reverse()` reorders the receiver in place and returns that same array, so
+// `const descending = scores.reverse()` leaves one object with two names and the
+// caller's order gone. Every later write through either name is visible through
+// the other, and nothing throws, so the corruption surfaces somewhere other than
+// the line that caused it. `toReversed()` states the reversed copy without
+// touching the receiver, and a receiver that is knowingly private can copy first
+// and say so. Biome 2.6.10 reports nothing at these call sites: no built-in rule
+// hits either fixture with `preset: "none"`, recorded in
+// `evidence/no-array-reverse-builtin.txt`.
+//
+// One member-call pattern with a metavariable receiver and no arguments. The
+// zero-argument arity is exact in this dialect, so `store.reverse(true)` is not
+// matched, and the callee is a member call, so a standalone `reverse(rows)` and
+// the prototype path `Array.prototype.reverse.call(rows)` are not matched. An
+// optional call `rows?.reverse()` is a declared false negative. The span is the
+// call expression, including calls chained into a larger expression or inside a
+// method body.
+//
+// The pattern has no type information: a member named `reverse` on a receiver
+// that is not an array, whether a user-defined method or an object that reverses
+// its own storage, is reported. That is the known false-positive class, and the
+// corpus measurement and classification are in
+// `evidence/no-array-reverse/fp-corpus.md`.
+`$receiver.reverse()` as $call where {
+  register_diagnostic(
+    span = $call,
+    message = "Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.",
+    severity = "warn",
+  ),
+}
