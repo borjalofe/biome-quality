@@ -1,6 +1,6 @@
 {
   "name": "biome-quality",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Biome 2.x GritQL plugins that implement the lint concepts Biome does not ship.",
   "license": "MIT",
   "type": "module",
