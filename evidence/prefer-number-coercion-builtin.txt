@@ -1,0 +1,41 @@
+# preferNumberCoercion: what Biome 2.6.10 reports without the plugin
+
+Issue #31, "Why Biome 2.6.10 does not cover it". Parity row in
+plan/parity-table.tsv: unicorn/prefer-number-coercion, verdict `gap`, closest
+built-in `useNumericLiterals`, fix `suggestion`. The closest id's own concept is
+a numeric literal shape and it inspects no call.
+
+The probe microseconds below are transcribed with `us`: the reporter prints the
+micro sign, which this file does not carry (the repository keeps authored files
+ASCII).
+
+$ (see evidence/prefer-number-coercion-probe.txt for the plugin inventory)
+
+$ biome lint with the plugin disabled, both case files
+Checked 2 files in 4ms. No fixes applied.
+
+$ biome lint --profile-rules over the positive fixture
+       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    21 | }
+    22 | 
+  
+
+test/fixtures/prefer-number-coercion/positive.js:26:18 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    24 | export class Cart {
+    25 |   total(line) {
+  > 26 |     const unit = Number.parseInt(line.units, 10);
+       |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    27 |     return unit * line.price;
+    28 |   }
+  
+
+Checked 1 file in 10ms. No fixes applied.
+Found 5 warnings.
+Rule execution time (does not include any preprocessing)
+  total       avg         min         max         count rule      
+   544.271uss   544.271uss   544.271uss   544.271uss      1  plugin/biome-quality/preferNumberCoercion
+    25.719uss    25.719uss    25.719uss    25.719uss      1  correctness/noDuplicatePrivateClassMembers
+     1.613uss    89.000ns    50.000ns   501.000ns     18  correctness/noTypeOnlyImportAttributes

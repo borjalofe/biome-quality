@@ -1,0 +1,215 @@
+# preferNumberCoercion probe transcript
+
+Issue #31. Node v22.23.2, @biomejs/biome 2.6.10. The fixture-local
+test/fixtures/prefer-number-coercion/biome.json enables only
+biome-quality/preferNumberCoercion beside "linter": {"rules": {"preset": "none"}}.
+
+## Work unit 1: RED
+
+$ node --test test/rules/prefer-number-coercion.test.js
+not ok 1 - the positive fixture reports exactly 5 diagnostics
+    expected 5 diagnostics, got 0:
+not ok 2 - the 5 diagnostics land on lines 3, 9, 14, 20 and 26
+not ok 3 - the negative fixture reports 0 diagnostics
+not ok 4 - every reported diagnostic carries severity warn
+# tests 4
+# pass 0
+# fail 4
+exit=1
+
+The pattern did not exist yet, so the positive fixture yielded 0 diagnostics where 5 are expected.
+
+## Plugin inventory
+
+$ npx biome inspect plugins
+configuration --------------------------------------------------------------------------------------
+
+  i The configuration enables 24 plugin rules.
+  
+  biome-quality
+  
+  - noAbsoluteImportPath (listed directly)
+  - noArrayFillWithReferenceType (listed directly)
+  - noCodeAfterDone (listed directly)
+  - noDuplicateLogicalOperands (listed directly)
+  - noDuplicateModuleImports (listed directly)
+  - noEmptyNamedBlocks (listed directly)
+  - noEqualsInForTermination (listed directly)
+  - noImpossibleLengthComparison (listed directly)
+  - noLiteralCall (listed directly)
+  - noNewStatics (listed directly)
+  - noNonExistentOperator (listed directly)
+  - noNonNullAssertedNullishCoalescing (listed directly)
+  - noObjectAsDefaultParameter (listed directly)
+  - noSameArgumentAssert (listed directly)
+  - noUndefinedAssignment (listed directly)
+  - noUrlInSearchParams (listed directly)
+  - noUselessPromiseResolveReject (listed directly)
+  - noWebpackLoaderSyntax (listed directly)
+  - paramNames (listed directly)
+  - preferNumberCoercion (listed directly)
+  - preferPromiseShorthand (listed directly)
+  - preferThenCatch (listed directly)
+  - requireChildProcessTimeout (listed directly)
+  - validParams (listed directly)
+  
+
+exit=0
+
+## Positive fixture: warn, exit 0 without --error-on-warnings
+
+$ npx biome lint test/fixtures/prefer-number-coercion/positive.js
+exit=0, Found 5 warnings
+
+## Positive fixture under --error-on-warnings
+
+$ npx biome lint --error-on-warnings test/fixtures/prefer-number-coercion/positive.js
+exit=1, Found 5 warnings
+
+## Negative fixture under --error-on-warnings
+
+$ npx biome lint --error-on-warnings test/fixtures/prefer-number-coercion/negative.js
+exit=0, no diagnostics
+
+## Full reporter output with spans and exit codes
+
+```
+$ biome lint --error-on-warnings positive.js
+test/fixtures/prefer-number-coercion/positive.js:3:20 plugin ---------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    1 | // Case 1: a decimal radix is written out, and the parse still stops early.
+    2 | export function quantityOf(field) {
+  > 3 |   const quantity = parseInt(field.value, 10);
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    4 |   return quantity * 2;
+    5 | }
+  
+
+test/fixtures/prefer-number-coercion/positive.js:9:10 plugin ---------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+     7 | // Case 2: the same call reached through the Number namespace.
+     8 | export function portOf(settings) {
+   > 9 |   return Number.parseInt(settings.port, 10);
+       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    10 | }
+    11 | 
+  
+
+test/fixtures/prefer-number-coercion/positive.js:14:17 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    12 | // Case 3: a decimal parse that keeps whatever followed the number.
+    13 | export function priceOf(raw) {
+  > 14 |   const price = parseFloat(raw);
+       |                 ^^^^^^^^^^^^^^^
+    15 |   return Math.round(price * 100);
+    16 | }
+  
+
+test/fixtures/prefer-number-coercion/positive.js:20:10 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    18 | // Case 4: the namespace form of the decimal parse.
+    19 | export function ratioOf(entry) {
+  > 20 |   return Number.parseFloat(entry.ratio);
+       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    21 | }
+    22 | 
+  
+
+test/fixtures/prefer-number-coercion/positive.js:26:18 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    24 | export class Cart {
+    25 |   total(line) {
+  > 26 |     const unit = Number.parseInt(line.units, 10);
+       |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    27 |     return unit * line.price;
+    28 |   }
+  
+
+Checked 1 file in 12ms. No fixes applied.
+Found 5 warnings.
+lint -----------------------------------------------------------------------------------------------
+
+  x Some warnings were emitted while running checks.
+  
+
+exit=1
+
+$ biome lint positive.js
+test/fixtures/prefer-number-coercion/positive.js:3:20 plugin ---------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    1 | // Case 1: a decimal radix is written out, and the parse still stops early.
+    2 | export function quantityOf(field) {
+  > 3 |   const quantity = parseInt(field.value, 10);
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    4 |   return quantity * 2;
+    5 | }
+  
+
+test/fixtures/prefer-number-coercion/positive.js:9:10 plugin ---------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+     7 | // Case 2: the same call reached through the Number namespace.
+     8 | export function portOf(settings) {
+   > 9 |   return Number.parseInt(settings.port, 10);
+       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    10 | }
+    11 | 
+  
+
+test/fixtures/prefer-number-coercion/positive.js:14:17 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    12 | // Case 3: a decimal parse that keeps whatever followed the number.
+    13 | export function priceOf(raw) {
+  > 14 |   const price = parseFloat(raw);
+       |                 ^^^^^^^^^^^^^^^
+    15 |   return Math.round(price * 100);
+    16 | }
+  
+
+test/fixtures/prefer-number-coercion/positive.js:20:10 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    18 | // Case 4: the namespace form of the decimal parse.
+    19 | export function ratioOf(entry) {
+  > 20 |   return Number.parseFloat(entry.ratio);
+       |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    21 | }
+    22 | 
+  
+
+test/fixtures/prefer-number-coercion/positive.js:26:18 plugin --------------------------------------
+
+  ! Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.
+  
+    24 | export class Cart {
+    25 |   total(line) {
+  > 26 |     const unit = Number.parseInt(line.units, 10);
+       |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    27 |     return unit * line.price;
+    28 |   }
+  
+
+Checked 1 file in 12ms. No fixes applied.
+Found 5 warnings.
+exit=0
+
+$ biome lint --error-on-warnings negative.js
+Checked 1 file in 10ms. No fixes applied.
+exit=0
+```
