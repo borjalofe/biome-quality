@@ -1,0 +1,216 @@
+# noArrayReverse probe transcript
+
+Issue #32. Node v22.23.2, @biomejs/biome 2.6.10. The fixture-local
+test/fixtures/no-array-reverse/biome.json enables only biome-quality/noArrayReverse
+beside "linter": {"rules": {"preset": "none"}}.
+
+## Work unit 1: RED
+
+$ node --test test/rules/no-array-reverse.test.js
+not ok 1 - the positive fixture reports exactly 5 diagnostics
+    expected 5 diagnostics, got 0:
+not ok 2 - the 5 diagnostics land on lines 3, 9, 15, 20 and 26
+not ok 3 - the negative fixture reports 0 diagnostics
+not ok 4 - every reported diagnostic carries severity warn
+# tests 4
+# pass 0
+# fail 4
+exit=1
+
+The pattern did not exist yet, so the positive fixture yielded 0 diagnostics where 5 are expected.
+
+## Plugin inventory
+
+$ npx biome inspect plugins
+configuration --------------------------------------------------------------------------------------
+
+  i The configuration enables 25 plugin rules.
+  
+  biome-quality
+  
+  - noAbsoluteImportPath (listed directly)
+  - noArrayFillWithReferenceType (listed directly)
+  - noArrayReverse (listed directly)
+  - noCodeAfterDone (listed directly)
+  - noDuplicateLogicalOperands (listed directly)
+  - noDuplicateModuleImports (listed directly)
+  - noEmptyNamedBlocks (listed directly)
+  - noEqualsInForTermination (listed directly)
+  - noImpossibleLengthComparison (listed directly)
+  - noLiteralCall (listed directly)
+  - noNewStatics (listed directly)
+  - noNonExistentOperator (listed directly)
+  - noNonNullAssertedNullishCoalescing (listed directly)
+  - noObjectAsDefaultParameter (listed directly)
+  - noSameArgumentAssert (listed directly)
+  - noUndefinedAssignment (listed directly)
+  - noUrlInSearchParams (listed directly)
+  - noUselessPromiseResolveReject (listed directly)
+  - noWebpackLoaderSyntax (listed directly)
+  - paramNames (listed directly)
+  - preferNumberCoercion (listed directly)
+  - preferPromiseShorthand (listed directly)
+  - preferThenCatch (listed directly)
+  - requireChildProcessTimeout (listed directly)
+  - validParams (listed directly)
+  
+
+exit=0
+
+## Positive fixture: warn, exit 0 without --error-on-warnings
+
+$ npx biome lint test/fixtures/no-array-reverse/positive.js
+exit=0, Found 5 warnings
+
+## Positive fixture under --error-on-warnings
+
+$ npx biome lint --error-on-warnings test/fixtures/no-array-reverse/positive.js
+exit=1, Found 5 warnings
+
+## Negative fixture under --error-on-warnings
+
+$ npx biome lint --error-on-warnings test/fixtures/no-array-reverse/negative.js
+exit=0, 0 diagnostics
+
+## Reporter output with spans and exit codes
+
+```
+$ biome lint --error-on-warnings positive.js
+test/fixtures/no-array-reverse/positive.js:3:3 plugin ----------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    1 | // Case 1: the statement form reverses the caller's array in place.
+    2 | export function drainQueue(queue) {
+  > 3 |   queue.reverse();
+      |   ^^^^^^^^^^^^^^^
+    4 |   return queue;
+    5 | }
+  
+
+test/fixtures/no-array-reverse/positive.js:9:22 plugin ---------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+     7 | // Case 2: the call is written as though it returned a copy.
+     8 | export function topScores(scores) {
+   > 9 |   const descending = scores.reverse();
+       |                      ^^^^^^^^^^^^^^^^
+    10 |   return descending.slice(0, 3);
+    11 | }
+  
+
+test/fixtures/no-array-reverse/positive.js:15:10 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    13 | // Case 3: the caller's array is returned reversed.
+    14 | export function historyOf(entries) {
+  > 15 |   return entries.reverse();
+       |          ^^^^^^^^^^^^^^^^^
+    16 | }
+    17 | 
+  
+
+test/fixtures/no-array-reverse/positive.js:20:10 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    18 | // Case 4: the call is chained, so the alias hides inside one expression.
+    19 | export function tailOf(rows) {
+  > 20 |   return rows.reverse().slice(1);
+       |          ^^^^^^^^^^^^^^
+    21 | }
+    22 | 
+  
+
+test/fixtures/no-array-reverse/positive.js:26:12 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    24 | export class Stack {
+    25 |   lowest() {
+  > 26 |     return this.items.reverse()[0];
+       |            ^^^^^^^^^^^^^^^^^^^^
+    27 |   }
+    28 | }
+  
+
+Checked 1 file in 16ms. No fixes applied.
+Found 5 warnings.
+lint -----------------------------------------------------------------------------------------------
+
+  x Some warnings were emitted while running checks.
+  
+
+exit=1
+
+$ biome lint positive.js
+test/fixtures/no-array-reverse/positive.js:3:3 plugin ----------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    1 | // Case 1: the statement form reverses the caller's array in place.
+    2 | export function drainQueue(queue) {
+  > 3 |   queue.reverse();
+      |   ^^^^^^^^^^^^^^^
+    4 |   return queue;
+    5 | }
+  
+
+test/fixtures/no-array-reverse/positive.js:9:22 plugin ---------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+     7 | // Case 2: the call is written as though it returned a copy.
+     8 | export function topScores(scores) {
+   > 9 |   const descending = scores.reverse();
+       |                      ^^^^^^^^^^^^^^^^
+    10 |   return descending.slice(0, 3);
+    11 | }
+  
+
+test/fixtures/no-array-reverse/positive.js:15:10 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    13 | // Case 3: the caller's array is returned reversed.
+    14 | export function historyOf(entries) {
+  > 15 |   return entries.reverse();
+       |          ^^^^^^^^^^^^^^^^^
+    16 | }
+    17 | 
+  
+
+test/fixtures/no-array-reverse/positive.js:20:10 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    18 | // Case 4: the call is chained, so the alias hides inside one expression.
+    19 | export function tailOf(rows) {
+  > 20 |   return rows.reverse().slice(1);
+       |          ^^^^^^^^^^^^^^
+    21 | }
+    22 | 
+  
+
+test/fixtures/no-array-reverse/positive.js:26:12 plugin --------------------------------------------
+
+  ! Prefer `toReversed()` over `reverse()`, which reorders the receiver in place and returns it.
+  
+    24 | export class Stack {
+    25 |   lowest() {
+  > 26 |     return this.items.reverse()[0];
+       |            ^^^^^^^^^^^^^^^^^^^^
+    27 |   }
+    28 | }
+  
+
+Checked 1 file in 10ms. No fixes applied.
+Found 5 warnings.
+exit=0
+
+$ biome lint --error-on-warnings negative.js
+Checked 1 file in 12ms. No fixes applied.
+exit=0
+```

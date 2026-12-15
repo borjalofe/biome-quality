@@ -1,0 +1,26 @@
+# noArrayReverse: what Biome 2.6.10 reports without the plugin
+
+Issue #32, the parity row `unicorn/no-array-reverse`, verdict `gap`. The evidence
+column of that row names a built-in rule id as the nearest match, whose own
+concept is a min/max search over array methods and which inspects no call.
+`biome lint` on both case files with this plugin disabled reports nothing.
+
+The probe microseconds below are transcribed with `us`: the reporter prints the
+micro sign, which this file does not carry (the repository keeps authored files
+ASCII).
+
+$ biome lint with the plugin disabled, both case files
+Checked 2 files in 4ms. No fixes applied.
+
+$ biome lint --profile-rules over the positive fixture
+    27 |   }
+    28 | }
+  
+
+Checked 1 file in 10ms. No fixes applied.
+Found 5 warnings.
+Rule execution time (does not include any preprocessing)
+  total       avg         min         max         count rule      
+   461.334uss   461.334uss   461.334uss   461.334uss      1  plugin/biome-quality/noArrayReverse
+    47.620uss    47.620uss    47.620uss    47.620uss      1  correctness/noDuplicatePrivateClassMembers
+     1.964uss   115.000ns    80.000ns   581.000ns     17  correctness/noTypeOnlyImportAttributes

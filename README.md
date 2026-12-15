@@ -66,6 +66,7 @@ npx biome inspect plugins
 | `noNonNullAssertedNullishCoalescing` | `@typescript-eslint/no-non-null-asserted-nullish-coalescing` | `info` | A non-null assertion as the left operand of `??`, which removes the only case the operator handles. |
 | `requireChildProcessTimeout` | `n/require-child-process-timeout` | `info` | A child process spawned through `spawn`, `exec` or `execFile` with neither a `timeout` nor a `signal`. |
 | `preferNumberCoercion` | `unicorn/prefer-number-coercion` | `warn` | A base-10 `parseInt` or a `parseFloat` call where `Number()` states the whole-value conversion. |
+| `noArrayReverse` | `unicorn/no-array-reverse` | `warn` | A zero-argument `reverse()` call, which reorders the receiver and returns it instead of building a reversed copy. |
 
 Per-rule documentation, with the examples, the known bypasses and the licensing note, is in
 `docs/rules/<ruleSlug>.md`, one page per manifest entry; `docs/rules/no-object-as-default-parameter.md` is an example.
