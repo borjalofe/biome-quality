@@ -1,0 +1,9 @@
+{
+  "root": false,
+  "plugins": ["biome-quality/noArrayReverse"],
+  "linter": {
+    "rules": {
+      "preset": "none"
+    }
+  }
+}
