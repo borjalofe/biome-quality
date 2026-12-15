@@ -1,0 +1,58 @@
+language js;
+
+// `parseInt(value, 10)` and `parseFloat(value)` do not convert the whole string:
+// they read the longest numeric prefix and return it, so `parseFloat("1.5px")`
+// is `1.5`, `parseInt("4:3", 10)` is `4` and `parseInt(1e21, 10)` reads
+// `"1e+21"` and returns `1`. None of them throws, so a truncated price, port or
+// id travels on as a plausible value. `Number(value)` has one rule: the whole
+// string is numeric or the result is `NaN`, which the caller can test. Biome
+// 2.6.10 reports nothing at these call sites (parity row `gap`, closest
+// `useNumericLiterals`, and no built-in rule hits either fixture with
+// `preset: "none"`, recorded in `evidence/prefer-number-coercion-builtin.txt`).
+//
+// One branch per callee spelling: the four names are written out because the
+// pattern matches source text, and a callee reached through a destructured
+// import, an alias or a shadowing local function is out of scope. The radix is
+// pinned to the literal `10` for the two integer forms, so `parseInt(raw, 16)`
+// and `parseInt(raw, DECIMAL)` are not matched; `parseFloat($value)` matches the
+// one-argument call and leaves `parseFloat` used as a value alone. The span is
+// the call expression, including calls nested inside a larger expression or a
+// method body.
+//
+// The rule cannot decide whether the receiver's numeric value is only the
+// prefix of a larger token. That is the known false positive: a composite code
+// such as a SGR parameter `"4:3"`, where the code needs `4` and `Number("4:3")`
+// is `NaN`. The corpus measurement and the classification are in
+// `evidence/prefer-number-coercion/fp-corpus.md`; it ships at `warn` because 7
+// of the 8 classified corpus hits are real and the rate is 1.0173 per 1,000
+// lines.
+or {
+  `parseInt($value, 10)` as $call where {
+    register_diagnostic(
+      span = $call,
+      message = "Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.",
+      severity = "warn",
+    ),
+  },
+  `Number.parseInt($value, 10)` as $call where {
+    register_diagnostic(
+      span = $call,
+      message = "Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.",
+      severity = "warn",
+    ),
+  },
+  `parseFloat($value)` as $call where {
+    register_diagnostic(
+      span = $call,
+      message = "Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.",
+      severity = "warn",
+    ),
+  },
+  `Number.parseFloat($value)` as $call where {
+    register_diagnostic(
+      span = $call,
+      message = "Prefer `Number()` over `parseInt()` with radix 10 or `parseFloat()`.",
+      severity = "warn",
+    ),
+  },
+}

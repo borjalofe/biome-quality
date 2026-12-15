@@ -23,7 +23,8 @@
     "biome-quality/noNewStatics",
     "biome-quality/validParams",
     "biome-quality/noNonNullAssertedNullishCoalescing",
-    "biome-quality/requireChildProcessTimeout"
+    "biome-quality/requireChildProcessTimeout",
+    "biome-quality/preferNumberCoercion"
   ],
   "formatter": {
     "enabled": true,
