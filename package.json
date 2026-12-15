@@ -3,6 +3,10 @@
   "version": "1.2.0",
   "description": "Biome 2.x GritQL plugins that implement the lint concepts Biome does not ship.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/borjalofe/biome-quality.git"
+  },
   "type": "module",
   "exports": {
     "biome": "./biome-manifest.json"
