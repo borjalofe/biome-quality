@@ -24,7 +24,8 @@
     "biome-quality/validParams",
     "biome-quality/noNonNullAssertedNullishCoalescing",
     "biome-quality/requireChildProcessTimeout",
-    "biome-quality/preferNumberCoercion"
+    "biome-quality/preferNumberCoercion",
+    "biome-quality/noArrayReverse"
   ],
   "formatter": {
     "enabled": true,
