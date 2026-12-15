@@ -70,6 +70,9 @@
       },
       {
         "requireChildProcessTimeout": "./rules/require-child-process-timeout.grit"
+      },
+      {
+        "preferNumberCoercion": "./rules/prefer-number-coercion.grit"
       }
     ]
   }
